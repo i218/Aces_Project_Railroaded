@@ -34,3 +34,9 @@ blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods
 ```
 
 See [the license and credits](Contents/mods/AcesRailCargo/common/info.license) for terms and upstream sources.
+
+## GitHub releases
+
+Each push to `main` is checked before a release is published. Download the ZIP
+without `-sources` to install Railroaded. The release also includes a separate
+source ZIP, SHA-256 checksums and a per-file manifest.

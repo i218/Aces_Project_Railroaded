@@ -1,0 +1,31 @@
+[h1]Project Aces — Railroader Aircraft Cargo 0.0.9[/h1]
+[h2]Compatibility[/h2]
+[list]
+[*]Railroaded now includes its own cargo support for Zombie Buddy. Approve Railroaded’s Java module when prompted. Existing cargo stays compatible.
+[/list]
+
+[h2]Loading and unloading[/h2]
+[list]
+[*]Use the vehicle radial key (V by default) near a loaded flatcar to choose the left side, right side or rear for unloading. The destination must be clear and on the wagon’s level.
+[*]The F-16 can ride nose-first or tail-first depending on how you park it before loading. It faces the same way when unloaded.
+[/list]
+
+[h2]Aircraft appearance[/h2]
+[list]
+[*]Restored fixed tail surfaces and details on both loaded flatcars. The F-16 now has a draped canvas cover with a visible hem.
+[/list]
+
+[list]
+[*]Aircraft tie-downs now pass over the fuselage. Wheel chocks appear automatically when loaded and stow in a tray in the front-left corner when empty.
+[*]Shortened the aircraft-only flatcar to fit an F-16 from nose to tail.
+[*]Both loaded wagons now show the canvas-covered F-16 transport presentation.
+[*]Added an in-game mod icon and updated the Workshop artwork.
+[*]Added a shorter F-16-only flatcar. Use [b]/rrcar add 1 acesf16only[/b] to add it in multiplayer. The original platform still carries an F-16 and two ammunition carts.
+[*]Refined both flatcars with weathered timber, detailed steel framing, steps and end markings.
+[*]The loaded F-16 now uses the aircraft mod's exterior and stands on its own landing gear on a transport pallet.
+[*]Added lashing eyes and optional cargo cables. The sandbox setting is off by default. With the setting enabled, cargo is secured automatically and the cables can be released or secured again from the flatcar menu.
+[*]Added separate aft-left and aft-right slots for uncoupled Core ammunition carts. Each cart keeps its cargo in transit. The aircraft and carts follow the deck as the wagon changes direction.
+[*]Added an aircraft flatcar for Railroader. Park an F-16 alongside a stopped wagon, then load or unload it from the ground context menu.
+[*]A loaded wagon retains the aircraft's key card, installed parts, fuel and cargo. Unloading requires a clear surface on the wagon's level.
+[*]Requires Railroader, F-16 Falcon and the Project Aces support for Zombie Buddy.
+[/list]

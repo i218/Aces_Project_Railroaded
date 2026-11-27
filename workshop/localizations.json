@@ -1,0 +1,17 @@
+{
+  "primaryLanguage": "english",
+  "languages": {
+    "english": {
+      "title": "AceProject - Railroaded",
+      "description": "descriptions/english.txt"
+    },
+    "russian": {
+      "title": "AceProject - Railroaded",
+      "description": "descriptions/russian.txt"
+    },
+    "schinese": {
+      "title": "AceProject - Railroaded",
+      "description": "descriptions/schinese.txt"
+    }
+  }
+}

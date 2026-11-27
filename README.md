@@ -1,0 +1,36 @@
+# Project Aces вЂ” Railroader Aircraft Cargo
+
+Enable Aces Rail Cargo alongside Railroader, Project Aces Core, Zombie Buddy and F-16 Falcon. Aces Rail Cargo must be on both the server and its clients. Approve RailroadedвЂ™s Java component through Zombie Buddy on the server. In solo, approve it on the client.
+
+On Railroader 3.2.0, use /rrcar add 1 acesf16 from the locomotive on a multiplayer server with the permissions for that Railroader command. In solo, Railroader's debug console accepts RR.Cars.attach("acesf16") while driving a stopped locomotive. For the shorter aircraft-only wagon use /rrcar add 1 acesf16only in multiplayer or RR.Cars.attach("acesf16only") in solo.
+
+Park an F-16 near the wagon and shut down the engine. Exit the aircraft and right-click the ground while standing by the wagon. Open F-16 flatcar and choose Load nearby F-16. On a multiplayer client the first opening requests the wagon's status. Reopen the menu once the server has replied.
+
+Press V near a loaded flatcar or use its ground context menu to unload to the left, right or behind it. The consist must be stopped and you must be on its level. Park the F-16 in either orientation before loading. It faces the same way relative to the wagon when unloaded. Leave room for the wings, nose and tail. A continuous floor at the same level must support the aircraft, including on custom elevated or basement tracks. A failed placement leaves the aircraft in the cargo manifest. The static F-16 on the deck stands on its landing gear on a transport pallet.
+
+The displayed aircraft follows the F-16 0.0.190 transport profile. Its exterior and landing gear are visible, with the cockpit covered in canvas. The dedicated aircraft-only flatcar is 13.97 tiles long before couplers.
+
+The two aft-corner submenus each accept one uncoupled Core ammunition cart. Park the cart beside the stopped wagon and load it from the matching submenu. Unload it from the same submenu. Its stored cargo travels with the cart. Aft and left/right are fixed to the deck, regardless of aircraft orientation, locomotive position or direction of travel.
+
+Lashing eyes are always visible. On both wagons the aircraft cables pass over the fuselage. Wheel chocks sit in front of and behind each tyre when loaded and are stowed in a tray at the front-left corner when empty. Enable [Visual cargo tie-downs] in the AceProject - Railroaded sandbox page to show cables automatically on loaded cargo. Secure or release the cables for each slot from the flatcar menu. This uses no inventory items and only affects appearance.
+
+Back up the save as a whole. Rail cargo manifests are stored in the save's AcesRailCargo subdirectory alongside the game's vehicle database. Keep a loaded wagon in the consist or a standing cut until its aircraft has been unloaded.
+
+## Source and installation
+
+Copy `Contents/mods/AcesRailCargo` to your Project Zomboid `mods` directory to install it locally. The Java source and model build script are in `src` and `tools`. The runtime folder contains the built Java module and game assets.
+
+Rebuild the Java module with a JDK supported by Build 42 and the installed game's `projectzomboid.jar` and `ZombieBuddy.jar`:
+
+```powershell
+./tools/Build-Java.ps1 -GameDirectory '<Project Zomboid directory>'
+```
+
+The Blender builder reads the cart meshes from a sibling `ZomboidAcesCore` checkout and the aircraft meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. With the inputs available, run the script once per wagon body:
+
+```text
+blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AcesRailCargo/42/media
+blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods/AcesRailCargo/42/media
+```
+
+See [the license and credits](Contents/mods/AcesRailCargo/common/info.license) for terms and upstream sources.

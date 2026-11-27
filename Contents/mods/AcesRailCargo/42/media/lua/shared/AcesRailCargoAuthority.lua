@@ -1,0 +1,190 @@
+require "AcesRailCargo"
+local C = AcesRailCargo
+
+local function integer(n, lo, hi)
+    return type(n) == "number" and n >= lo and n <= hi and n == math.floor(n)
+end
+
+local function status(car, slot)
+    if slot == 0 then return AcesRailroadedCargoStatus(car) end
+    if AcesRailroadedSlotStatus then return AcesRailroadedSlotStatus(car, slot) end
+    return "unavailable"
+end
+
+-- A released rope belongs to the cargo receipt, not a reused slot.
+local function released()
+    return ModData.getOrCreate("AcesRailCargoReleasedTieDowns")
+end
+
+local function slotKey(car, slot)
+    return tostring(car) .. ":" .. slot
+end
+
+local function visualState(car, slot, result, enabled)
+    if result == "empty" then
+        if enabled then released()[slotKey(car, slot)] = nil end
+        return "0"
+    end
+    if #result ~= 36 then return "-" end
+    return enabled and released()[slotKey(car, slot)] ~= result and "2" or "1"
+end
+
+-- Bind the direction to the same receipt as the parked airframe. During
+-- asynchronous removal the receipt is hidden, so bind it on the first status.
+local function facingRecord(car, receipt)
+    local saved = ModData.getOrCreate("AcesRailCargoLoadFacing")
+    local key = tostring(car)
+    if receipt == "empty" then
+        saved[key] = nil
+        return false
+    end
+    local row = saved[key]
+    if not row or #receipt ~= 36 then return false end
+    if not row.token then row.token = receipt end
+    return row.token == receipt and row.reversed == true
+end
+
+local function aircraftStatus(car)
+    local receipt = status(car, 0)
+    return receipt, facingRecord(car, receipt)
+end
+
+local function overlapsRail(x, y, level, dx, dy)
+    -- The native clearance covers world safety. Consist bodies can be draw-only
+    -- animals, so also exclude the full oriented footprint of each nearby unit.
+    local function clear(owners)
+        for _, owner in ipairs(owners) do
+            for _, unit in ipairs(RR.API.units(owner.id, {}) or {}) do
+                if unit.x and unit.y and unit.z and unit.dirX and unit.dirY
+                   and math.abs(unit.z-level) < .55 then
+                    local kind = RR.Consist.KINDS[unit.kind]
+                    local l = unit.couplerHalf or unit.halfLength
+                              or (kind and kind.bodyLength and kind.bodyLength/2+(kind.couplerOver or 0))
+                    local w = unit.halfWidth or (kind and kind.bodyWidth and kind.bodyWidth/2)
+                    if l and w then
+                        local ux, uy = C.facing(unit)
+                        local along = math.abs(ux*dx + uy*dy)
+                        local across = math.abs(ux*dy - uy*dx)
+                        local px, py = x-unit.x, y-unit.y
+                        if math.abs(px*dx+py*dy) <= 9+l*along+w*across
+                           and math.abs(px*dy-py*dx) <= 5.6+l*across+w*along
+                           and math.abs(px*ux+py*uy) <= l+9*along+5.6*across
+                           and math.abs(px*uy-py*ux) <= w+9*across+5.6*along then
+                            return false
+                        end
+                    end
+                end
+            end
+        end
+        return true
+    end
+    return not (clear(RR.API.trains({})) and clear(RR.API.cuts({})))
+end
+
+function C.handle(command, player, args)
+    if type(args) ~= "table" or not integer(args.car, 1, 2147483647) then return "unavailable" end
+    local unit, speed = C.unit(args.car, command == "view")
+    if not unit then return "tooFar" end
+    if command == "view" then
+        if player:isDead() or (player:getX()-unit.x)^2 + (player:getY()-unit.y)^2 > 80^2 then return "tooFar" end
+        if not AcesRailroadedCargoStatus then return "unavailable" end
+        local mask, enabled = {"0", "0", "0"}, C.tieDownsEnabled()
+        local lastSlot = unit.kind == C.kind and 2 or 0
+        local receipt, reversed = aircraftStatus(args.car)
+        mask[1] = visualState(args.car, 0, receipt, enabled)
+        for slot = 1, lastSlot do
+            mask[slot+1] = visualState(args.car, slot, status(args.car, slot), enabled)
+        end
+        local appearance = table.concat(mask) .. (reversed and "R" or "")
+        if args.withReceipt == true and #receipt == 36 and C.near(player, unit, 11) then
+            return appearance .. ":" .. receipt
+        end
+        return appearance
+    end
+    if not C.near(player, unit, 11) then return "tooFar" end
+    if not AcesRailroadedCargoStatus then return "unavailable" end
+    local slot = args.slot
+    if slot == nil then slot = 0 end
+    local lastSlot = unit.kind == C.kind and 2 or 0
+    if not integer(slot, 0, lastSlot) then return "unavailable" end
+    if command == "status" then
+        if slot == 0 then
+            local receipt = aircraftStatus(args.car)
+            return receipt
+        end
+        return status(args.car, slot)
+    end
+    if not speed or speed > 0.08 or unit.derailed then return "stop" end
+    if command == "secureCargo" or command == "releaseCargo" then
+        if not C.tieDownsEnabled() then return "unavailable" end
+        local receipt = status(args.car, slot)
+        if #receipt ~= 36 or receipt ~= args.token then return "busy" end
+        local key = slotKey(args.car, slot)
+        if command == "releaseCargo" then
+            released()[key] = receipt
+            return "tiesReleased"
+        end
+        released()[key] = nil
+        return "tiesSecured"
+    end
+    if command == "load" then
+        local unsafe = slot == 0 and "unsafeAircraft" or "unsafeCart"
+        if not integer(args.vehicle, 0, 32767) then return unsafe end
+        local vehicle = getVehicleById(args.vehicle)
+        if not vehicle or vehicle:getId() ~= args.vehicle or vehicle:getScriptName() ~= (slot == 0 and C.aircraft or C.cart)
+            or not C.near(player, {x=vehicle:getX(), y=vehicle:getY(), level=unit.level}, 12)
+            or (vehicle:getX()-unit.x)^2 + (vehicle:getY()-unit.y)^2 > 15^2 then return unsafe end
+        if slot == 0 then
+            local receipt = aircraftStatus(args.car)
+            if receipt ~= "empty" then return "busy" end
+            local dx, dy = C.facing(unit)
+            local forward = vehicle:getForwardVector(Vector3f.new())
+            local reversed = forward:x()*dx + forward:z()*dy < 0
+            local result = AcesRailroadedCargoLoad(player, args.car, vehicle, unit.level)
+            if result == "busy" then
+                ModData.getOrCreate("AcesRailCargoLoadFacing")[tostring(args.car)] = {reversed = reversed}
+            end
+            return result
+        end
+        if not AcesRailroadedLoadSlot then return "unavailable" end
+        local result = AcesRailroadedLoadSlot(player, args.car, slot, vehicle, unit.level)
+        return result == "unsafeAircraft" and unsafe or result
+    end
+    if command == "unload" then
+        if not integer(args.side, -1, 1) or (slot ~= 0 and args.side == 0)
+            or type(args.token) ~= "string" or #args.token ~= 36 then return "unsafeGround" end
+        local dx, dy = C.facing(unit)
+        local heading = math.deg(math.atan2(dx, dy))
+        if slot == 0 then
+            local receipt, reversed = aircraftStatus(args.car)
+            if receipt ~= args.token then return receipt == "empty" and "empty" or "busy" end
+            local x, y
+            if args.side == 0 then
+                local length = RR.Consist.KINDS[unit.kind].bodyLength
+                local behind = length/2 + 10.5
+                x, y = math.floor(unit.x-dx*behind), math.floor(unit.y-dy*behind)
+            else
+                x = math.floor(unit.x - dy * args.side * 10)
+                y = math.floor(unit.y + dx * args.side * 10)
+            end
+            if overlapsRail(x+.5, y+.5, unit.level, dx, dy) then return "unsafeGround" end
+            if reversed then heading = heading + 180 end
+            return AcesRailroadedCargoUnload(player, args.car, args.token, x, y, unit.level, heading)
+        end
+        if not AcesRailroadedUnloadSlot then return "unavailable" end
+        local side = slot == 1 and -1 or 1
+        local x = math.floor(unit.x - dx * 7.5 - dy * side * 5)
+        local y = math.floor(unit.y - dy * 7.5 + dx * side * 5)
+        return AcesRailroadedUnloadSlot(player, args.car, slot, args.token, x, y, unit.level, heading)
+    end
+    return "unavailable"
+end
+
+local nextCheck = 0
+Events.OnTick.Add(function()
+    if isClient() or not AcesRailroadedCargoTick then return end
+    local now = getTimestampMs()
+    if now < nextCheck then return end
+    nextCheck = now + 500
+    AcesRailroadedCargoTick()
+end)

@@ -1,0 +1,8 @@
+VERSION = 1,
+option AcesRailCargo.VisualTieDowns
+{
+    type = boolean,
+    default = false,
+    page = AcesRailroaded,
+    translation = AcesRailroaded_VisualTieDowns,
+}

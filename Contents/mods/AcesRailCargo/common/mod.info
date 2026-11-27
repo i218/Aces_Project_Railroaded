@@ -1,0 +1,13 @@
+name=Project Aces - Railroader Aircraft Cargo
+id=AcesRailCargo
+description=Aircraft flatcar for Railroader. Two F-16 flatcars, including an aircraft-only variant.
+modversion=0.0.9
+versionMin=42.21
+versionMax=42.22
+require=\ZombieBuddy,\Railroader,\VehicleSystemsCore,\F16Falcon
+loadModAfter=ZombieBuddy,Railroader,VehicleSystemsCore,AcesJavaBridge,F16Falcon
+icon=icon.png
+poster=poster.png
+javaJarFile=media/java/AcesRailroaded.jar
+javaPkgName=aces.railroaded
+ZBVersionMin=2.0.0

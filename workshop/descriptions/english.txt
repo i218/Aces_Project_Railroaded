@@ -1,0 +1,19 @@
+[b]A Railroader flatcar built to carry one Project Aces F-16.[/b]
+
+Move your aircraft by rail in solo or multiplayer. The same F-16 comes back off the flatcar with its key card, fuel, cargo and fitted parts. Parts you removed stay off. The wagon keeps its load when you reconnect.
+
+[h2]Loading and unloading[/h2]
+[list]
+[*]For the shorter aircraft-only flatcar, use [b]/rrcar add 1 acesf16only[/b].
+[*]The loaded F-16 stands on its landing gear on a transport pallet, with the cockpit covered in canvas.
+[*]In multiplayer, add the flatcar with [b]/rrcar add 1 acesf16[/b] using Railroader's train commands.
+[*]Stop the train, park the F-16 nearby, shut down and step out. Right-click near the flatcar and open [b]F-16 flatcar[/b].
+[*]Unload to either side onto clear, solid ground at the wagon's level. This also works on custom elevated or basement tracks with a suitable unloading area. If the placement fails, the aircraft stays on the flatcar.
+[*]Each aft corner can carry one uncoupled Project Aces Core ammunition cart. Open its corner submenu to load or unload it. The carts keep their contents in transit.
+[*]Lashing eyes line the deck. Enable visual cargo tie-downs in the add-on's sandbox page to show cables automatically after loading. The flatcar menu lets you secure or release them without using items.
+[*]When loaded, the F-16 has wheel chocks on the pallet. When empty, the chocks are stowed in the front-left corner. Optional tie-down cables pass over the fuselage.
+[*]While stopped, press [b]V[/b] near the loaded flatcar to unload left, right or behind it. Park the F-16 facing either way before loading. It keeps that orientation relative to the wagon.
+[/list]
+
+[h2]Requirements[/h2]
+Project Zomboid Build 42, Railroader, Project Aces Core 0.0.219 or later, Project Aces F-16 Falcon, and Zombie Buddy with Railroaded’s Java module approved. Enable the add-on and its dependencies on the server and clients in multiplayer.

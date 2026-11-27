@@ -1,0 +1,23 @@
+module Base
+{
+    model AcesRailFlatcar
+    {
+        mesh = AcesRail/AcesRailFlatcar,
+        texture = AcesRailFlatcar,
+        shader = rr_car,
+        static = false,
+        scale = 0.01,
+        undoCoreScale = true,
+        cullFace = NONE,
+    }
+    model AcesRailFlatcarAircraft
+    {
+        mesh = AcesRail/AcesRailFlatcarAircraft,
+        texture = AcesRailFlatcar,
+        shader = rr_car,
+        static = false,
+        scale = 0.01,
+        undoCoreScale = true,
+        cullFace = NONE,
+    }
+}

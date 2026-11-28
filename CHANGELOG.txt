@@ -1,3 +1,9 @@
+[h1]AceProject - Railroaded 0.0.14[/h1]
+[list]
+[*]New aircraft and ammunition cart loads work without Zombie Buddy. Cargo already loaded in earlier versions still needs it for its first unload.
+[*]Unloading protects the cargo when restoring a vehicle fails and prevents the same load from being unloaded twice.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.13[/h1]
 [list]
 [*]Updated the F-16 transport model on both flatcars.

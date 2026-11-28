@@ -22,6 +22,7 @@ RUNTIME = {
     *(MEDIA + "lua/" + name for name in (
         "client/AcesRailCargoClient.lua", "server/AcesRailCargoServer.lua",
         "shared/AcesRailCargo.lua", "shared/AcesRailCargoAnimal.lua", "shared/AcesRailCargoAuthority.lua",
+        "shared/AcesRailCargoStorage.lua",
     )),
     *(MEDIA + f"lua/shared/Translate/{locale}/{name}" for locale in ("CN", "EN", "RU")
       for name in ("IG_UI.json", "Sandbox.json")),

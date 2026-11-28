@@ -1,6 +1,10 @@
 # AceProject - Railroaded
 
-Enable AceProject - Railroaded alongside Railroader, Project Aces Core and Zombie Buddy. Ammunition cart transport works with those dependencies. Railroaded must be enabled on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client. The component preserves vehicle data and reconciles transfers with the game's vehicle database.
+Enable AceProject - Railroaded alongside Railroader and Project Aces Core. Enable Railroaded on the server and its clients. Transport works without Zombie Buddy. If Core's Java support is active on the authority, new cargo uses the full stock vehicle snapshot and unloading waits for the saved vehicle receipt.
+
+Cargo loaded under Railroaded 0.0.13 or earlier still uses its original file format. Enable Zombie Buddy and approve Railroaded's Java module on the server or in solo to unload those aircraft and carts. The next load uses the current format.
+
+An interrupted unload keeps its receipt locked when the server cannot prove whether the vehicle was created. On a normal failed restore the candidate is removed before the same receipt can be retried. Backups should include the world save and the cache's `Lua/AcesRailCargoPlacements` folder.
 
 Each aircraft pack is optional. Current profiles cover the F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra. The F-16 has a dedicated model on both flatcars. The Rafale B rides on its landing gear on both flatcars and is centred on the short deck to minimise overhang. The other aircraft appear as crated cargo and use an unloading envelope for their airframe.
 

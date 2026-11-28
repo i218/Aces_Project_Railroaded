@@ -9,24 +9,18 @@ C.cart = "Base.TrailerVSCAmmo"
 C.cartSetback = 8.19125
 C.channel = "AcesRailCargo"
 
--- Clients can open the loading menu without approving local Java. The
--- server always makes the final decision with its native transport profiles.
+local light, rotor = {"C",5,6.4}, {"C",10,8.5}
 local aircraftScripts = {
-    ["Base.VSCF16Block40"] = true,
-    ["Base.VSCRafaleB"] = true,
-    ["Base.Cessna172"] = true,
-    ["Base.PA18SuperCub"] = true,
-    ["Base.MidwestHornet"] = true,
-    ["Base.MiG29"] = true,
-    ["Base.UH1BHuey"] = true,
-    ["Base.MH92Nightfang"] = true,
-    ["Base.AH1SuperCobra"] = true,
+    ["Base.VSCF16Block40"] = {"F",9,5.6},
+    ["Base.VSCRafaleB"] = {"A",9,6},
+    ["Base.Cessna172"] = light, ["Base.PA18SuperCub"] = light, ["Base.MidwestHornet"] = light,
+    ["Base.MiG29"] = {"C",10.2,7.4},
+    ["Base.UH1BHuey"] = rotor, ["Base.MH92Nightfang"] = rotor, ["Base.AH1SuperCobra"] = rotor,
 }
 
 function C.aircraftProfile(script)
-    if not AcesRailroadedAircraftProfile or not script or script == "" then return end
-    local model, length, width = AcesRailroadedAircraftProfile(script):match("^([FAC]):([%d.]+):([%d.]+)$")
-    if model then return model, tonumber(length), tonumber(width) end
+    local profile=aircraftScripts[script]
+    if profile then return profile[1],profile[2],profile[3] end
 end
 
 function C.canReachCargoVehicle(player, unit, slot, vehicle)
@@ -39,11 +33,7 @@ function C.canReachCargoVehicle(player, unit, slot, vehicle)
 end
 
 function C.canLoadAircraft(vehicle)
-    local script = vehicle:getScriptName()
-    if isClient() and not AcesRailroadedAircraftProfile then
-        return aircraftScripts[script] == true
-    end
-    return C.aircraftProfile(script) ~= nil
+    return aircraftScripts[vehicle:getScriptName()] ~= nil
 end
 
 function C.tieDownsEnabled()

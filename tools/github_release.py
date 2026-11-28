@@ -35,6 +35,7 @@ for plane, left, right in product(range(3), repeat=3):
     RUNTIME.add(MEDIA + f"textures/Body/{name}.png")
     if plane:
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarReverse{mask}.png")
+        RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarCrated{mask}.png")
 
 SOURCE = {
     "README.md", "CHANGELOG.txt", "src/java/aces/railroaded/AircraftRailCargo.java",
@@ -49,7 +50,7 @@ TRACKED = RUNTIME | SOURCE | {
 PNG_CHUNKS = {b"IHDR", b"sRGB", b"gAMA", b"cHRM", b"cICP", b"iCCP", b"pHYs", b"IDAT",
               b"IEND", b"PLTE", b"tRNS"}
 JAR_CLASSES = {"aces/railroaded/AircraftRailCargo" + tail + ".class"
-               for tail in ("", "$Manifest", "$Transfer", "$Phase")}
+               for tail in ("", "$Cargo", "$Footprint", "$Manifest", "$Transfer", "$Phase")}
 PRIVATE_MARKER = re.compile(
     rb"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|"
     rb"[a-z]:[\\/](?:users|steamlibrary|program files|desktop|appdata)[\\/]|"

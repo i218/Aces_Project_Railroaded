@@ -9,11 +9,13 @@ import java.sql.*;
 import java.util.*;
 import me.zed_0xff.zombie_buddy.Exposer.LuaClass;
 import se.krka.kahlua.integration.annotations.LuaMethod;
+import se.krka.kahlua.vm.KahluaTable;
 import zombie.ZomboidFileSystem;
 import zombie.characters.IsoPlayer;
 import zombie.core.physics.Transform;
 import zombie.iso.*;
 import zombie.network.*;
+import zombie.scripting.ScriptManager;
 import zombie.vehicles.*;
 
 /** Server-owned, single-slot rail manifest. The world vehicle and its receipt
@@ -23,7 +25,8 @@ public final class AircraftRailCargo {
     private static final String AIRCRAFT = "Base.VSCF16Block40";
     private static final String CART = "Base.TrailerVSCAmmo";
     private static final String RECEIPT = "VSCRailCargoReceipt";
-    private static final int MAGIC = 0x56524331;
+    private static final int LEGACY_MAGIC = 0x56524331;
+    private static final int MAGIC = 0x56524332;
     // A tile level spans three native Bullet height increments.
     private static final float LEVEL_HEIGHT = 3f * BaseVehicle.PHYSICS_Z_SCALE;
     private static final float PARKED_HEIGHT = 1.78f;
@@ -31,13 +34,31 @@ public final class AircraftRailCargo {
     private static long nextPoll;
     private static String lastError;
     private static final Map<Path, Transfer> transfers = new HashMap<>();
+    private record Footprint(double halfLength, double halfWidth) {}
+    private static final Footprint LIGHT = new Footprint(5, 6.4);
+    private static final Footprint ROTORCRAFT = new Footprint(10, 8.5);
+    private static final Footprint CART_FOOTPRINT = new Footprint(3.5, 1.5);
+    private static final Map<String, Footprint> AIRCRAFT_FOOTPRINTS = Map.of(
+        AIRCRAFT, new Footprint(9, 5.6),
+        "Base.Cessna172", LIGHT,
+        "Base.PA18SuperCub", LIGHT,
+        "Base.MidwestHornet", LIGHT,
+        "Base.MiG29", new Footprint(10.2, 7.4),
+        "Base.UH1BHuey", ROTORCRAFT,
+        "Base.MH92Nightfang", ROTORCRAFT,
+        "Base.VSCRafaleB", new Footprint(9, 6)
+    );
+    private static final String[] LEGACY_FLIGHT_STATES = {
+        "C172FlightData", "PA18FlightData", "MWHFlightData", "JetFlightData"
+    };
 
     private enum Phase { LOADING, LOADED, PLACING, SAVING, ROLLBACK }
-    private record Manifest(Phase phase, String token, int id, int version, byte[] payload,
+    private record Cargo(String script, float height) {}
+    private record Manifest(Phase phase, Cargo cargo, String token, int id, int version, byte[] payload,
                             float x, float y, int level) {
         Manifest as(Phase next, int newId) { return at(next, newId, x, y, level); }
         Manifest at(Phase next, int newId, float x, float y, int level) {
-            return new Manifest(next, token, newId, version, payload, x, y, level);
+            return new Manifest(next, cargo, token, newId, version, payload, x, y, level);
         }
     }
     private record Transfer(BaseVehicle vehicle, IsoChunk chunk, float x, float y, int level, long started) {}
@@ -51,12 +72,47 @@ public final class AircraftRailCargo {
     }
 
     private static boolean validSlot(int slot) { return slot >= 0 && slot <= 2; }
-    private static String script(int slot) { return slot == 0 ? AIRCRAFT : CART; }
+    private static Footprint footprint(String script) {
+        return script == null ? null : AIRCRAFT_FOOTPRINTS.get(script);
+    }
+
+    @LuaMethod(name="AcesRailroadedAircraftProfile", global=true)
+    public static String aircraftProfile(String script) {
+        var limits = footprint(script);
+        return limits == null ? "" : (AIRCRAFT.equals(script) ? "F" : "C")
+            + ":" + limits.halfLength + ":" + limits.halfWidth;
+    }
+
+    private static Cargo readCargo(DataInputStream in, Path file) throws IOException {
+        int magic = in.readInt();
+        boolean cart = file.getFileName().toString().contains("-cart");
+        if (magic == LEGACY_MAGIC)
+            return cart ? new Cargo(CART, Float.NaN) : new Cargo(AIRCRAFT, PARKED_HEIGHT);
+        if (magic != MAGIC) throw new IOException("rail cargo format");
+        var cargo = new Cargo(in.readUTF(), in.readFloat());
+        if (cart ? !CART.equals(cargo.script) || !Float.isNaN(cargo.height)
+                 : footprint(cargo.script) == null || !validParkedHeight(cargo.height))
+            throw new IOException("rail cargo aircraft or resting height");
+        return cargo;
+    }
+
+    @LuaMethod(name="AcesRailroadedCargoAircraft", global=true)
+    public static String cargoAircraft(int car) {
+        if (!authority() || car <= 0) return "";
+        Path path = manifest(car, 0);
+        if (!Files.isRegularFile(path)) return "";
+        try (var in = new DataInputStream(Files.newInputStream(path))) {
+            return readCargo(in, path).script;
+        } catch (IOException ex) {
+            failure(ex);
+            return "";
+        }
+    }
 
     private static Manifest read(Path file) throws IOException {
         if (!Files.exists(file)) return null;
         try (var in = new DataInputStream(Files.newInputStream(file))) {
-            if (in.readInt() != MAGIC) throw new IOException("rail cargo format");
+            var cargo = readCargo(in, file);
             var phase = Phase.valueOf(in.readUTF());
             var token = in.readUTF();
             int id = in.readInt();
@@ -67,7 +123,7 @@ public final class AircraftRailCargo {
             if (size <= 0 || size > LIMIT) throw new IOException("rail cargo size");
             byte[] bytes = in.readNBytes(size);
             if (bytes.length != size || in.read() != -1) throw new IOException("rail cargo length");
-            return new Manifest(phase, token, id, version, bytes, x, y, level);
+            return new Manifest(phase, cargo, token, id, version, bytes, x, y, level);
         }
     }
 
@@ -77,6 +133,8 @@ public final class AircraftRailCargo {
         try {
             try (var out = new DataOutputStream(Files.newOutputStream(temporary))) {
                 out.writeInt(MAGIC);
+                out.writeUTF(row.cargo.script);
+                out.writeFloat(row.cargo.height);
                 out.writeUTF(row.phase.name());
                 out.writeUTF(row.token);
                 out.writeInt(row.id);
@@ -138,13 +196,13 @@ public final class AircraftRailCargo {
             && s.getMovingObjects().isEmpty();
     }
 
-    private static boolean clearance(int x, int y, int level, double heading, int slot) {
+    private static boolean clearance(int x, int y, int level, double heading, Footprint footprint) {
         // Full parked wing and nose envelope, including neighboring chunk boundaries.
         double direction = Math.toRadians(heading);
         double sin = Math.sin(direction), cos = Math.cos(direction);
-        int radius = slot == 0 ? 11 : 5;
-        double halfLength = slot == 0 ? 9 : 3.5;
-        double halfWidth = slot == 0 ? 5.6 : 1.5;
+        double halfLength = footprint.halfLength;
+        double halfWidth = footprint.halfWidth;
+        int radius = (int)Math.ceil(Math.hypot(halfLength, halfWidth));
         for (int dy = -radius; dy <= radius; dy++) {
             for (int dx = -radius; dx <= radius; dx++) {
                 if (Math.abs(dx * sin + dy * cos) > halfLength || Math.abs(dx * cos - dy * sin) > halfWidth) continue;
@@ -152,6 +210,21 @@ public final class AircraftRailCargo {
                 if (!usable(s) || s.isVehicleIntersecting() || s.hasNonHoppableWall(true)
                     || s.hasNonHoppableWall(false)) return false;
             }
+        }
+        return true;
+    }
+
+    private static boolean validParkedHeight(float height) {
+        return Float.isFinite(height) && height >= .05f && height < LEVEL_HEIGHT - .12f;
+    }
+
+    private static boolean parked(BaseVehicle vehicle) {
+        var data = vehicle.getModData();
+        if (data.rawget("AviationCoreAirbornePersistenceV1") instanceof KahluaTable state
+            && Boolean.TRUE.equals(state.rawget("airborne"))) return false;
+        for (String key : LEGACY_FLIGHT_STATES) {
+            if (data.rawget(key) instanceof KahluaTable state && state.rawget("mode") instanceof String mode
+                && !"GROUND".equals(mode)) return false;
         }
         return true;
     }
@@ -164,7 +237,8 @@ public final class AircraftRailCargo {
             && position.getZ() == t.level && Math.floor(v.getZ()) == t.level
             && Math.hypot(v.getX() - t.x, v.getY() - t.y) < .6
             && position.TreatAsSolidFloor() && !position.isWaterSquare()
-            && aboveFloor >= (AIRCRAFT.equals(v.getScriptName()) ? .35f : -.12f) && aboveFloor < LEVEL_HEIGHT - .12f;
+            && (CART.equals(v.getScriptName()) ? aboveFloor >= -.12f && aboveFloor < LEVEL_HEIGHT - .12f
+                : validParkedHeight(aboveFloor));
     }
 
     private static void reportPlacement(Transfer t) {
@@ -283,7 +357,8 @@ public final class AircraftRailCargo {
 
     @LuaMethod(name="AcesRailroadedLoadSlot", global=true)
     public static String loadSlot(IsoPlayer player, int car, int slot, BaseVehicle v, int level) {
-        if (!authority() || car <= 0 || !validSlot(slot) || v == null || !script(slot).equals(v.getScriptName())
+        if (!authority() || car <= 0 || !validSlot(slot) || v == null
+            || (slot == 0 ? footprint(v.getScriptName()) == null : !CART.equals(v.getScriptName()))
             || !near(player, v.getX(), v.getY(), level, 12)
             || v.getCurrentSquare() == null || v.getCurrentSquare().getZ() != level
             || Math.floor(v.getZ()) != level || !v.isStopped() || v.isEngineRunning()
@@ -291,13 +366,17 @@ public final class AircraftRailCargo {
             || !present(v, v.chunk)) return "unsafeAircraft";
         for (int seat = 0; seat < v.getMaxPassengers(); seat++)
             if (v.isSeatOccupied(seat)) return "unsafeAircraft";
+        float restingHeight = v.jniTransform.origin.y - level * LEVEL_HEIGHT;
+        if (slot == 0 && (!parked(v) || !validParkedHeight(restingHeight))) return "unsafeAircraft";
+        var cargo = new Cargo(v.getScriptName(), slot != 0 ? Float.NaN
+            : AIRCRAFT.equals(v.getScriptName()) ? PARKED_HEIGHT : restingHeight);
         Path path = manifest(car, slot);
         try {
             if (refresh(path) != null) return "busy";
             if (!durable(v.getSqlId(), null)) return "busy";
             var buf = ByteBuffer.allocate(LIMIT);
             v.save(buf, false);
-            var row = new Manifest(Phase.LOADING, UUID.randomUUID().toString(),
+            var row = new Manifest(Phase.LOADING, cargo, UUID.randomUUID().toString(),
                 v.getSqlId(), IsoWorld.getWorldVersion(), Arrays.copyOf(buf.array(), buf.position()),
                 v.getX(), v.getY(), level);
             write(path, row);
@@ -315,20 +394,22 @@ public final class AircraftRailCargo {
     @LuaMethod(name="AcesRailroadedUnloadSlot", global=true)
     public static String unloadSlot(IsoPlayer player, int car, int slot, String token, int x, int y, int level, double heading) {
         if (!authority() || car <= 0 || !validSlot(slot) || level < -32 || level >= 32 || !Double.isFinite(heading)
-            || !near(player, x + .5, y + .5, level, 18)) return "unsafeGround";
+            || !near(player, x + .5, y + .5, level, slot == 0 ? 25 : 18)) return "unsafeGround";
         Path path = manifest(car, slot);
         try {
             var row = refresh(path);
             if (row == null) return "empty";
             if (row.phase != Phase.LOADED || !row.token.equals(token)) return "busy";
-            if (!clearance(x, y, level, heading, slot)) return "unsafeGround";
+            if (ScriptManager.instance.getVehicle(row.cargo.script) == null) return "missingAircraftMod";
+            var limits = slot == 0 ? footprint(row.cargo.script) : CART_FOOTPRINT;
+            if (!clearance(x, y, level, heading, limits)) return "unsafeGround";
             IsoGridSquare s = square(x, y, level);
             var bytes = ByteBuffer.wrap(row.payload);
             var object = IsoObject.factoryFromFileInput(s.getCell(), bytes);
             if (!(object instanceof BaseVehicle)) return "error";
             BaseVehicle v = (BaseVehicle)object;
             v.load(bytes, row.version, false);
-            if (bytes.hasRemaining() || !script(slot).equals(v.getScriptName())) return "error";
+            if (bytes.hasRemaining() || !row.cargo.script.equals(v.getScriptName())) return "error";
             v.setScript(v.getScriptName());
             v.getModData().rawset(RECEIPT, token);
             v.getModData().rawset("VSCFlightState", null);
@@ -336,11 +417,8 @@ public final class AircraftRailCargo {
             v.setX(x + .5f);
             v.setY(y + .5f);
             v.setZ(level);
-            float parkedHeight = level * LEVEL_HEIGHT + PARKED_HEIGHT;
-            if (slot != 0) {
-                // Let the native trailer controller solve its wheel rest height from the script.
-                parkedHeight = Float.NaN;
-            }
+            // NaN lets the stock trailer controller solve the wheel rest height.
+            float parkedHeight = level * LEVEL_HEIGHT + row.cargo.height;
             v.savedPhysicsZ = parkedHeight;
             v.savedRot.rotationY((float)Math.toRadians(heading));
             v.jniTransform.setRotation(v.savedRot);
@@ -361,6 +439,7 @@ public final class AircraftRailCargo {
                 v.setZ(level);
                 v.setCurrentSquare(s);
                 if (!installed(job)) throw new IOException("vehicle world registration failed");
+                if (GameServer.server && slot == 0 && v.isKeysInIgnition()) v.transmitAlarmed();
             } catch (Exception ex) {
                 write(path, row.at(Phase.ROLLBACK, v.getSqlId(), job.x, job.y, level));
                 v.permanentlyRemove();

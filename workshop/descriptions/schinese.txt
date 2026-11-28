@@ -4,6 +4,7 @@
 
 [h2]装载与卸载[/h2]
 [list]
+[*]支持 F-16 Falcon、Rafale B、Cessna 172、PA-18 Super Cub、Midwest Hornet、MiG-29、UH-1B Huey 和 MH-92 Nightfang。F-16 有专用运输模型，其他飞机和直升机以装箱形式运输。
 [*]使用 [b]/rrcar add 1 acesaircraftonly[/b] 添加仅供 F-16 使用的短平车。
 [*]装载后，F-16 以自身起落架停放在运输托盘上，座舱盖覆有帆布罩。
 [*]标准平车不含车钩长 20.58 格。F-16 由自身起落架支撑，拆下的机翼放在机鼻下方的推车上，尾翼放在机尾下方的托架上。
@@ -15,6 +16,3 @@
 [*]装载 F-16 后，轮挡会放在托盘上的机轮旁。空车时，轮挡收在左前角。可选的固定缆绳绕过机身上方。
 [*]停车后，在载有飞机的平车附近按 [b]V[/b]，可向左侧、右侧或车后卸载。F-16 会保持装载时相对于平车的朝向。
 [/list]
-
-[h2]依赖项[/h2]
-需要《Project Zomboid》Build 42、Railroader、Project Aces Core 0.0.219 或更新版本，以及 Zombie Buddy（需批准 Railroaded 的 Java 模块）。Project Aces F-16 Falcon 为可选模组，启用后可运输 F-16。核心模组的弹药拖车可单独运输。多人模式下，服务器和客户端均需启用必需的模组。

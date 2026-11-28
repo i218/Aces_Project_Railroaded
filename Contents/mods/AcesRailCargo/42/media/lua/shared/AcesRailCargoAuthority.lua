@@ -49,7 +49,7 @@ local function aircraftStatus(car)
     return receipt, facingRecord(car, receipt)
 end
 
-local function overlapsRail(x, y, level, dx, dy)
+local function overlapsRail(x, y, level, dx, dy, halfLength, halfWidth)
     -- The native clearance covers world safety. Consist bodies can be draw-only
     -- animals, so also exclude the full oriented footprint of each nearby unit.
     local function clear(owners)
@@ -66,10 +66,10 @@ local function overlapsRail(x, y, level, dx, dy)
                         local along = math.abs(ux*dx + uy*dy)
                         local across = math.abs(ux*dy - uy*dx)
                         local px, py = x-unit.x, y-unit.y
-                        if math.abs(px*dx+py*dy) <= 9+l*along+w*across
-                           and math.abs(px*dy-py*dx) <= 5.6+l*across+w*along
-                           and math.abs(px*ux+py*uy) <= l+9*along+5.6*across
-                           and math.abs(px*uy-py*ux) <= w+9*across+5.6*along then
+                        if math.abs(px*dx+py*dy) <= halfLength+l*along+w*across
+                           and math.abs(px*dy-py*dx) <= halfWidth+l*across+w*along
+                           and math.abs(px*ux+py*uy) <= l+halfLength*along+halfWidth*across
+                           and math.abs(px*uy-py*ux) <= w+halfLength*across+halfWidth*along then
                             return false
                         end
                     end
@@ -87,7 +87,7 @@ function C.handle(command, player, args)
     if not unit then return "tooFar" end
     if command == "view" then
         if player:isDead() or (player:getX()-unit.x)^2 + (player:getY()-unit.y)^2 > 80^2 then return "tooFar" end
-        if not AcesRailroadedCargoStatus then return "unavailable" end
+        if not AcesRailroadedCargoStatus or not AcesRailroadedCargoAircraft then return "unavailable" end
         local mask, enabled = {"0", "0", "0"}, C.tieDownsEnabled()
         local lastSlot = unit.kind == C.kind and 2 or 0
         local receipt, reversed = aircraftStatus(args.car)
@@ -95,14 +95,15 @@ function C.handle(command, player, args)
         for slot = 1, lastSlot do
             mask[slot+1] = visualState(args.car, slot, status(args.car, slot), enabled)
         end
-        local appearance = table.concat(mask) .. (reversed and "R" or "")
+        local crate = #receipt == 36 and C.aircraftProfile(AcesRailroadedCargoAircraft(args.car)) == "C"
+        local appearance = table.concat(mask) .. (crate and "C" or (reversed and "R" or ""))
         if args.withReceipt == true and #receipt == 36 and C.near(player, unit, 11) then
             return appearance .. ":" .. receipt
         end
         return appearance
     end
     if not C.near(player, unit, 11) then return "tooFar" end
-    if not AcesRailroadedCargoStatus then return "unavailable" end
+    if not AcesRailroadedCargoStatus or not AcesRailroadedCargoAircraft then return "unavailable" end
     local slot = args.slot
     if slot == nil then slot = 0 end
     local lastSlot = unit.kind == C.kind and 2 or 0
@@ -161,17 +162,19 @@ function C.handle(command, player, args)
         if slot == 0 then
             local receipt, reversed = aircraftStatus(args.car)
             if receipt ~= args.token then return receipt == "empty" and "empty" or "busy" end
-            if not C.canRestoreAircraft() then return "missingAircraftMod" end
+            local _, halfLength, halfWidth = C.aircraftProfile(AcesRailroadedCargoAircraft(args.car))
+            if not halfLength then return "unavailable" end
+            local wagon = RR.Consist.KINDS[unit.kind]
             local x, y
             if args.side == 0 then
-                local length = RR.Consist.KINDS[unit.kind].bodyLength
-                local behind = length/2 + 10.5
+                local behind = wagon.bodyLength/2 + wagon.couplerOver + halfLength + .95
                 x, y = math.floor(unit.x-dx*behind), math.floor(unit.y-dy*behind)
             else
-                x = math.floor(unit.x - dy * args.side * 10)
-                y = math.floor(unit.y + dx * args.side * 10)
+                local lateral = args.side * math.max(10, wagon.bodyWidth/2 + halfWidth + 1.25)
+                x = math.floor(unit.x - dy * lateral)
+                y = math.floor(unit.y + dx * lateral)
             end
-            if overlapsRail(x+.5, y+.5, unit.level, dx, dy) then return "unsafeGround" end
+            if overlapsRail(x+.5, y+.5, unit.level, dx, dy, halfLength, halfWidth) then return "unsafeGround" end
             if reversed then heading = heading + 180 end
             return AcesRailroadedCargoUnload(player, args.car, args.token, x, y, unit.level, heading)
         end

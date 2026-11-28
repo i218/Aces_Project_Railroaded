@@ -1,35 +1,6 @@
-[h1]AceProject - Railroaded 0.0.11[/h1]
-[h2]Compatibility[/h2]
+[h1]AceProject - Railroaded 0.0.12[/h1]
 [list]
-[*]Railroaded can be enabled with Project Aces Core without the F-16 pack. Core ammunition carts remain available. The F-16 is the first supported aircraft and can be loaded when its optional pack is enabled.
-[*]Added the acesaircraft and acesaircraftonly wagon aliases. Existing wagon IDs and aliases are compatible.
-[*]Stored aircraft stay on the flatcar if their aircraft pack is disabled.
-[*]Railroaded now includes its own cargo support for Zombie Buddy. Approve Railroaded’s Java module when prompted. Existing cargo stays compatible.
-[/list]
-
-[h2]Loading and unloading[/h2]
-[list]
-[*]Use the vehicle radial key (V by default) near a loaded flatcar to choose the left side, right side or rear for unloading. The destination must be clear and on the wagon’s level.
-[*]The F-16 can ride nose-first or tail-first depending on how you park it before loading. It faces the same way when unloaded.
-[/list]
-
-[h2]Aircraft appearance[/h2]
-[list]
-[*]The standard F-16 flatcar is now 20.58 tiles long. The wing assemblies stack on a low dolly under the nose in either loading direction. With tie-downs enabled this happens when cargo is automatically secured, otherwise it happens on placement. The wings are fitted again on unloading.
-[*]The detached fin and stabilizers stow under the tail of the F-16 on the standard flatcar. Both flatcars now show the aircraft's wing textures.
-[*]Restored fixed tail surfaces and details on both loaded flatcars. The F-16 now has a draped canvas cover with a visible hem.
-[/list]
-
-[list]
-[*]Aircraft tie-downs now pass over the fuselage. Wheel chocks appear automatically when loaded and stow in a tray in the front-left corner when empty.
-[*]Shortened the aircraft-only flatcar to fit an F-16 from nose to tail.
-[*]Both loaded wagons now show the canvas-covered F-16 transport presentation.
-[*]Added an in-game mod icon and updated the Workshop artwork.
-[*]Added a shorter F-16-only flatcar. Use [b]/rrcar add 1 acesf16only[/b] to add it in multiplayer. The original platform still carries an F-16 and two ammunition carts.
-[*]Refined both flatcars with weathered timber, detailed steel framing, steps and end markings.
-[*]The loaded F-16 now uses the aircraft mod's exterior and stands on its own landing gear on a transport pallet.
-[*]Added lashing eyes and optional cargo cables. The sandbox setting is off by default. With the setting enabled, cargo is secured automatically and the cables can be released or secured again from the flatcar menu.
-[*]Added separate aft-left and aft-right slots for uncoupled Core ammunition carts. Each cart keeps its cargo in transit. The aircraft and carts follow the deck as the wagon changes direction.
-[*]Added an aircraft flatcar for Railroader. Park an F-16 alongside a stopped wagon, then load or unload it from the ground context menu.
-[*]A loaded wagon retains the aircraft's key card, installed parts, fuel and cargo. Unloading requires a clear surface on the wagon's level.
+[*]Added rail transport for Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey and MH-92 Nightfang when their aircraft packs are enabled.
+[*]These aircraft travel in crates on both flatcars. Unloading checks the space required by the aircraft and preserves its original vehicle data. F-16s keep their dedicated transport model.
+[*]Saved cargo keeps its aircraft type and resting height. Existing F-16 and cart cargo remains compatible.
 [/list]

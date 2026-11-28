@@ -6,9 +6,9 @@ local nextVisualUpdate = 0
 
 local function receive(player, car, action, result, slot)
     if action == "view" then
-        local appearance, receipt = result:match("^([012%-][012%-][012%-]R?):(.+)$")
+        local appearance, receipt = result:match("^([012%-][012%-][012%-][RC]?):(.+)$")
         result = appearance or result
-        if not result:match("^[012%-][012%-][012%-]R?$") then return end
+        if not result:match("^[012%-][012%-][012%-][RC]?$") then return end
         if receipt and #receipt == 36 then
             status[car] = status[car] or {}
             status[car][0] = receipt
@@ -19,7 +19,7 @@ local function receive(player, car, action, result, slot)
             if bit ~= "-" then state[i] = bit end
             if bit == "0" and status[car] then status[car][i-1] = "empty" end
         end
-        if result:sub(1, 1) ~= "-" then state.reversed = result:sub(4, 4) == "R" end
+        if result:sub(1, 1) ~= "-" then state.presentation = result:sub(4, 4) end
         loaded[car] = state
         return
     end
@@ -192,7 +192,10 @@ end)
 local function livery(bits)
     local mask = bits and table.concat(bits) or "000"
     if mask == "000" then return "AcesRailFlatcar" end
-    if bits and bits.reversed and bits[1] ~= "0" then return "AcesRailFlatcarReverse" .. mask end
+    if bits and bits[1] ~= "0" then
+        if bits.presentation == "C" then return "AcesRailFlatcarCrated" .. mask end
+        if bits.presentation == "R" then return "AcesRailFlatcarReverse" .. mask end
+    end
     if mask == "100" then return "AcesRailFlatcarLoaded" end
     return "AcesRailFlatcarCargo" .. mask
 end

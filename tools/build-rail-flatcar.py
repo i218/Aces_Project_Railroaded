@@ -337,6 +337,23 @@ for i in range(13):
     y = center_y - pallet_length / 2 + (i+.5)*board_pitch
     beam("Pallet board", (0, y, pallet_top-.035), (2.86, board_pitch, .07), 10)
 
+# Other aircraft travel in a low crate. The common crate fits both decks
+# and keeps the standard wagon's two aft cart slots available.
+crate_y = deck_center
+crate_start = len(parts)
+beam("Aircraft crate", (0, crate_y, deck_top+.56), (2.56, 6.10, .92), 19)
+for x in (-1.10, 1.10):
+    beam("Crate skid", (x, crate_y, deck_top+.05), (.18, 6.25, .10), 20)
+for y in (crate_y-2.84, crate_y-.92, crate_y+.92, crate_y+2.84):
+    beam("Crate top brace", (0, y, deck_top+1.05), (2.63, .16, .07), 20)
+    for side in (-1, 1):
+        beam("Crate side brace", (side*1.30, y, deck_top+.56), (.07, .16, .97), 20)
+for y in (crate_y-1.72, crate_y+1.72):
+    for side in (-1, 1):
+        cable("Crate tie-down", (side*1.55,y,deck_top+.04), (side*1.31,y,deck_top+1.05), 21)
+    cable("Crate tie-down", (-1.31,y,deck_top+1.05), (1.31,y,deck_top+1.05), 21)
+crate_parts = parts[crate_start:]
+
 def aircraft_lashing(station):
     _, y, _ = installed_point(Vector((0, station, 0)) * cart_scale)
     left = (-1.53, deck_top+.088)
@@ -461,7 +478,7 @@ if not aircraft_only:
         bpy.data.objects.remove(original,do_unlink=True)
 # Alternate packed pose. The aircraft and wing dolly turn together.
 # Ammunition carts and the front-left stowage tray stay fixed to the wagon.
-reversible = {8, 9, 10, 16, 19, 20, 21, 22, 28, 30, 31}
+reversible = {8, 9, 10, 16, 22, 28, 30, 31}
 aircraft_y = [v.co.y for obj in aircraft for v in obj.data.vertices]
 pivot = (min(aircraft_y)+max(aircraft_y))/2
 front_parts = tuple(parts)
@@ -487,13 +504,15 @@ if not aircraft_only:
     ammunition = [part for part in front_parts if part.name.startswith(
         ("left VSC_AmmoCart", "right VSC_AmmoCart", "Cart tie-down")
     )]
+    ammo_surface = surface(ammunition, identity)
+    assert not surface(crate_parts, identity).overlap(ammo_surface), "Aircraft crate intersects ammunition carts"
     assert not surface(stowed, identity).overlap(surface(secured, identity)), "Packed parts intersect aircraft or restraints"
     for pose in (identity, reverse_pose):
         for part in stowed:
             mesh_pose = pose @ part.matrix_world
             assert all(deck_rear < (mesh_pose @ vertex.co).y < deck_front
                        for vertex in part.data.vertices), "Packed parts extend past the deck"
-        assert not surface(stowed, pose).overlap(surface(ammunition, identity)), "Packed parts intersect ammunition carts"
+        assert not surface(stowed, pose).overlap(ammo_surface), "Packed parts intersect ammunition carts"
 
 for part in front_parts:
     uv = part.data.uv_layers.active.data
@@ -544,7 +563,7 @@ palette = [(0.07,0.08,0.08),(.18,.19,.19),(.15,.19,.17),(.28,.23,.17),
 palette.extend([(.43,.47,.50),(.55,.56,.51),(.38,.27,.16),(.17,.26,.20),
                 (.07,.075,.08),(.17,.26,.20),(.07,.075,.08),(.37,.36,.31)])
 palette.extend([(.66,.50,.29)]*3)
-palette.extend([(.10,.17,.20),(.54,.55,.51),(.055,.06,.065),(.19,.20,.19)])
+palette.extend([(.34,.32,.22),(.23,.24,.18),(.68,.49,.29),(.19,.20,.19)])
 if aircraft_only:
     # Both models use the same material atlas and aircraft mask. The short
     # body contains no cart or cart tie-down geometry.
@@ -620,7 +639,7 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
         name = {"000":"AcesRailFlatcar","100":"AcesRailFlatcarLoaded"}.get(mask,"AcesRailFlatcarCargo"+mask)
     image = bpy.data.images.new(name, width=atlas_width, height=atlas_height, alpha=True)
     visible = [1]*8+[int(plane>0)]*3+[int(left>0)]*2+[int(right>0)]*2+[1]
-    visible += [int(value==2) for value in (plane,left,right)] + [int(plane>0)]*4
+    visible += [int(value==2) for value in (plane,left,right)] + [0,0,0,int(plane>0)]
     visible += [1]*5 + [int(plane>0),int(plane==0),1,int(plane>0)]
     alternate = [0]*atlas_columns
     for column in reversible:
@@ -641,3 +660,14 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
     save_atlas(image, body/(name+".png"))
     if mask == "000":
         save_atlas(image, media/"textures"/(name+".png"))
+    if not backwards and plane:
+        generic = visible[:]
+        for column in reversible:
+            generic[column] = 0
+        generic[19:22] = [1, 1, int(plane == 2)]
+        crate_atlas = np.zeros_like(atlas)
+        crate_atlas[:strip_height, :, :3] = atlas[:strip_height, :, :3]
+        crate_atlas[:strip_height, :, 3] = np.repeat(generic, tile_width)
+        image = bpy.data.images.new("Crated" + mask, width=atlas_width, height=atlas_height, alpha=True)
+        image.pixels.foreach_set(crate_atlas.ravel())
+        save_atlas(image, body/("AcesRailFlatcarCrated"+mask+".png"))

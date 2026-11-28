@@ -1,6 +1,8 @@
 # AceProject - Railroaded
 
-Enable AceProject - Railroaded alongside Railroader, Project Aces Core and Zombie Buddy. Ammunition cart transport works with those dependencies. Enable Project Aces F-16 Falcon to carry the F-16, the first supported aircraft. Railroaded must be enabled on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client.
+Enable AceProject - Railroaded alongside Railroader, Project Aces Core and Zombie Buddy. Ammunition cart transport works with those dependencies. Railroaded must be enabled on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client.
+
+Each aircraft pack is optional. Current profiles cover the F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey and MH-92 Nightfang. The F-16 uses its dedicated deck geometry. The other aircraft appear as crated cargo and each uses its own installed vehicle script and an unloading envelope for its airframe.
 
 On Railroader 3.2.0, use `/rrcar add 1 acesaircraft` from the locomotive on a multiplayer server with the permissions for that Railroader command. In solo, Railroader's debug console accepts `RR.Cars.attach("acesaircraft")` while driving a stopped locomotive. Use `acesaircraftonly` for the shorter aircraft-only wagon. The existing `acesf16` and `acesf16only` aliases also work.
 

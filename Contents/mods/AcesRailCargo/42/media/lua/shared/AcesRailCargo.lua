@@ -1,6 +1,5 @@
 require "Railroader/RR_API"
 require "Railroader/RR_Consist"
-require "VSC/Registry"
 
 AcesRailCargo = AcesRailCargo or {}
 local C = AcesRailCargo
@@ -10,19 +9,31 @@ C.cart = "Base.TrailerVSCAmmo"
 C.cartSetback = 8.19125
 C.channel = "AcesRailCargo"
 
--- A transport model, deck fit and unloading envelope are verified per aircraft.
-local transportTypes = {
+-- Clients can open the loading menu without approving local Java. The
+-- server always makes the final decision with its native transport profiles.
+local aircraftScripts = {
     ["Base.VSCF16Block40"] = true,
+    ["Base.VSCRafaleB"] = true,
+    ["Base.Cessna172"] = true,
+    ["Base.PA18SuperCub"] = true,
+    ["Base.MidwestHornet"] = true,
+    ["Base.MiG29"] = true,
+    ["Base.UH1BHuey"] = true,
+    ["Base.MH92Nightfang"] = true,
 }
 
-function C.canLoadAircraft(vehicle)
-    local aircraft = VSC.Registry.get(vehicle)
-    return aircraft ~= nil and transportTypes[aircraft.script] == true
+function C.aircraftProfile(script)
+    if not AcesRailroadedAircraftProfile or not script or script == "" then return end
+    local model, length, width = AcesRailroadedAircraftProfile(script):match("^([FC]):([%d.]+):([%d.]+)$")
+    if model then return model, tonumber(length), tonumber(width) end
 end
 
-function C.canRestoreAircraft()
-    -- The current cargo manifest can only contain an F-16 in its aircraft slot.
-    return VSC.Registry.vehicles["Base.VSCF16Block40"] ~= nil
+function C.canLoadAircraft(vehicle)
+    local script = vehicle:getScriptName()
+    if isClient() and not AcesRailroadedAircraftProfile then
+        return aircraftScripts[script] == true
+    end
+    return C.aircraftProfile(script) ~= nil
 end
 
 function C.tieDownsEnabled()

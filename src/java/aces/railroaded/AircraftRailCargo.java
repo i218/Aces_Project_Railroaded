@@ -23,6 +23,7 @@ import zombie.vehicles.*;
 @LuaClass(name="AcesRailroaded.AircraftRailCargo")
 public final class AircraftRailCargo {
     private static final String AIRCRAFT = "Base.VSCF16Block40";
+    private static final String RAFALE = "Base.VSCRafaleB";
     private static final String CART = "Base.TrailerVSCAmmo";
     private static final String RECEIPT = "VSCRailCargoReceipt";
     private static final int LEGACY_MAGIC = 0x56524331;
@@ -46,7 +47,8 @@ public final class AircraftRailCargo {
         "Base.MiG29", new Footprint(10.2, 7.4),
         "Base.UH1BHuey", ROTORCRAFT,
         "Base.MH92Nightfang", ROTORCRAFT,
-        "Base.VSCRafaleB", new Footprint(9, 6)
+        "Base.AH1SuperCobra", ROTORCRAFT,
+        RAFALE, new Footprint(9, 6)
     );
     private static final String[] LEGACY_FLIGHT_STATES = {
         "C172FlightData", "PA18FlightData", "MWHFlightData", "JetFlightData"
@@ -79,8 +81,9 @@ public final class AircraftRailCargo {
     @LuaMethod(name="AcesRailroadedAircraftProfile", global=true)
     public static String aircraftProfile(String script) {
         var limits = footprint(script);
-        return limits == null ? "" : (AIRCRAFT.equals(script) ? "F" : "C")
-            + ":" + limits.halfLength + ":" + limits.halfWidth;
+        if (limits == null) return "";
+        String display = AIRCRAFT.equals(script) ? "F" : RAFALE.equals(script) ? "A" : "C";
+        return display + ":" + limits.halfLength + ":" + limits.halfWidth;
     }
 
     private static Cargo readCargo(DataInputStream in, Path file) throws IOException {

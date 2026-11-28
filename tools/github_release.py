@@ -36,6 +36,8 @@ for plane, left, right in product(range(3), repeat=3):
     if plane:
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarReverse{mask}.png")
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarCrated{mask}.png")
+        RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarRafale{mask}.png")
+        RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarRafaleReverse{mask}.png")
 
 SOURCE = {
     "README.md", "CHANGELOG.txt", "src/java/aces/railroaded/AircraftRailCargo.java",
@@ -77,8 +79,16 @@ def audit_png(name, data):
             end = offset + 12 + size
             if kind not in PNG_CHUNKS or end > len(data):
                 break
+            payload = data[offset+8:end-4]
+            content, crc = data[offset+4:end-4], data[end-4:end]
+            if zlib.crc32(content) != struct.unpack(">I", crc)[0]:
+                break
+            # Compressed pixel bytes can accidentally resemble an email.
+            # Scan the registered metadata chunks and the expanded ICC profile.
+            if kind != b"IDAT":
+                scan(name, payload)
             if kind == b"iCCP":
-                profile, compressed = data[offset + 8:end - 4].split(b"\0", 1)
+                profile, compressed = payload.split(b"\0", 1)
                 if compressed[0] != 0:
                     break
                 scan(name, profile + zlib.decompress(compressed[1:]))
@@ -89,9 +99,10 @@ def audit_png(name, data):
 
 
 def audit_file(name, data):
-    scan(name, data)
     if name.endswith(".png"):
         audit_png(name, data)
+    else:
+        scan(name, data)
     if name == "preview.png" and struct.unpack_from(">II", data, 16) != (256, 256):
         raise ValueError("Workshop preview.png must be exactly 256x256")
     if name == JAR:

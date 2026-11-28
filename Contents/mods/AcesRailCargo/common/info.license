@@ -40,6 +40,16 @@ Railroaded further reduces detail for static carriage. No endorsement implied.
 https://sketchfab.com/3d-models/agm-88-harm-transport-cart-2c60dcae416e4af1a3d69914ff72a198
 https://creativecommons.org/licenses/by/4.0/
 
+Rafale B transport geometry and livery
+------------------------------------
+Based on the FlightGear Rafale B by Fabrice Kauffmann, February 2010,
+Escadron de chasse 1/7 Provence. The FlightGear archive includes GPL version 2.
+Project Aces adapted the model, livery and parked gear for the game and the
+two flatcars. The transport conversion uses tools/build-rail-flatcar.py
+with the Rafale-Transport.blend assembly. See README.md for the build inputs.
+Upstream archive:
+https://mirrors.ibiblio.org/flightgear/ftp/Archive/Version-2.x/Aircraft-2.0.0/RafaleB_20100205.zip
+
 FlightGear F-16 original copyright notice and credits
 ----------------------------------------------------
 This copyright notice extends to all files in this Flightgear F-16 package.

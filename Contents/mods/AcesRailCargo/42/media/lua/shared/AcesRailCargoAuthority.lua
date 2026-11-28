@@ -95,8 +95,12 @@ function C.handle(command, player, args)
         for slot = 1, lastSlot do
             mask[slot+1] = visualState(args.car, slot, status(args.car, slot), enabled)
         end
-        local crate = #receipt == 36 and C.aircraftProfile(AcesRailroadedCargoAircraft(args.car)) == "C"
-        local appearance = table.concat(mask) .. (crate and "C" or (reversed and "R" or ""))
+        local model = #receipt == 36 and C.aircraftProfile(AcesRailroadedCargoAircraft(args.car))
+        local presentation = ""
+        if model == "F" and reversed then presentation = "R" end
+        if model == "C" then presentation = "C" end
+        if model == "A" then presentation = reversed and "B" or "A" end
+        local appearance = table.concat(mask) .. presentation
         if args.withReceipt == true and #receipt == 36 and C.near(player, unit, 11) then
             return appearance .. ":" .. receipt
         end
@@ -132,12 +136,10 @@ function C.handle(command, player, args)
         local unsafe = slot == 0 and "unsafeAircraft" or "unsafeCart"
         if not integer(args.vehicle, 0, 32767) then return unsafe end
         local vehicle = getVehicleById(args.vehicle)
-        local loadRange = slot == 0 and 15 or C.cartSetback + 7.5
         if not vehicle or vehicle:getId() ~= args.vehicle
             or (slot == 0 and not C.canLoadAircraft(vehicle))
             or (slot ~= 0 and vehicle:getScriptName() ~= C.cart)
-            or not C.near(player, {x=vehicle:getX(), y=vehicle:getY(), level=unit.level}, 12)
-            or (vehicle:getX()-unit.x)^2 + (vehicle:getY()-unit.y)^2 > loadRange^2 then return unsafe end
+            or not C.canReachCargoVehicle(player, unit, slot, vehicle) then return unsafe end
         if slot == 0 then
             local receipt = aircraftStatus(args.car)
             if receipt ~= "empty" then return "busy" end

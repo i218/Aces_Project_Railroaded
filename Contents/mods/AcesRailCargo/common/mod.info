@@ -1,11 +1,11 @@
 name=AceProject - Railroaded
 id=AcesRailCargo
 description=Aircraft transport for Railroader and Project Aces Core.
-modversion=0.0.12
+modversion=0.0.13
 versionMin=42.21
 versionMax=42.22
-require=\ZombieBuddy,\Railroader,\VehicleSystemsCore
-loadModAfter=ZombieBuddy,Railroader,VehicleSystemsCore,AcesJavaBridge
+require=\ZombieBuddy,\Railroader,\ProjectAcesCore
+loadModAfter=ZombieBuddy,Railroader,ProjectAcesCore,AcesJavaBridge
 icon=icon.png
 poster=poster.png
 javaJarFile=media/java/AcesRailroaded.jar

@@ -1,3 +1,11 @@
+[h1]AceProject - Railroaded 0.0.13[/h1]
+[list]
+[*]Updated the F-16 transport model on both flatcars.
+[*]The Rafale B now has a dedicated transport model on both flatcars, with wheel chocks and optional tie-downs. It can face either way and is centred on the short flatcar to minimise overhang.
+[*]Added AH-1 SuperCobra transport when its aircraft pack is enabled.
+[*]Choose a specific aircraft from a list when several eligible aircraft are parked within loading range.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.12[/h1]
 [list]
 [*]Added rail transport for Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey and MH-92 Nightfang when their aircraft packs are enabled.

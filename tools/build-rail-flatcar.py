@@ -30,17 +30,23 @@ atlas_columns = 32
 tile_width, strip_height = 32, 64
 half_atlas_width, atlas_height = atlas_columns * tile_width, 512
 transport_regions = {
-    "Vehicles/VSC_F16Body": (8, 72, 384, 384),
-    "Vehicles/VSC_F16Detail06": (400, 72, 256, 256),
-    "Vehicles/VSC_F16Detail10": (664, 72, 256, 256),
-    "Vehicles/VSC_NavigationLens_Red": (400, 336, 24, 24),
-    "Vehicles/VSC_NavigationLens_Green": (432, 336, 24, 24),
-    "Exposed wing root": (464, 336, 24, 24),
-    "Vehicles/VSC_F16Detail03": (400, 368, 128, 128),
-    "Vehicles/VSC_F16Detail04": (536, 368, 128, 128),
-    "Vehicles/VSC_F16Detail05": (672, 368, 128, 128),
-    "Vehicles/VSC_F16StorageCanvas": (808, 368, 64, 128),
-    "Vehicles/VSC_F16Detail11": (880, 368, 128, 128),
+    "Vehicles/VSC_F16Body": (8, 72, 352, 352),
+    "Vehicles/VSC_F16Detail06": (648, 72, 176, 176),
+    "Vehicles/VSC_F16Detail10": (832, 72, 168, 168),
+    "Vehicles/VSC_F16Detail03": (648, 256, 112, 112),
+    "Vehicles/VSC_F16Detail04": (768, 256, 112, 112),
+    "Vehicles/VSC_F16Detail05": (888, 256, 112, 112),
+    "Vehicles/VSC_F16Detail11": (368, 352, 112, 112),
+    "Vehicles/VSC_F16StorageCanvas": (488, 352, 64, 128),
+    "Vehicles/VSC_NavigationLens_Red": (560, 352, 24, 24),
+    "Vehicles/VSC_NavigationLens_Green": (592, 352, 24, 24),
+    "Exposed wing root": (624, 376, 24, 24),
+}
+rafale_regions = {
+    "Rafale B | Escadron 17": (368, 72, 272, 272),
+    "Exposed attachment": (656, 376, 24, 24),
+    "Olive canvas": (688, 376, 24, 24),
+    "Canvas binding": (720, 376, 24, 24),
 }
 textured_parts = set()
 transport_images = {}
@@ -48,12 +54,15 @@ repo = Path(__file__).resolve().parents[1]
 cart_models = repo.parent / "ZomboidAcesCore/core/Contents/mods/VehicleSystemsCore/42/media/models_X"
 f16_models = repo.parent / "ZomboidAcesCore-F16cm-B40/packs/F16Falcon/Contents/mods/F16Falcon/42/media/models_X"
 transport_asset = repo.parent / "artwork/F16-Transport/F16-Transport.blend"
+rafale_asset = repo.parent / "artwork/Rafale-Transport/Rafale-Transport.blend"
 if "--cart-models" in sys.argv:
     cart_models = Path(sys.argv[sys.argv.index("--cart-models") + 1])
 if "--aircraft-models" in sys.argv:
     f16_models = Path(sys.argv[sys.argv.index("--aircraft-models") + 1])
 if "--transport-asset" in sys.argv:
     transport_asset = Path(sys.argv[sys.argv.index("--transport-asset") + 1])
+if "--rafale-transport-asset" in sys.argv:
+    rafale_asset = Path(sys.argv[sys.argv.index("--rafale-transport-asset") + 1])
 
 def beam(name, center, dimensions, palette):
     bpy.ops.mesh.primitive_cube_add(size=1, location=center)
@@ -195,17 +204,18 @@ def source_mesh(folder, name, *, faces_target=None):
 # Freeze F16/StorageProfiles.lua's transport presentation on the wagon:
 # exterior, the draped canvas, and no cockpit or airborne effects.
 aircraft = []
-def texture_transport_mesh(obj):
+def texture_transport_mesh(obj, regions):
     uv = obj.data.uv_layers.active.data
     for face in obj.data.polygons:
         material = obj.data.materials[face.material_index]
         material_name = material.name
         if material_name not in transport_images:
-            transport_images[material_name] = next(
+            source = next(
                 (node.image for node in material.node_tree.nodes if node.type == "TEX_IMAGE" and node.image),
                 None,
             ) if material.node_tree else None
-        x, y, width, height = transport_regions[material_name]
+            transport_images[material_name] = (source, tuple(material.diffuse_color[:3]))
+        x, y, width, height = regions[material_name]
         # The game meshes can use a repeated UV tile (notably V > 1 in
         # Blender). Rebase the whole face before packing it into the atlas.
         uv_points = [uv[loop].uv.copy() for loop in face.loop_indices]
@@ -272,7 +282,7 @@ for collection in (imported.collections if aircraft_only else imported.collectio
         if original.type == "MESH":
             body = copy_transport_mesh(original, alignment, original.name + " on pallet")
             aircraft.append(body)
-            texture_transport_mesh(body)
+            texture_transport_mesh(body, transport_regions)
 
 if not aircraft_only:
     def pack_assembly(collection, center, rotation):
@@ -289,7 +299,7 @@ if not aircraft_only:
         assert deck_rear < center[1]-(high[1]-low[1])/2 < center[1]+(high[1]-low[1])/2 < deck_front
         for obj in meshes:
             part = copy_transport_mesh(obj, packing, obj.name + " packed")
-            texture_transport_mesh(part)
+            texture_transport_mesh(part, transport_regions)
 
     for index, collection in enumerate(imported.collections[1:3]):
         pack_assembly(collection, (0, wing_cart_station, deck_top+.22+index*.38), Matrix.Identity(4))
@@ -354,16 +364,15 @@ for y in (crate_y-1.72, crate_y+1.72):
     cable("Crate tie-down", (-1.31,y,deck_top+1.05), (1.31,y,deck_top+1.05), 21)
 crate_parts = parts[crate_start:]
 
-def aircraft_lashing(station):
-    _, y, _ = installed_point(Vector((0, station, 0)) * cart_scale)
+def aircraft_lashing(y, airframe, cable_column, hook_column):
     left = (-1.53, deck_top+.088)
     right = (1.53, deck_top+.088)
     for x, z in (left, right):
-        hook(x, y, 30)
+        hook(x, y, hook_column)
     # Follow the upper convex envelope of the airframe section, as a taut
     # cable under tension would. Sample it in wagon space after landing pitch.
     section = []
-    for obj in aircraft:
+    for obj in airframe:
         for edge in obj.data.edges:
             a, b = (obj.data.vertices[i].co for i in edge.vertices)
             if (a.y-y)*(b.y-y) < 0:
@@ -399,11 +408,12 @@ def aircraft_lashing(station):
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.convert(target="MESH")
-    swatch(bpy.context.object, 16)
+    swatch(bpy.context.object, cable_column)
 
 
-aircraft_lashing(5.70 if aircraft_only else 3.35)
-aircraft_lashing(-2.62 if aircraft_only else -1.72)
+for station in ((5.70, -2.62) if aircraft_only else (3.35, -1.72)):
+    _, y, _ = installed_point(Vector((0, station, 0)) * cart_scale)
+    aircraft_lashing(y, aircraft, 16, 30)
 
 
 def chock(x, y, z, side, column, width=.27):
@@ -476,14 +486,74 @@ if not aircraft_only:
             parts.append(part)
     for original, _, _, _ in cart_parts:
         bpy.data.objects.remove(original,do_unlink=True)
+rafale_parts = set()
+rafale_airframe = []
+rafale_contacts = []
+with bpy.data.libraries.load(str(rafale_asset)) as (_, rafale):
+    rafale.collections = ["Rafale B Transport"]
+collection, = rafale.collections
+bpy.context.scene.collection.children.link(collection)
+bpy.context.view_layer.update()
+originals = [obj for obj in collection.all_objects if obj.type == "MESH"]
+stations = [(obj.matrix_world @ vertex.co).y * cart_scale
+            for obj in originals for vertex in obj.data.vertices]
+rafale_pivot = (min(stations)+max(stations))/2
+# The short wagon centres the airframe's actual bounds. The longer wagon
+# moves it forward to clear the cart slots while preserving both headings.
+rafale_offset = -rafale_pivot if aircraft_only else .45
+rafale_pivot += rafale_offset
+rafale_pose = Matrix.Translation((0, rafale_offset, pallet_top)) @ Matrix.Scale(cart_scale, 4)
+for original in originals:
+    model = copy_transport_mesh(original, rafale_pose, "Rafale " + original.name)
+    if original.name in ("NoseGear", "MainGearLeft", "MainGearRight"):
+        lower = [v.co.copy() for v in model.data.vertices if v.co.z < pallet_top+.055]
+        rafale_contacts.append(sum(lower, Vector()) / len(lower))
+    rafale_airframe.append(model)
+    texture_transport_mesh(model, rafale_regions)
+rafale_parts.update(rafale_airframe)
+for original in list(collection.all_objects):
+    bpy.data.objects.remove(original, do_unlink=True)
+for child in list(collection.children):
+    bpy.data.collections.remove(child)
+bpy.data.collections.remove(collection)
+
+rear_overhang = max(0, deck_rear - (min(stations)+rafale_offset))
+front_overhang = max(0, (max(stations)+rafale_offset) - deck_front)
+if aircraft_only:
+    assert abs(rear_overhang-front_overhang) < .001
+    assert max(rear_overhang, front_overhang)*rail_scale < .70
+    # The nose and fin may project past the deck, clear of the coupler gear.
+    assert all(vertex.co.z > deck_top+.20 for model in rafale_airframe for vertex in model.data.vertices
+               if not deck_rear <= vertex.co.y <= deck_front)
+else:
+    assert not (rear_overhang or front_overhang)
+print("Rafale overhang in tiles (rear, front):", rear_overhang*rail_scale, front_overhang*rail_scale)
+
+start = len(parts)
+assert len(rafale_contacts) == 3
+print("Rafale tyre contacts on deck:", [tuple(contact) for contact in rafale_contacts])
+for x, row, z in rafale_contacts:
+    width = min(.72, 2*(1.575-abs(x)))
+    assert width >= .30 and deck_rear+.55 < row < deck_front-.55
+    assert abs(z-pallet_top) < .055
+    beam("Rafale wheel pallet", (x, row, deck_top+.08), (width, 1.10, .16), 9)
+    for direction in (-1, 1):
+        chock(x, row+direction*.25, pallet_top, direction, 8)
+# Keep both straps ahead of the delta wing so their runs reach the deck
+# without passing through wings, canards or landing gear.
+for y in (2.70, 5.15):
+    aircraft_lashing(y+rafale_offset, rafale_airframe, 22, 22)
+rafale_parts.update(parts[start:])
+
 # Alternate packed pose. The aircraft and wing dolly turn together.
 # Ammunition carts and the front-left stowage tray stay fixed to the wagon.
-reversible = {8, 9, 10, 16, 22, 28, 30, 31}
+reversible = {8, 9, 10, 16, 28, 30, 31}
 aircraft_y = [v.co.y for obj in aircraft for v in obj.data.vertices]
 pivot = (min(aircraft_y)+max(aircraft_y))/2
 front_parts = tuple(parts)
 bpy.context.view_layer.update()
 reverse_pose = Matrix.Translation((0,2*pivot,0)) @ Matrix.Rotation(math.pi,4,"Z")
+rafale_reverse = Matrix.Translation((0,2*rafale_pivot,0)) @ Matrix.Rotation(math.pi,4,"Z")
 if not aircraft_only:
     def surface(objects, pose):
         vertices, faces = [], []
@@ -506,6 +576,8 @@ if not aircraft_only:
     )]
     ammo_surface = surface(ammunition, identity)
     assert not surface(crate_parts, identity).overlap(ammo_surface), "Aircraft crate intersects ammunition carts"
+    for pose in (identity, rafale_reverse):
+        assert not surface(rafale_parts, pose).overlap(ammo_surface), "Rafale cargo intersects ammunition carts"
     assert not surface(stowed, identity).overlap(surface(secured, identity)), "Packed parts intersect aircraft or restraints"
     for pose in (identity, reverse_pose):
         for part in stowed:
@@ -517,14 +589,14 @@ if not aircraft_only:
 for part in front_parts:
     uv = part.data.uv_layers.active.data
     column = int(uv[0].uv.x*atlas_columns)
-    if part not in textured_parts and column not in reversible:
+    if part not in textured_parts and part not in rafale_parts and column not in reversible:
         continue
     reverse = part.copy()
     reverse.name = part.name + " (reversed)"
     reverse.data = part.data.copy()
     bpy.context.collection.objects.link(reverse)
     matrix = part.matrix_world.copy()
-    reverse.matrix_world = reverse_pose @ matrix
+    reverse.matrix_world = (rafale_reverse if part in rafale_parts else reverse_pose) @ matrix
     for point in reverse.data.uv_layers.active.data:
         point.uv.x = point.uv.x*.5 + .5
         if part not in textured_parts:
@@ -560,10 +632,10 @@ bpy.ops.export_scene.fbx(filepath=str(media/"models_X/AcesRail"/(model_name+".fb
 
 palette = [(0.07,0.08,0.08),(.18,.19,.19),(.15,.19,.17),(.28,.23,.17),
            (.25,.21,.15),(.30,.25,.18),(.80,.64,.19),(.18,.18,.18)]
-palette.extend([(.43,.47,.50),(.55,.56,.51),(.38,.27,.16),(.17,.26,.20),
+palette.extend([(.83,.58,.20),(.38,.27,.16),(.38,.27,.16),(.17,.26,.20),
                 (.07,.075,.08),(.17,.26,.20),(.07,.075,.08),(.37,.36,.31)])
 palette.extend([(.66,.50,.29)]*3)
-palette.extend([(.34,.32,.22),(.23,.24,.18),(.68,.49,.29),(.19,.20,.19)])
+palette.extend([(.34,.32,.22),(.23,.24,.18),(.68,.49,.29),(.66,.50,.29)])
 if aircraft_only:
     # Both models use the same material atlas and aircraft mask. The short
     # body contains no cart or cart tie-down geometry.
@@ -573,7 +645,7 @@ palette.extend([(.24,.29,.27),(.11,.14,.13),(.17,.14,.11),(.38,.39,.35),(.23,.27
 palette.extend([(.15,.16,.16)]*(atlas_columns-len(palette)))
 
 atlas_width = 2*half_atlas_width
-wood = {3, 4, 5, 10}
+wood = {3, 4, 5, 9, 10}
 steel = {0, 1, 2, 23, 24, 26, 27}
 def color_at(column, x, y):
     base = palette[column]
@@ -595,8 +667,8 @@ atlas = np.zeros((atlas_height, atlas_width, 4), dtype=np.float32)
 strip = np.array([color_at((x//tile_width)%atlas_columns, x%tile_width, y)
                   for y in range(strip_height) for x in range(atlas_width)], dtype=np.float32)
 atlas[:strip_height, :, :3] = strip.reshape(strip_height, atlas_width, 3)
-for material, (x, y, width, height) in transport_regions.items():
-    source = transport_images[material]
+for material, (x, y, width, height) in (transport_regions | rafale_regions).items():
+    source, diffuse = transport_images[material]
     if source:
         source_width, source_height = source.size
         rgba = np.empty(source_width*source_height*4, dtype=np.float32)
@@ -606,7 +678,7 @@ for material, (x, y, width, height) in transport_regions.items():
         ys = np.arange(height)*source_height//height
         colors = pixels[ys[:, None], xs, :3]
     else:
-        colors = (.22, .23, .22)
+        colors = diffuse
     for offset in (0, half_atlas_width):
         atlas[y:y+height, offset+x:offset+x+width, :3] = colors
 
@@ -639,7 +711,7 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
         name = {"000":"AcesRailFlatcar","100":"AcesRailFlatcarLoaded"}.get(mask,"AcesRailFlatcarCargo"+mask)
     image = bpy.data.images.new(name, width=atlas_width, height=atlas_height, alpha=True)
     visible = [1]*8+[int(plane>0)]*3+[int(left>0)]*2+[int(right>0)]*2+[1]
-    visible += [int(value==2) for value in (plane,left,right)] + [0,0,0,int(plane>0)]
+    visible += [int(value==2) for value in (plane,left,right)] + [0,0,0,0]
     visible += [1]*5 + [int(plane>0),int(plane==0),1,int(plane>0)]
     alternate = [0]*atlas_columns
     for column in reversible:
@@ -671,3 +743,23 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
         image = bpy.data.images.new("Crated" + mask, width=atlas_width, height=atlas_height, alpha=True)
         image.pixels.foreach_set(crate_atlas.ravel())
         save_atlas(image, body/("AcesRailFlatcarCrated"+mask+".png"))
+    if plane:
+        rafale_visual = visible[:]
+        for column in reversible:
+            rafale_visual[column] = 0
+            rafale_visual[column+atlas_columns] = 0
+        side = atlas_columns if backwards else 0
+        rafale_visual[8+side] = 1
+        rafale_visual[9+side] = 1
+        rafale_visual[22+side] = int(plane == 2)
+        rafale_atlas = np.zeros_like(atlas)
+        rafale_atlas[:strip_height, :, :3] = atlas[:strip_height, :, :3]
+        rafale_atlas[:strip_height, :, 3] = np.repeat(rafale_visual, tile_width)
+        offset = half_atlas_width if backwards else 0
+        for x, y, width, height in rafale_regions.values():
+            rafale_atlas[y:y+height, offset+x:offset+x+width] = atlas[y:y+height, offset+x:offset+x+width]
+            rafale_atlas[y:y+height, offset+x:offset+x+width, 3] = 1
+        label = "AcesRailFlatcarRafale" + ("Reverse" if backwards else "") + mask
+        image = bpy.data.images.new(label, width=atlas_width, height=atlas_height, alpha=True)
+        image.pixels.foreach_set(rafale_atlas.ravel())
+        save_atlas(image, body/(label+".png"))

@@ -1,12 +1,12 @@
 # AceProject - Railroaded
 
-Enable AceProject - Railroaded alongside Railroader, Project Aces Core and Zombie Buddy. Ammunition cart transport works with those dependencies. Railroaded must be enabled on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client.
+Enable AceProject - Railroaded alongside Railroader, Project Aces Core and Zombie Buddy. Ammunition cart transport works with those dependencies. Railroaded must be enabled on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client. The component preserves vehicle data and reconciles transfers with the game's vehicle database.
 
-Each aircraft pack is optional. Current profiles cover the F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey and MH-92 Nightfang. The F-16 uses its dedicated deck geometry. The other aircraft appear as crated cargo and each uses its own installed vehicle script and an unloading envelope for its airframe.
+Each aircraft pack is optional. Current profiles cover the F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra. The F-16 has a dedicated model on both flatcars. The Rafale B rides on its landing gear on both flatcars and is centred on the short deck to minimise overhang. The other aircraft appear as crated cargo and use an unloading envelope for their airframe.
 
 On Railroader 3.2.0, use `/rrcar add 1 acesaircraft` from the locomotive on a multiplayer server with the permissions for that Railroader command. In solo, Railroader's debug console accepts `RR.Cars.attach("acesaircraft")` while driving a stopped locomotive. Use `acesaircraftonly` for the shorter aircraft-only wagon. The existing `acesf16` and `acesf16only` aliases also work.
 
-Park a supported aircraft near the wagon and shut down the engine. Exit the aircraft and right-click the ground while standing by the wagon. Open Aircraft flatcar and choose Load nearby aircraft. On a multiplayer client the first opening requests the wagon's status. Reopen the menu once the server has replied. If an aircraft pack is disabled while its aircraft is stored, enable it again before unloading.
+Park a supported aircraft near the wagon and shut down the engine. Exit the aircraft and right-click the ground while standing by the wagon. Open Aircraft flatcar and choose Load nearby aircraft. A submenu lists the candidates by name and vehicle ID when several aircraft are in reach. On a multiplayer client the first opening requests the wagon's status. Reopen the menu once the server has replied. If an aircraft pack is disabled while its aircraft is stored, enable it again before unloading.
 
 Press V near a loaded flatcar or use its ground context menu to unload to the left, right or behind it. The consist must be stopped and you must be on its level. Park the F-16 in either orientation before loading. It faces the same way relative to the wagon when unloaded. Leave room for the wings, nose and tail. A continuous floor at the same level must support the aircraft, including on custom elevated or basement tracks. A failed placement leaves the aircraft in the cargo manifest. The static F-16 on the deck stands on its landing gear on a transport pallet.
 
@@ -30,7 +30,7 @@ Rebuild the Java module with a JDK supported by Build 42 and the installed game'
 ./tools/Build-Java.ps1 -GameDirectory '<Project Zomboid directory>'
 ```
 
-The Blender builder reads cart meshes from a sibling `ZomboidAcesCore` checkout and wheel-reference meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. Both wagons read the F-16 transport assembly and its textures from the shared project artwork at `../artwork/F16-Transport/F16-Transport.blend`. Use `--transport-asset` to point to another location. With the inputs available, run the script once per wagon body:
+The Blender builder reads cart meshes from a sibling `ZomboidAcesCore` checkout and wheel-reference meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. Both wagons read the F-16 transport assembly and its textures from `../artwork/F16-Transport/F16-Transport.blend`, with `--transport-asset` as an override. Both wagons also read `../artwork/Rafale-Transport/Rafale-Transport.blend`, with `--rafale-transport-asset` as an override. With the inputs available, run the script once per wagon body:
 
 ```text
 blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AcesRailCargo/42/media

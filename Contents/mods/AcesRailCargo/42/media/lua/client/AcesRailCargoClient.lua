@@ -6,9 +6,9 @@ local nextVisualUpdate = 0
 
 local function receive(player, car, action, result, slot)
     if action == "view" then
-        local appearance, receipt = result:match("^([012%-][012%-][012%-][RC]?):(.+)$")
+        local appearance, receipt = result:match("^([012%-][012%-][012%-][RCAB]?):(.+)$")
         result = appearance or result
-        if not result:match("^[012%-][012%-][012%-][RC]?$") then return end
+        if not result:match("^[012%-][012%-][012%-][RCAB]?$") then return end
         if receipt and #receipt == 36 then
             status[car] = status[car] or {}
             status[car][0] = receipt
@@ -52,19 +52,22 @@ Events.OnServerCommand.Add(function(module, command, args)
     end
 end)
 
-local function nearbyVehicle(player, slot)
+local function nearbyVehicles(player, unit, slot)
     local vehicles = getCell():getVehicles():iterator()
-    local nearest, range = nil, 12^2
-    local level = player:getCurrentSquare():getZ()
+    local candidates = {}
     while vehicles:hasNext() do
         local v = vehicles:next()
         local eligible = (slot == 0 and C.canLoadAircraft(v)) or (slot ~= 0 and v:getScriptName() == C.cart)
-        if eligible and v:getCurrentSquare() and v:getCurrentSquare():getZ() == level then
-            local d = (v:getX() - player:getX())^2 + (v:getY() - player:getY())^2
-            if d < range then nearest, range = v, d end
+        if eligible and C.canReachCargoVehicle(player, unit, slot, v) then
+            local distance = (v:getX() - player:getX())^2 + (v:getY() - player:getY())^2
+            candidates[#candidates+1] = {vehicle = v, id = v:getId(), distance = distance}
         end
     end
-    return nearest
+    table.sort(candidates, function(a, b)
+        if a.distance == b.distance then return a.id < b.id end
+        return a.distance < b.distance
+    end)
+    return candidates
 end
 
 local directions = {{key = "left", side = -1}, {key = "right", side = 1}, {key = "rear", side = 0}}
@@ -135,12 +138,26 @@ local function addOptions(menu, player, car, slot, target)
     if not value or value == "busy" then
         menu:addOption(getText("IGUI_AcesRailCargo_busy")).notAvailable = true
     elseif value == "empty" then
-        local vehicle = nearbyVehicle(player, slot)
+        local unit = C.unit(car)
+        local candidates = unit and nearbyVehicles(player, unit, slot) or {}
         local key = slot == 0 and "load" or "loadCart"
-        local option = menu:addOption(getText("IGUI_AcesRailCargo_" .. key), target, function()
-            if vehicle then send(player, car, "load", {slot = slot, vehicle = vehicle:getId()}) end
-        end)
-        option.notAvailable = not vehicle
+        local label = getText("IGUI_AcesRailCargo_" .. key)
+        local function loadVehicle(_, id)
+            send(player, car, "load", {slot = slot, vehicle = id})
+        end
+        if slot == 0 and #candidates > 1 then
+            local option = menu:addOption(label)
+            local choices = ISContextMenu:getNew(menu)
+            menu:addSubMenu(option, choices)
+            for _, candidate in ipairs(candidates) do
+                local name = ISVehicleMenu.getVehicleDisplayName(candidate.vehicle)
+                choices:addOption(name .. " (" .. candidate.id .. ")", target, loadVehicle, candidate.id)
+            end
+        elseif candidates[1] then
+            menu:addOption(label, target, loadVehicle, candidates[1].id)
+        else
+            menu:addOption(label).notAvailable = true
+        end
     elseif #value == 36 and C.tieDownsEnabled() then
         local rendered = loaded[car] and loaded[car][slot+1]
         local action = rendered == "1" and "secureCargo" or "releaseCargo"
@@ -195,6 +212,8 @@ local function livery(bits)
     if bits and bits[1] ~= "0" then
         if bits.presentation == "C" then return "AcesRailFlatcarCrated" .. mask end
         if bits.presentation == "R" then return "AcesRailFlatcarReverse" .. mask end
+        if bits.presentation == "A" then return "AcesRailFlatcarRafale" .. mask end
+        if bits.presentation == "B" then return "AcesRailFlatcarRafaleReverse" .. mask end
     end
     if mask == "100" then return "AcesRailFlatcarLoaded" end
     return "AcesRailFlatcarCargo" .. mask

@@ -20,12 +20,22 @@ local aircraftScripts = {
     ["Base.MiG29"] = true,
     ["Base.UH1BHuey"] = true,
     ["Base.MH92Nightfang"] = true,
+    ["Base.AH1SuperCobra"] = true,
 }
 
 function C.aircraftProfile(script)
     if not AcesRailroadedAircraftProfile or not script or script == "" then return end
-    local model, length, width = AcesRailroadedAircraftProfile(script):match("^([FC]):([%d.]+):([%d.]+)$")
+    local model, length, width = AcesRailroadedAircraftProfile(script):match("^([FAC]):([%d.]+):([%d.]+)$")
     if model then return model, tonumber(length), tonumber(width) end
+end
+
+function C.canReachCargoVehicle(player, unit, slot, vehicle)
+    local square = vehicle:getCurrentSquare()
+    if not square or square:getZ() ~= unit.level then return false end
+    local x, y = vehicle:getX(), vehicle:getY()
+    local wagonRange = slot == 0 and 15 or C.cartSetback + 7.5
+    return C.near(player, {x=x, y=y, level=unit.level}, 12)
+       and (x-unit.x)^2 + (y-unit.y)^2 <= wagonRange^2
 end
 
 function C.canLoadAircraft(vehicle)

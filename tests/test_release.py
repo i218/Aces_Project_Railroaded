@@ -1,8 +1,10 @@
 import importlib.util
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 import zipfile
+import zlib
 
 script = Path(__file__).resolve().parents[1] / "tools/github_release.py"
 spec = importlib.util.spec_from_file_location("github_release", script)
@@ -29,6 +31,20 @@ class ReleaseTests(unittest.TestCase):
         exif = b"\0\0\0\0eXIf\0\0\0\0"
         with self.assertRaisesRegex(ValueError, "PNG metadata"):
             release.audit_png("fixture.png", header + exif)
+
+    def test_png_audits_metadata_without_treating_pixels_as_text(self):
+        def chunk(kind, data):
+            return (struct.pack(">I", len(data)) + kind + data
+                    + struct.pack(">I", zlib.crc32(kind + data)))
+
+        pattern = b"user" + b"@" + b"example.invalid"
+        header = b"\x89PNG\r\n\x1a\n" + chunk(
+            b"IHDR", struct.pack(">IIBBBBB", len(pattern), 1, 8, 0, 0, 0, 0))
+        pixels = chunk(b"IDAT", zlib.compress(b"\0" + pattern, 0)) + chunk(b"IEND", b"")
+        release.audit_file("fixture.png", header + pixels)
+        profile = chunk(b"iCCP", b"profile\0\0" + zlib.compress(pattern))
+        with self.assertRaisesRegex(ValueError, "Private metadata"):
+            release.audit_file("fixture.png", header + profile + pixels)
 
     def test_real_packages_and_untracked_work_file(self):
         with tempfile.TemporaryDirectory() as tmp:

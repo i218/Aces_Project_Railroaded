@@ -7,6 +7,7 @@ C.kind = "car_aces_f16"
 C.aircraftOnlyKind = "car_aces_f16_only"
 C.aircraft = "Base.VSCF16Block40"
 C.cart = "Base.TrailerVSCAmmo"
+C.cartSetback = 8.19125
 C.channel = "AcesRailCargo"
 
 function C.tieDownsEnabled()
@@ -14,7 +15,7 @@ function C.tieDownsEnabled()
     return options and options.VisualTieDowns == true
 end
 local fullFlatcar = {
-    seats = 0, trucks = 2, bodyLength = 19.0, bodyWidth = 4.7, couplerOver = 0.55,
+    seats = 0, trucks = 2, bodyLength = 20.5825, bodyWidth = 4.7, couplerOver = 0.55,
     truckFrac = 0.72, truckAxleHalf = 0.89, mass = 29, cutHeight = 4.05,
     animal = "rr_car_aces_f16", truckAnimal = "rr_car_bx40_truck",
     couplerAnimal = "rr_car_bx40_coupler",
@@ -61,6 +62,12 @@ function C.near(player, unit, range)
     local square = player and player:getCurrentSquare()
     if not square or square:getZ() ~= unit.level or player:isDead() or player:getVehicle() then return false end
     local dx, dy = player:getX() - unit.x, player:getY() - unit.y
+    if unit.kind == C.kind then
+        local fx, fy = C.facing(unit)
+        local extension = (RR.Consist.KINDS[C.kind].bodyLength - 19.0) / 2
+        local shift = math.max(-extension, math.min(extension, dx * fx + dy * fy))
+        dx, dy = dx - shift * fx, dy - shift * fy
+    end
     return dx * dx + dy * dy <= range * range
 end
 
@@ -90,7 +97,8 @@ function C.nearest(player, trainId, square)
                 if C.isFlatcar(unit.kind) and unit.x and unit.z then
                     local dx, dy = player:getX() - unit.x, player:getY() - unit.y
                     local dist = square and targetDistance(unit, square) or (not square and dx*dx+dy*dy)
-                    if dist and dist <= range and C.near(player, {x=unit.x, y=unit.y, level=math.floor(unit.z + 0.5)}, 11) then
+                    unit.level = math.floor(unit.z + 0.5)
+                    if dist and dist <= range and C.near(player, unit, 11) then
                         nearest, kind, range = unit.id, unit.kind, dist
                     end
                 end

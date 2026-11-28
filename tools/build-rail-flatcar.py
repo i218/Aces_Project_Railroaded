@@ -2,31 +2,58 @@ import bpy
 import bmesh
 import itertools
 import math
+import numpy as np
+import struct
 import sys
 from pathlib import Path
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 media = Path(sys.argv[-1])
 parts = []
 aircraft_only = "--aircraft-only" in sys.argv
 model_name = "AcesRailFlatcarAircraft" if aircraft_only else "AcesRailFlatcar"
-half_length = 6.65 if aircraft_only else 9.05
-deck_top = 1.157
-plane_offset = -.794 if aircraft_only else 1.35
-truck_station = 4.35 if aircraft_only else 6.51
-cart_span = 1.115
-cart_station = -7.15
 rail_scale = 1.05
+deck_rear, deck_front = (-6.65, 6.65) if aircraft_only else (-11.0, 7.65 + 1/rail_scale)
+deck_center = (deck_rear + deck_front) / 2
+half_length = (deck_front - deck_rear) / 2
+deck_top = 1.157
+plane_offset = -.794
+truck_station = 4.35 if aircraft_only else half_length*.72
+cart_span = 1.115
+cart_station = -9.0
+wing_cart_station = 4.80
+tail_rack_station = -4.36
 cart_scale = 1 / rail_scale
 atlas_columns = 32
+tile_width, strip_height = 32, 64
+half_atlas_width, atlas_height = atlas_columns * tile_width, 512
+transport_regions = {
+    "Vehicles/VSC_F16Body": (8, 72, 384, 384),
+    "Vehicles/VSC_F16Detail06": (400, 72, 256, 256),
+    "Vehicles/VSC_F16Detail10": (664, 72, 256, 256),
+    "Vehicles/VSC_NavigationLens_Red": (400, 336, 24, 24),
+    "Vehicles/VSC_NavigationLens_Green": (432, 336, 24, 24),
+    "Exposed wing root": (464, 336, 24, 24),
+    "Vehicles/VSC_F16Detail03": (400, 368, 128, 128),
+    "Vehicles/VSC_F16Detail04": (536, 368, 128, 128),
+    "Vehicles/VSC_F16Detail05": (672, 368, 128, 128),
+    "Vehicles/VSC_F16StorageCanvas": (808, 368, 64, 128),
+    "Vehicles/VSC_F16Detail11": (880, 368, 128, 128),
+}
+textured_parts = set()
+transport_images = {}
 repo = Path(__file__).resolve().parents[1]
 cart_models = repo.parent / "ZomboidAcesCore/core/Contents/mods/VehicleSystemsCore/42/media/models_X"
 f16_models = repo.parent / "ZomboidAcesCore-F16cm-B40/packs/F16Falcon/Contents/mods/F16Falcon/42/media/models_X"
+transport_asset = repo.parent / "artwork/F16-Transport/F16-Transport.blend"
 if "--cart-models" in sys.argv:
     cart_models = Path(sys.argv[sys.argv.index("--cart-models") + 1])
 if "--aircraft-models" in sys.argv:
     f16_models = Path(sys.argv[sys.argv.index("--aircraft-models") + 1])
+if "--transport-asset" in sys.argv:
+    transport_asset = Path(sys.argv[sys.argv.index("--transport-asset") + 1])
 
 def beam(name, center, dimensions, palette):
     bpy.ops.mesh.primitive_cube_add(size=1, location=center)
@@ -50,50 +77,50 @@ def beam(name, center, dimensions, palette):
             loop.uv = ((palette + u) / atlas_columns, v)
     parts.append(part)
 
-beam("Steel deck", (0, 0, 1.04), (3.43, 2*half_length, .20), 1)
-beam("Center sill", (0, 0, .74), (.67, 2*half_length-.07, .42), 0)
+beam("Steel deck", (0, deck_center, 1.04), (3.43, 2*half_length, .20), 1)
+beam("Center sill", (0, deck_center, .74), (.67, 2*half_length-.07, .42), 0)
 for side in (-1, 1):
-    beam("Side sill", (side*1.62, 0, .88), (.16, 2*half_length, .38), 2)
-    beam("Sill top flange", (side*1.65, 0, 1.08), (.18, 2*half_length-.10, .038), 23)
-    beam("Sill bottom flange", (side*1.65, 0, .69), (.18, 2*half_length-.10, .045), 24)
-    beam("Tie rail", (side*1.61, 0, 1.17), (.08, 2*half_length-.40, .06), 0)
+    beam("Side sill", (side*1.62, deck_center, .88), (.16, 2*half_length, .38), 2)
+    beam("Sill top flange", (side*1.65, deck_center, 1.08), (.18, 2*half_length-.10, .038), 23)
+    beam("Sill bottom flange", (side*1.65, deck_center, .69), (.18, 2*half_length-.10, .045), 24)
+    beam("Tie rail", (side*1.61, deck_center, 1.17), (.08, 2*half_length-.40, .06), 0)
     for end in (-1, 1):
-        y = end*(half_length-.11)
+        y = deck_center+end*(half_length-.11)
         beam("End marking", (side*1.37, y, 1.149), (.42, .18, .022), 6)
-        beam("Bolster pad", (side*.73, end*truck_station, .63), (.55, 1.02, .20), 0)
-        beam("End grab iron", (side*1.18, end*(half_length+.015), 1.01), (.36, .045, .038), 26)
-        beam("End reflector", (side*1.37, end*(half_length+.008), .89), (.16, .024, .065), 6)
-        beam("Step tread", (side*1.59, end*(half_length-.31), .60), (.36, .40, .07), 24)
+        beam("Bolster pad", (side*.73, deck_center+end*truck_station, .63), (.55, 1.02, .20), 0)
+        beam("End grab iron", (side*1.18, deck_center+end*(half_length+.015), 1.01), (.36, .045, .038), 26)
+        beam("End reflector", (side*1.37, deck_center+end*(half_length+.008), .89), (.16, .024, .065), 6)
+        beam("Step tread", (side*1.59, deck_center+end*(half_length-.31), .60), (.36, .40, .07), 24)
         for dy in (-.15, .15):
-            beam("Step hanger", (side*1.73, end*(half_length-.31)+dy, .77), (.036, .040, .36), 24)
+            beam("Step hanger", (side*1.73, deck_center+end*(half_length-.31)+dy, .77), (.036, .040, .36), 24)
     for index in range(-int(half_length), int(half_length)+1):
-        y = index*.92
+        y = deck_center+index*.92
         beam("Sill gusset", (side*1.710, y, .885), (.026, .14, .33), 23)
         for z in (.78, .99):
             beam("Sill rivet", (side*1.729, y, z), (.024, .035, .035), 26)
     for end in (-1, 1):
-        beam("Data placard", (side*1.724, end*1.80, .88), (.024, .70, .19), 27)
+        beam("Data placard", (side*1.724, deck_center+end*1.80, .88), (.024, .70, .19), 27)
 
 for y in range(-int(half_length)+1, int(half_length), 2):
-    beam("Cross member", (0, y, .89), (3.22, .16, .20), 0)
+    beam("Cross member", (0, deck_center+y, .89), (3.22, .16, .20), 0)
 plank_count = int(2*(half_length-.15)/.233)
 plank_pitch = 2*(half_length-.15)/plank_count
 for i in range(plank_count):
-    y = -half_length+.15+(i+.5)*plank_pitch
+    y = deck_rear+.15+(i+.5)*plank_pitch
     beam("Deck plank", (0, y, 1.148), (3.15, plank_pitch-.005, .018), 3 + (i*13+i//7)%3)
     for x in (-1.38, 1.38):
         beam("Plank fastener", (x, y, deck_top+.0007), (.030, .027, .002), 25)
 if not aircraft_only:
     # The expanded aft deck supports both cargo carts at full scale.
     for side in (-1, 1):
-        beam("Aft deck extension", (side*1.96,-6.68,1.057), (.55,4.76,.20), 2)
-        beam("Aft tie rail", (side*2.21,-6.71,1.16), (.07,4.65,.06), 23)
-        for y in (-8.55, -7.40, -6.25, -5.10, -4.45):
-            beam("Aft extension bracket", (side*1.90,y,.88), (.53,.16,.21), 24)
+        beam("Aft deck extension", (side*1.96,cart_station+.47,1.057), (.55,4.76,.20), 2)
+        beam("Aft tie rail", (side*2.21,cart_station+.44,1.16), (.07,4.65,.06), 23)
+        for offset in (-1.40, -.25, .90, 2.05, 2.70):
+            beam("Aft extension bracket", (side*1.90,cart_station+offset,.88), (.53,.16,.21), 24)
 for end in (-1, 1):
     width = 4.48 if end < 0 and not aircraft_only else 3.44
-    beam("End sill", (0, end*(half_length-.108), .94), (width, .18, .38), 2)
-    beam("Draft gear housing", (0, end*(half_length-.19), .82), (.69,.43,.30), 24)
+    beam("End sill", (0, deck_center+end*(half_length-.108), .94), (width, .18, .38), 2)
+    beam("Draft gear housing", (0, deck_center+end*(half_length-.19), .82), (.69,.43,.30), 24)
 
 
 def swatch(obj, column):
@@ -126,13 +153,14 @@ def cable(name, start, end, column):
 
 if not aircraft_only:
     for side, cart_cable in ((-1,17),(1,18)):
-        for anchor_y, cart_y in ((-5.72,-6.36),(-8.52,-7.86)):
+        for anchor, cart in ((1.43,.79),(-1.37,-.71)):
+            anchor_y, cart_y = cart_station + anchor, cart_station + cart
             x = side*2.11
             hook(x,anchor_y)
             cable("Cart tie-down", (x,anchor_y,deck_top+.088),
                   (side*1.29,cart_y,1.78),cart_cable)
 
-def source_mesh(folder, name, *, faces_target=None, dissolve_planar=False, source_uv=False):
+def source_mesh(folder, name, *, faces_target=None):
     # The shipped DirectX meshes store Y up and Z forward.
     lines = iter((folder / (name + ".x")).read_text(encoding="utf-8").splitlines())
     next(lines)
@@ -149,22 +177,9 @@ def source_mesh(folder, name, *, faces_target=None, dissolve_planar=False, sourc
     data = bpy.data.meshes.new(name)
     data.from_pydata(vertices,[],faces)
     data.update()
-    if source_uv:
-        for line in lines:
-            if line.strip() == "MeshTextureCoords {":
-                break
-        coords = [tuple(map(float, next(lines).strip(";, ").split(";")))
-                  for _ in range(int(next(lines).strip(";")))]
-        uv = data.uv_layers.new().data
-        for loop in data.loops:
-            u, v = coords[loop.vertex_index]
-            uv[loop.index].uv = ((19.04 + .92*u)/atlas_columns, .02 + .96*(1-v))
     bm = bmesh.new()
     bm.from_mesh(data)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.00008)
-    if dissolve_planar:
-        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(2),
-                                 verts=list(bm.verts), edges=list(bm.edges))
     bm.to_mesh(data)
     bm.free()
     obj = bpy.data.objects.new(name,data)
@@ -180,35 +195,33 @@ def source_mesh(folder, name, *, faces_target=None, dissolve_planar=False, sourc
 # Freeze F16/StorageProfiles.lua's transport presentation on the wagon:
 # exterior, the draped canvas, and no cockpit or airborne effects.
 aircraft = []
-def airframe(name, column, *, dissolve_planar=False, source_uv=False):
-    obj = source_mesh(f16_models, "VSC_F16" + name, dissolve_planar=dissolve_planar, source_uv=source_uv)
-    aircraft.append((obj, column))
-    return obj
+def texture_transport_mesh(obj):
+    uv = obj.data.uv_layers.active.data
+    for face in obj.data.polygons:
+        material = obj.data.materials[face.material_index]
+        material_name = material.name
+        if material_name not in transport_images:
+            transport_images[material_name] = next(
+                (node.image for node in material.node_tree.nodes if node.type == "TEX_IMAGE" and node.image),
+                None,
+            ) if material.node_tree else None
+        x, y, width, height = transport_regions[material_name]
+        # The game meshes can use a repeated UV tile (notably V > 1 in
+        # Blender). Rebase the whole face before packing it into the atlas.
+        uv_points = [uv[loop].uv.copy() for loop in face.loop_indices]
+        tile_u = math.floor(sum(point.x for point in uv_points) / len(uv_points))
+        tile_v = math.floor(sum(point.y for point in uv_points) / len(uv_points))
+        for loop, (u, v) in zip(face.loop_indices, uv_points):
+            uv[loop].uv = ((x + 1 + min(1, max(0, u-tile_u)) * (width-2)) / half_atlas_width,
+                           (y + 1 + min(1, max(0, v-tile_v)) * (height-2)) / atlas_height)
+    obj.data.materials.clear()
+    textured_parts.add(obj)
+    parts.append(obj)
 
 
-airframe("Airframe_BodyFixed", 8)
-airframe("Airframe_BodyRadome", 9)
-airframe("Airframe_Detail06FixedNoSeat_DebugOther", 8)
-airframe("Airframe_Detail10_DebugOther", 8)
-airframe("MotionCanopy_Detail05", 8)
-canvas_cover = airframe("StorageDrape", 19, source_uv=True)
-for name in ("Rudder", "NoseStrut", "NoseSupport", "NoseSupportLink01",
-             "GearDoorNose", "GearDoorNoseInner"):
-    airframe("Motion" + name, 8)
-nose_wheel = airframe("MotionNoseWheel_Detail05", 21)
-main_wheels = []
-for side in ("L", "R"):
-    airframe(f"MotionLef{side}_Body", 8, dissolve_planar=True)
-    for control in ("Tail", "Aileron", "Flap", "GearDoor"):
-        airframe(f"Motion{control}{side}_Body", 8)
-    for brake in ("L", "U"):
-        airframe(f"MotionBrake{side}{brake}_Body", 8)
-    airframe(f"MotionMainStrut{side}", 20)
-    for link in range(1, 5):
-        airframe(f"MotionMainStrut{side}Link{link:02}", 20)
-    main_wheels.append(airframe(f"MotionMainWheel{side}_Detail05", 21))
-for petal in range(1, 13):
-    airframe(f"MotionNozzlePetal{petal:02}", 22)
+nose_wheel = source_mesh(f16_models, "VSC_F16MotionNoseWheel_Detail05")
+main_wheels = [source_mesh(f16_models, f"VSC_F16MotionMainWheel{side}_Detail05")
+               for side in ("L", "R")]
 
 def lowest(wheel):
     return min((vertex.co for vertex in wheel.data.vertices), key=lambda co: co.z)
@@ -233,23 +246,83 @@ def installed_point(co):
     return (x, y + plane_offset, z + height)
 
 
-for obj, column in aircraft:
-    for vertex in obj.data.vertices:
+for wheel in (nose_wheel, *main_wheels):
+    for vertex in wheel.data.vertices:
         vertex.co = installed_point(vertex.co)
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bm.normal_update()
-    for face in bm.faces:
-        face.smooth = True
-    for edge in bm.edges:
-        edge.smooth = edge.is_manifold and edge.calc_face_angle() < math.radians(35)
-    bm.to_mesh(obj.data)
-    bm.free()
-    obj.data.update()
-    if obj == canvas_cover:
-        parts.append(obj)
-    else:
-        swatch(obj, column)
+
+names = ("Aircraft", "Left wing assembly", "Right wing assembly", "Vertical tail assembly",
+         "Left stabilizer assembly", "Right stabilizer assembly")
+with bpy.data.libraries.load(str(transport_asset)) as (_, imported):
+    imported.collections = list(names)
+for collection in imported.collections:
+    bpy.context.scene.collection.children.link(collection)
+bpy.context.view_layer.update()
+
+def copy_transport_mesh(original, transform, name):
+    mesh = original.data.copy()
+    mesh.transform(transform @ original.matrix_world)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+alignment = (Matrix.Translation((0, plane_offset, pallet_top))
+             @ Matrix.Scale(cart_scale, 4))
+for collection in (imported.collections if aircraft_only else imported.collections[:1]):
+    for original in collection.all_objects:
+        if original.type == "MESH":
+            body = copy_transport_mesh(original, alignment, original.name + " on pallet")
+            aircraft.append(body)
+            texture_transport_mesh(body)
+
+if not aircraft_only:
+    def pack_assembly(collection, center, rotation):
+        meshes = [obj for obj in collection.objects if obj.type == "MESH"]
+        packing = rotation @ Matrix.Scale(cart_scale, 4)
+        coordinates = [packing @ obj.matrix_world @ v.co
+                       for obj in meshes for v in obj.data.vertices]
+        low = [min(v[i] for v in coordinates) for i in range(3)]
+        high = [max(v[i] for v in coordinates) for i in range(3)]
+        packing = Matrix.Translation((center[0]-(low[0]+high[0])/2,
+                                      center[1]-(low[1]+high[1])/2,
+                                      center[2]-low[2])) @ packing
+        assert abs(center[0]) + (high[0]-low[0])/2 < 2.2
+        assert deck_rear < center[1]-(high[1]-low[1])/2 < center[1]+(high[1]-low[1])/2 < deck_front
+        for obj in meshes:
+            part = copy_transport_mesh(obj, packing, obj.name + " packed")
+            texture_transport_mesh(part)
+
+    for index, collection in enumerate(imported.collections[1:3]):
+        pack_assembly(collection, (0, wing_cart_station, deck_top+.22+index*.38), Matrix.Identity(4))
+    pack_assembly(imported.collections[3], (0, tail_rack_station, deck_top+.13),
+                  Matrix.Rotation(math.pi/2, 4, "Y"))
+    for side, collection in zip((1, -1), imported.collections[4:]):
+        pack_assembly(collection, (side*.87, tail_rack_station, deck_top+.39), Matrix.Identity(4))
+
+    # A dedicated wheeled dolly travels with the aircraft, independently of
+    # the two player-loadable ammunition carts.
+    for x in (-1.07, 1.07):
+        beam("Wing dolly runner", (x, wing_cart_station, deck_top+.16), (.18, 3.38, .12), 31)
+    for end in (-1, 1):
+        y = wing_cart_station+end*.90
+        beam("Wing dolly crossmember", (0, y, deck_top+.15), (2.35, .22, .12), 31)
+        beam("Wing dolly cradle", (0, y, deck_top+.19), (2.67, .25, .06), 31)
+        for x in (-1.08, 1.08):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=.10, depth=.14,
+                                               location=(x, y, deck_top+.10),
+                                               rotation=(0, math.pi/2, 0))
+            bpy.context.object.name = "Wing dolly wheel"
+            swatch(bpy.context.object, 31)
+    for end in (-1, 1):
+        beam("Tail cradle crosspiece", (0, tail_rack_station+end*.67, deck_top+.064),
+             (3.48, .21, .128), 31)
+    for side in (-1, 1):
+        beam("Tail cradle upper support", (side*1.36, tail_rack_station, deck_top+.24),
+             (.22, 2.2, .30), 31)
+
+for collection in imported.collections:
+    for obj in list(collection.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    bpy.data.collections.remove(collection)
 
 # Three tire positions determine the pallet. Its skids and top boards
 # share the loaded flag with the aircraft.
@@ -273,7 +346,7 @@ def aircraft_lashing(station):
     # Follow the upper convex envelope of the airframe section, as a taut
     # cable under tension would. Sample it in wagon space after landing pitch.
     section = []
-    for obj, _ in aircraft:
+    for obj in aircraft:
         for edge in obj.data.edges:
             a, b = (obj.data.vertices[i].co for i in edge.vertices)
             if (a.y-y)*(b.y-y) < 0:
@@ -312,8 +385,8 @@ def aircraft_lashing(station):
     swatch(bpy.context.object, 16)
 
 
-aircraft_lashing(5.70)
-aircraft_lashing(-2.62)
+aircraft_lashing(5.70 if aircraft_only else 3.35)
+aircraft_lashing(-2.62 if aircraft_only else -1.72)
 
 
 def chock(x, y, z, side, column, width=.27):
@@ -345,8 +418,9 @@ for wheel in (nose_wheel, *main_wheels):
             low_tyre.append(a.lerp(b, (top-a.z)/(b.z-a.z)).y)
     chock(x, min(low_tyre)-.010, pallet_top, -1, 28, width)
     chock(x, max(low_tyre)+.010, pallet_top, 1, 28, width)
+    bpy.data.objects.remove(wheel, do_unlink=True)
 
-stow_x, stow_y = -1.15, half_length-.89
+stow_x, stow_y = -1.15, deck_front-.89
 beam("Chock storage tray", (stow_x, stow_y, deck_top+.026), (.69,.85,.052), 29)
 for side in (-1, 1):
     beam("Chock tray side lip", (stow_x+side*.33, stow_y, deck_top+.065), (.035,.85,.038), 29)
@@ -356,11 +430,11 @@ for side in (-1, 1):
 for x, y, z in contacts:
     assert abs(z + height - pallet_top) < .008
     assert abs(x) < 1.43 and abs(y + plane_offset - center_y) < pallet_length / 2
-assert max(abs(v.co.y) for obj, _ in aircraft for v in obj.data.vertices) < half_length
+assert all(deck_rear < v.co.y < deck_front for obj in aircraft for v in obj.data.vertices)
 print("Aircraft tire contacts on pallet", [(round(x, 4), round(y + plane_offset, 4),
                                             round(z + height, 4)) for x, y, z in contacts])
 print("F-16 exterior bounds in model units", [
-    tuple(round(fn(v.co[i] for obj, _ in aircraft for v in obj.data.vertices), 4)
+    tuple(round(fn(v.co[i] for obj in aircraft for v in obj.data.vertices), 4)
           for fn in (min, max))
     for i in range(3)
 ])
@@ -385,31 +459,63 @@ if not aircraft_only:
             parts.append(part)
     for original, _, _, _ in cart_parts:
         bpy.data.objects.remove(original,do_unlink=True)
-# Alternate packed pose. Only the airframe and its transport hardware turn;
-# carts and the front-left stowage tray remain attached to the wagon.
-reversible = {8, 9, 10, 16, 19, 20, 21, 22, 28, 30}
-aircraft_y = [v.co.y for obj, _ in aircraft for v in obj.data.vertices]
+# Alternate packed pose. The aircraft and wing dolly turn together.
+# Ammunition carts and the front-left stowage tray stay fixed to the wagon.
+reversible = {8, 9, 10, 16, 19, 20, 21, 22, 28, 30, 31}
+aircraft_y = [v.co.y for obj in aircraft for v in obj.data.vertices]
 pivot = (min(aircraft_y)+max(aircraft_y))/2
 front_parts = tuple(parts)
 bpy.context.view_layer.update()
+reverse_pose = Matrix.Translation((0,2*pivot,0)) @ Matrix.Rotation(math.pi,4,"Z")
+if not aircraft_only:
+    def surface(objects, pose):
+        vertices, faces = [], []
+        for obj in objects:
+            mesh_pose = pose @ obj.matrix_world
+            start = len(vertices)
+            vertices.extend(mesh_pose @ vertex.co for vertex in obj.data.vertices)
+            faces.extend(tuple(start+i for i in face.vertices) for face in obj.data.polygons)
+        return BVHTree.FromPolygons(vertices, faces)
+
+    identity = Matrix.Identity(4)
+    stowed = [part for part in textured_parts if part.name.endswith(" packed")]
+    secured = aircraft + [
+        part for part in front_parts
+        if part.name.startswith(("Fuselage lashing", "Wheel chock"))
+        and int(part.data.uv_layers.active.data[0].uv.x*atlas_columns) in (16, 28)
+    ]
+    ammunition = [part for part in front_parts if part.name.startswith(
+        ("left VSC_AmmoCart", "right VSC_AmmoCart", "Cart tie-down")
+    )]
+    assert not surface(stowed, identity).overlap(surface(secured, identity)), "Packed parts intersect aircraft or restraints"
+    for pose in (identity, reverse_pose):
+        for part in stowed:
+            mesh_pose = pose @ part.matrix_world
+            assert all(deck_rear < (mesh_pose @ vertex.co).y < deck_front
+                       for vertex in part.data.vertices), "Packed parts extend past the deck"
+        assert not surface(stowed, pose).overlap(surface(ammunition, identity)), "Packed parts intersect ammunition carts"
+
 for part in front_parts:
     uv = part.data.uv_layers.active.data
     column = int(uv[0].uv.x*atlas_columns)
-    if column not in reversible:
+    if part not in textured_parts and column not in reversible:
         continue
     reverse = part.copy()
     reverse.name = part.name + " (reversed)"
     reverse.data = part.data.copy()
     bpy.context.collection.objects.link(reverse)
     matrix = part.matrix_world.copy()
-    reverse.matrix_world = (Matrix.Translation((0,2*pivot,0))
-                            @ Matrix.Rotation(math.pi,4,"Z") @ matrix)
+    reverse.matrix_world = reverse_pose @ matrix
     for point in reverse.data.uv_layers.active.data:
         point.uv.x = point.uv.x*.5 + .5
+        if part not in textured_parts:
+            point.uv.y *= strip_height/atlas_height
     parts.append(reverse)
 for part in front_parts:
     for point in part.data.uv_layers.active.data:
         point.uv.x *= .5
+        if part not in textured_parts:
+            point.uv.y *= strip_height/atlas_height
 
 
 bpy.ops.object.select_all(action="DESELECT")
@@ -420,6 +526,7 @@ bpy.ops.object.join()
 mesh = bpy.context.object
 mesh.name = model_name
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+mesh.data.transform(Matrix.Translation((0, -deck_center, 0)))
 bpy.ops.object.armature_add()
 armature = bpy.context.object
 armature.name = "Arm"
@@ -446,23 +553,12 @@ if aircraft_only:
 palette.extend([(.24,.29,.27),(.11,.14,.13),(.17,.14,.11),(.38,.39,.35),(.23,.27,.24),(.83,.58,.20),(.83,.58,.20)])
 palette.extend([(.15,.16,.16)]*(atlas_columns-len(palette)))
 
-tile_width, tile_height = 24, 64
-atlas_width = atlas_columns*tile_width*2
+atlas_width = 2*half_atlas_width
 wood = {3, 4, 5, 10}
 steel = {0, 1, 2, 23, 24, 26, 27}
-canvas_path = f16_models.parent / "textures/Vehicles/VSC_F16StorageCanvas.png"
-canvas = bpy.data.images.load(str(canvas_path))
-canvas_pixels = canvas.pixels[:]
-canvas_w, canvas_h = canvas.size
-
 def color_at(column, x, y):
-    if column == 19:
-        sx = x * canvas_w // tile_width
-        sy = y * canvas_h // tile_height
-        index = 4*(sy*canvas_w+sx)
-        return canvas_pixels[index:index+3]
     base = palette[column]
-    brightness = 1 if y < tile_height/2 else .80
+    brightness = 1 if y < strip_height/2 else .80
     grain = 0
     if column in wood:
         w = y + .66*math.sin(x*.22+y*.06) + .44*math.sin(x*.57+y*.11)
@@ -476,7 +572,44 @@ def color_at(column, x, y):
         return (.62,.62,.51)
     return tuple(value*(brightness+grain) for value in base)
 
-colors = [color_at((x//tile_width)%atlas_columns, x%tile_width, y) for y in range(tile_height) for x in range(atlas_width)]
+atlas = np.zeros((atlas_height, atlas_width, 4), dtype=np.float32)
+strip = np.array([color_at((x//tile_width)%atlas_columns, x%tile_width, y)
+                  for y in range(strip_height) for x in range(atlas_width)], dtype=np.float32)
+atlas[:strip_height, :, :3] = strip.reshape(strip_height, atlas_width, 3)
+for material, (x, y, width, height) in transport_regions.items():
+    source = transport_images[material]
+    if source:
+        source_width, source_height = source.size
+        rgba = np.empty(source_width*source_height*4, dtype=np.float32)
+        source.pixels.foreach_get(rgba)
+        pixels = rgba.reshape(source_height, source_width, 4)
+        xs = np.arange(width)*source_width//width
+        ys = np.arange(height)*source_height//height
+        colors = pixels[ys[:, None], xs, :3]
+    else:
+        colors = (.22, .23, .22)
+    for offset in (0, half_atlas_width):
+        atlas[y:y+height, offset+x:offset+x+width, :3] = colors
+
+
+def save_atlas(image, target):
+    image.filepath_raw = str(target)
+    image.file_format = "PNG"
+    image.save()
+    # Blender supplies EXIF and image-offset chunks even when saving generated
+    # images. Preserve the pixels and color profile without those headers.
+    data = target.read_bytes()
+    chunks = bytearray(data[:8])
+    offset = 8
+    while offset < len(data):
+        size, kind = struct.unpack_from(">I4s", data, offset)
+        end = offset + size + 12
+        if kind not in (b"eXIf", b"oFFs"):
+            chunks.extend(data[offset:end])
+        offset = end
+    target.write_bytes(chunks)
+
+
 for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(False,True)):
     if backwards and plane == 0:
         continue
@@ -485,10 +618,10 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
         name = "AcesRailFlatcarReverse" + mask
     else:
         name = {"000":"AcesRailFlatcar","100":"AcesRailFlatcarLoaded"}.get(mask,"AcesRailFlatcarCargo"+mask)
-    image = bpy.data.images.new(name, width=atlas_width, height=tile_height, alpha=True)
+    image = bpy.data.images.new(name, width=atlas_width, height=atlas_height, alpha=True)
     visible = [1]*8+[int(plane>0)]*3+[int(left>0)]*2+[int(right>0)]*2+[1]
     visible += [int(value==2) for value in (plane,left,right)] + [int(plane>0)]*4
-    visible += [1]*5 + [int(plane>0),int(plane==0),1,1]
+    visible += [1]*5 + [int(plane>0),int(plane==0),1,int(plane>0)]
     alternate = [0]*atlas_columns
     for column in reversible:
         if backwards:
@@ -496,13 +629,15 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
             visible[column] = 0
     # On an empty wagon only the forward set of aircraft anchor eyes shows.
     visible += alternate
-    image.pixels = [value for i, rgb in enumerate(colors)
-                    for value in (*rgb, visible[(i%atlas_width)//tile_width])]
+    atlas[:strip_height, :, 3] = np.repeat(visible, tile_width)
+    atlas[strip_height:, :, 3] = 0
+    if plane > 0:
+        offset = half_atlas_width if backwards else 0
+        for x, y, width, height in transport_regions.values():
+            atlas[y:y+height, offset+x:offset+x+width, 3] = 1
+    image.pixels.foreach_set(atlas.ravel())
     body = media/"textures/Body"
     body.mkdir(parents=True, exist_ok=True)
-    image.filepath_raw = str(body/(name+".png"))
-    image.file_format = "PNG"
-    image.save()
+    save_atlas(image, body/(name+".png"))
     if mask == "000":
-        image.filepath_raw = str(media/"textures"/(name+".png"))
-        image.save()
+        save_atlas(image, media/"textures"/(name+".png"))

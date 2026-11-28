@@ -1,7 +1,7 @@
 name=Project Aces - Railroader Aircraft Cargo
 id=AcesRailCargo
 description=Aircraft flatcar for Railroader. Two F-16 flatcars, including an aircraft-only variant.
-modversion=0.0.9
+modversion=0.0.10
 versionMin=42.21
 versionMax=42.22
 require=\ZombieBuddy,\Railroader,\VehicleSystemsCore,\F16Falcon

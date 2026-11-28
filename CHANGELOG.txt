@@ -1,4 +1,4 @@
-[h1]Project Aces — Railroader Aircraft Cargo 0.0.9[/h1]
+[h1]Project Aces — Railroader Aircraft Cargo 0.0.10[/h1]
 [h2]Compatibility[/h2]
 [list]
 [*]Railroaded now includes its own cargo support for Zombie Buddy. Approve Railroaded’s Java module when prompted. Existing cargo stays compatible.
@@ -12,6 +12,8 @@
 
 [h2]Aircraft appearance[/h2]
 [list]
+[*]The standard F-16 flatcar is now 20.58 tiles long. The wing assemblies stack on a low dolly under the nose in either loading direction. With tie-downs enabled this happens when cargo is automatically secured, otherwise it happens on placement. The wings are fitted again on unloading.
+[*]The detached fin and stabilizers stow under the tail of the F-16 on the standard flatcar. Both flatcars now show the aircraft's wing textures.
 [*]Restored fixed tail surfaces and details on both loaded flatcars. The F-16 now has a draped canvas cover with a visible hem.
 [/list]
 

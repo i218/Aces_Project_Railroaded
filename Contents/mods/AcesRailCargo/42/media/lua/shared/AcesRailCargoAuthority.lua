@@ -131,9 +131,10 @@ function C.handle(command, player, args)
         local unsafe = slot == 0 and "unsafeAircraft" or "unsafeCart"
         if not integer(args.vehicle, 0, 32767) then return unsafe end
         local vehicle = getVehicleById(args.vehicle)
+        local loadRange = slot == 0 and 15 or C.cartSetback + 7.5
         if not vehicle or vehicle:getId() ~= args.vehicle or vehicle:getScriptName() ~= (slot == 0 and C.aircraft or C.cart)
             or not C.near(player, {x=vehicle:getX(), y=vehicle:getY(), level=unit.level}, 12)
-            or (vehicle:getX()-unit.x)^2 + (vehicle:getY()-unit.y)^2 > 15^2 then return unsafe end
+            or (vehicle:getX()-unit.x)^2 + (vehicle:getY()-unit.y)^2 > loadRange^2 then return unsafe end
         if slot == 0 then
             local receipt = aircraftStatus(args.car)
             if receipt ~= "empty" then return "busy" end
@@ -173,8 +174,8 @@ function C.handle(command, player, args)
         end
         if not AcesRailroadedUnloadSlot then return "unavailable" end
         local side = slot == 1 and -1 or 1
-        local x = math.floor(unit.x - dx * 7.5 - dy * side * 5)
-        local y = math.floor(unit.y - dy * 7.5 + dx * side * 5)
+        local x = math.floor(unit.x - dx * C.cartSetback - dy * side * 5)
+        local y = math.floor(unit.y - dy * C.cartSetback + dx * side * 5)
         return AcesRailroadedUnloadSlot(player, args.car, slot, args.token, x, y, unit.level, heading)
     end
     return "unavailable"

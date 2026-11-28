@@ -8,7 +8,7 @@ Park an F-16 near the wagon and shut down the engine. Exit the aircraft and righ
 
 Press V near a loaded flatcar or use its ground context menu to unload to the left, right or behind it. The consist must be stopped and you must be on its level. Park the F-16 in either orientation before loading. It faces the same way relative to the wagon when unloaded. Leave room for the wings, nose and tail. A continuous floor at the same level must support the aircraft, including on custom elevated or basement tracks. A failed placement leaves the aircraft in the cargo manifest. The static F-16 on the deck stands on its landing gear on a transport pallet.
 
-The displayed aircraft follows the F-16 0.0.190 transport profile. Its exterior and landing gear are visible, with the cockpit covered in canvas. The dedicated aircraft-only flatcar is 13.97 tiles long before couplers.
+The standard F-16 flatcar is 20.58 tiles long before couplers. The F-16 wing assemblies stack on a low dolly under the nose, and the detached fin and stabilizers sit in a cradle under the tail in either loading direction. With visual tie-downs enabled, the assemblies are removed when the load is automatically secured. With tie-downs disabled, they are removed when the aircraft is placed on the deck. Releasing a cable leaves the assemblies stowed. Unloading restores the complete aircraft. The 13.97-tile aircraft-only flatcar carries the F-16 with its wings and tail assemblies fitted. On both cars the cockpit is covered in canvas.
 
 The two aft-corner submenus each accept one uncoupled Core ammunition cart. Park the cart beside the stopped wagon and load it from the matching submenu. Unload it from the same submenu. Its stored cargo travels with the cart. Aft and left/right are fixed to the deck, regardless of aircraft orientation, locomotive position or direction of travel.
 
@@ -26,7 +26,7 @@ Rebuild the Java module with a JDK supported by Build 42 and the installed game'
 ./tools/Build-Java.ps1 -GameDirectory '<Project Zomboid directory>'
 ```
 
-The Blender builder reads the cart meshes from a sibling `ZomboidAcesCore` checkout and the aircraft meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. With the inputs available, run the script once per wagon body:
+The Blender builder reads cart meshes from a sibling `ZomboidAcesCore` checkout and wheel-reference meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. Both wagons read the F-16 transport assembly and its textures from the shared project artwork at `../artwork/F16-Transport/F16-Transport.blend`. Use `--transport-asset` to point to another location. With the inputs available, run the script once per wagon body:
 
 ```text
 blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AcesRailCargo/42/media

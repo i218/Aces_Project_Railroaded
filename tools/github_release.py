@@ -20,15 +20,19 @@ RUNTIME = {
       for name in ("mod.info", "icon.png", "poster.png")),
     MOD + "common/info.license", JAR,
     *(MEDIA + "lua/" + name for name in (
-        "client/AcesRailCargoClient.lua", "server/AcesRailCargoServer.lua",
+        "client/AcesRailCargoClient.lua", "client/AcesRailCargoVisual.lua", "server/AcesRailCargoServer.lua",
         "shared/AcesRailCargo.lua", "shared/AcesRailCargoAnimal.lua", "shared/AcesRailCargoAuthority.lua",
         "shared/AcesRailCargoStorage.lua",
     )),
     *(MEDIA + f"lua/shared/Translate/{locale}/{name}" for locale in ("CN", "EN", "RU")
       for name in ("IG_UI.json", "Sandbox.json")),
     *(MEDIA + f"models_X/AcesRail/{name}.fbx" for name in ("AcesRailFlatcar", "AcesRailFlatcarAircraft")),
+    *(MEDIA + f"models_X/AcesRailLoad{code}Ties.x" for code in "EHMNPSU"),
+    *(MEDIA + f"models_X/AcesRailLoad{code}Rack.x" for code in "MNSU"),
+    *(MEDIA + f"models_X/AcesRailLoadRafalePacked{suffix}.x" for suffix in ("", "Ties")),
     MEDIA + "sandbox-options.txt", MEDIA + "scripts/AcesRailCargoModel.txt",
-    MEDIA + "textures/AcesRailFlatcar.png",
+    MEDIA + "textures/AcesRailFlatcar.png", MEDIA + "textures/AcesRailCargoHardware.png",
+    MEDIA + "textures/Vehicles/AcesRailRafalePacked.png",
 }
 for plane, left, right in product(range(3), repeat=3):
     mask = f"{plane}{left}{right}"
@@ -39,11 +43,15 @@ for plane, left, right in product(range(3), repeat=3):
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarCrated{mask}.png")
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarRafale{mask}.png")
         RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarRafaleReverse{mask}.png")
+    else:
+        RUNTIME.add(MEDIA + f"textures/Body/AcesRailFlatcarPacked{mask}.png")
 
 SOURCE = {
-    "README.md", "CHANGELOG.txt", "src/java/aces/railroaded/AircraftRailCargo.java",
+    "README.md", "CHANGELOG.txt", "CONTRIBUTORS.md", "src/java/aces/railroaded/AircraftRailCargo.java",
+    *(f"docs/wiki/{page}.md" for page in ("Home", "Transport", "Troubleshooting")),
     "tools/Build-Java.ps1", "tools/build-rail-flatcar.py",
-    "workshop.txt", "workshop/localizations.json",
+    "tools/build-transport-visuals.py", "tools/build-packed-rafale.py",
+    "workshop.txt", "workshop/localizations.json", "workshop/changelog.txt",
     *(f"workshop/descriptions/{language}.txt" for language in ("english", "russian", "schinese")),
 } | {name for name in RUNTIME if Path(name).suffix in {".lua", ".json", ".info", ".license", ".txt"}}
 TRACKED = RUNTIME | SOURCE | {
@@ -199,7 +207,7 @@ def main():
     version, assets = package(head, files, args.output.resolve())
     if args.publish:
         notes = args.output.resolve() / "notes.txt"
-        notes.write_bytes(files["CHANGELOG.txt"])
+        notes.write_bytes(files["workshop/changelog.txt"])
         subprocess.run([
             "gh", "release", "create", f"v{version}-{head[:12]}",
             *(str(path) for path in assets), "--target", head,

@@ -9,7 +9,348 @@ module Base
         scale = 0.01,
         undoCoreScale = true,
         cullFace = NONE,
+        attachment AcesRailLoadE1Forward
+        {
+            offset = 0 2.431584 -1.428571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadE1Reverse
+        {
+            offset = 0 2.431584 1.428571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadE2Forward
+        {
+            offset = 0 2.431584 -1.428571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadE2Reverse
+        {
+            offset = 0 2.431584 1.428571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadETiesForward
+        {
+            offset = 0 0.774143 0.095238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadETiesReverse
+        {
+            offset = 0 0.774143 -0.095238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadP1Forward
+        {
+            offset = 0 2.44325 -1.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadP1Reverse
+        {
+            offset = 0 2.44325 1.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadP2Forward
+        {
+            offset = 0 2.44325 -1.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadP2Reverse
+        {
+            offset = 0 2.44325 1.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadPTiesForward
+        {
+            offset = 0 0.774143 0.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadPTiesReverse
+        {
+            offset = 0 0.774143 -0.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH1Forward
+        {
+            offset = 0 2.037833 -0.180952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH1Reverse
+        {
+            offset = 0 2.037833 0.180952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH2Forward
+        {
+            offset = 0 2.037833 -0.180952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH2Reverse
+        {
+            offset = 0 2.037833 0.180952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH3Forward
+        {
+            offset = 0 2.852881 0.000857,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH3Reverse
+        {
+            offset = 0 2.852881 -0.000857,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadHTiesForward
+        {
+            offset = 0 0.774143 0.295238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadHTiesReverse
+        {
+            offset = 0 0.774143 -0.295238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadM1Forward
+        {
+            offset = 0 3.290333 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadM1Reverse
+        {
+            offset = 0 3.290333 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadM2Forward
+        {
+            offset = 0 3.290333 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadM2Reverse
+        {
+            offset = 0 3.290333 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadMTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadMTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadMRackForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadMRackReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadU1Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadU1Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadU2Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU2Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU3Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU3Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU4Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU4Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU5Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU5Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU6Forward
+        {
+            offset = 0 1.156829 -2.82619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU6Reverse
+        {
+            offset = 0 1.156829 1.32619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadUTiesForward
+        {
+            offset = 0 0.774143 -0.82619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadUTiesReverse
+        {
+            offset = 0 0.774143 -0.67381,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadURackForward
+        {
+            offset = 0 0.774143 -0.82619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadURackReverse
+        {
+            offset = 0 0.774143 -0.67381,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN1Forward
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN1Reverse
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN2Forward
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN2Reverse
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN3Forward
+        {
+            offset = -0.034095 1.657 -1.318,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN3Reverse
+        {
+            offset = 0.034095 1.657 0.118,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN4Forward
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN4Reverse
+        {
+            offset = 0 1.657 -0.6,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadNTiesForward
+        {
+            offset = 0 0.774143 -2.028571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadNTiesReverse
+        {
+            offset = 0 0.774143 0.828571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadNRackForward
+        {
+            offset = 0 0.774143 -0.6,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadNRackReverse
+        {
+            offset = 0 0.774143 -0.6,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadS1Forward
+        {
+            offset = 0 1.656998 -3.135714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadS1Reverse
+        {
+            offset = 0 1.656998 -0.564286,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadS2Forward
+        {
+            offset = 0 1.656998 -3.135714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadS2Reverse
+        {
+            offset = 0 1.656998 -0.564286,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadSTiesForward
+        {
+            offset = 0 0.774143 -3.135714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadSTiesReverse
+        {
+            offset = 0 0.774143 -0.564286,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadSRackForward
+        {
+            offset = 0 0.774143 -3.135714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadSRackReverse
+        {
+            offset = 0 0.774143 -0.564286,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadD1Forward
+        {
+            offset = 0 0.774143 -1.440476,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadD1Reverse
+        {
+            offset = 0 0.774143 -1.059524,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadDTiesForward
+        {
+            offset = 0 0.774143 -1.440476,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadDTiesReverse
+        {
+            offset = 0 0.774143 -1.059524,
+            rotate = 0 0 0,
+        }
     }
+
     model AcesRailFlatcarAircraft
     {
         mesh = AcesRail/AcesRailFlatcarAircraft,
@@ -19,5 +360,897 @@ module Base
         scale = 0.01,
         undoCoreScale = true,
         cullFace = NONE,
+        attachment AcesRailLoadE1Forward
+        {
+            offset = 0 2.431584 -1.428571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadE1Reverse
+        {
+            offset = 0 2.431584 1.428571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadE2Forward
+        {
+            offset = 0 2.431584 -1.428571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadE2Reverse
+        {
+            offset = 0 2.431584 1.428571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadETiesForward
+        {
+            offset = 0 0.774143 0.095238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadETiesReverse
+        {
+            offset = 0 0.774143 -0.095238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadP1Forward
+        {
+            offset = 0 2.44325 -1.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadP1Reverse
+        {
+            offset = 0 2.44325 1.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadP2Forward
+        {
+            offset = 0 2.44325 -1.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadP2Reverse
+        {
+            offset = 0 2.44325 1.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadPTiesForward
+        {
+            offset = 0 0.774143 0.047619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadPTiesReverse
+        {
+            offset = 0 0.774143 -0.047619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH1Forward
+        {
+            offset = 0 2.037833 -0.180952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH1Reverse
+        {
+            offset = 0 2.037833 0.180952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH2Forward
+        {
+            offset = 0 2.037833 -0.180952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH2Reverse
+        {
+            offset = 0 2.037833 0.180952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadH3Forward
+        {
+            offset = 0 2.852881 0.000857,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadH3Reverse
+        {
+            offset = 0 2.852881 -0.000857,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadHTiesForward
+        {
+            offset = 0 0.774143 0.295238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadHTiesReverse
+        {
+            offset = 0 0.774143 -0.295238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadU1Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadU1Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadU2Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU2Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU3Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU3Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU4Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU4Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU5Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU5Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadU6Forward
+        {
+            offset = 0 1.156829 -2.07619,
+            rotate = 90 180 0,
+        }
+        attachment AcesRailLoadU6Reverse
+        {
+            offset = 0 1.156829 2.07619,
+            rotate = -90 0 0,
+        }
+        attachment AcesRailLoadUTiesForward
+        {
+            offset = 0 0.774143 -0.07619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadUTiesReverse
+        {
+            offset = 0 0.774143 0.07619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadURackForward
+        {
+            offset = 0 0.774143 -0.07619,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadURackReverse
+        {
+            offset = 0 0.774143 0.07619,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN1Forward
+        {
+            offset = 0 1.657 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN1Reverse
+        {
+            offset = 0 1.657 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN2Forward
+        {
+            offset = 0 1.657 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN2Reverse
+        {
+            offset = 0 1.657 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN3Forward
+        {
+            offset = -0.034095 1.657 -0.718,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN3Reverse
+        {
+            offset = 0.034095 1.657 0.718,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadN4Forward
+        {
+            offset = 0 1.657 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadN4Reverse
+        {
+            offset = 0 1.657 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadNTiesForward
+        {
+            offset = 0 0.774143 -1.428571,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadNTiesReverse
+        {
+            offset = 0 0.774143 1.428571,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadNRackForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadNRackReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadS1Forward
+        {
+            offset = 0 1.656998 -1.285714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadS1Reverse
+        {
+            offset = 0 1.656998 1.285714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadS2Forward
+        {
+            offset = 0 1.656998 -1.285714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadS2Reverse
+        {
+            offset = 0 1.656998 1.285714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadSTiesForward
+        {
+            offset = 0 0.774143 -1.285714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadSTiesReverse
+        {
+            offset = 0 0.774143 1.285714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadSRackForward
+        {
+            offset = 0 0.774143 -1.285714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadSRackReverse
+        {
+            offset = 0 0.774143 1.285714,
+            rotate = 0 0 0,
+        }
+    }
+
+    model AcesRailLoadE1
+    {
+        mesh = vehicles/Vehicles_Cessna172|Cessna172_Body,
+        texture = Vehicles/Vehicles_Cessna172_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadE2
+    {
+        mesh = vehicles/Vehicles_Cessna172|Cessna172_Prop,
+        texture = Vehicles/Vehicles_Cessna172_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadETies
+    {
+        mesh = AcesRailLoadETies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadP1
+    {
+        mesh = vehicles/Vehicles_PA18SuperCub|PA18SuperCub_Body,
+        texture = Vehicles/Vehicles_PA18SuperCub_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadP2
+    {
+        mesh = vehicles/Vehicles_PA18SuperCub|PA18SuperCub_Prop,
+        texture = Vehicles/Vehicles_PA18SuperCub_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadPTies
+    {
+        mesh = AcesRailLoadPTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadH1
+    {
+        mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Body,
+        texture = Vehicles/Vehicles_MidwestHornet_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadH2
+    {
+        mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Prop,
+        texture = Vehicles/Vehicles_MidwestHornet_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadH3
+    {
+        mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Rotor,
+        texture = Vehicles/Vehicles_MidwestHornet_Shell,
+        static = true,
+        invertX = false,
+        scale = 2.916667,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadHTies
+    {
+        mesh = AcesRailLoadHTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadM1
+    {
+        mesh = vehicles/Vehicles_VX12Razor|VX12Razor_Body,
+        texture = Vehicles/Vehicles_VX12Razor_Shell,
+        static = true,
+        invertX = false,
+        scale = 3.809524,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadM2
+    {
+        mesh = vehicles/Vehicles_VX12Razor|VX12Razor_GearDown,
+        texture = Vehicles/Vehicles_VX12Razor_Shell,
+        static = true,
+        invertX = false,
+        scale = 3.809524,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadMTies
+    {
+        mesh = AcesRailLoadMTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadMRack
+    {
+        mesh = AcesRailLoadMRack,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU1
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHuey,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU2
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHueyHood,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU3
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHueyDoorFrontRight,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU4
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHueyDoorFrontLeft,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU5
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHueyDoorRearLeft,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadU6
+    {
+        mesh = Vehicles/UH1BHuey|UH1BHueyDoorRearRight,
+        texture = Vehicles/Vehicle_UH1BMain,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadUTies
+    {
+        mesh = AcesRailLoadUTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadURack
+    {
+        mesh = AcesRailLoadURack,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadN1
+    {
+        mesh = vehicles/VX9NJ_Airframe|VX9NJ_Body,
+        texture = Vehicles/VX9NJ_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadN2
+    {
+        mesh = vehicles/VX9NJ_Airframe|VX9NJ_Cockpit,
+        texture = Vehicles/VX9NJ_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadN3
+    {
+        mesh = vehicles/VX9NJ_Rotor|VX9NJ_Hub,
+        texture = Vehicles/VX9NJ_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadN4
+    {
+        mesh = vehicles/VX9NJ_Rotor|VX9NJ_SwashRing,
+        texture = Vehicles/VX9NJ_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadNTies
+    {
+        mesh = AcesRailLoadNTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadNRack
+    {
+        mesh = AcesRailLoadNRack,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadS1
+    {
+        mesh = vehicles/AH1SC_Airframe|AH1SC_Body,
+        texture = Vehicles/AH1SC_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadS2
+    {
+        mesh = vehicles/AH1SC_Rotor|AH1SC_Hub,
+        texture = Vehicles/AH1SC_Skin,
+        static = true,
+        invertX = false,
+        scale = 2.380952,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadSTies
+    {
+        mesh = AcesRailLoadSTies,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadSRack
+    {
+        mesh = AcesRailLoadSRack,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadD1
+    {
+        mesh = AcesRailLoadRafalePacked,
+        texture = Vehicles/AcesRailRafalePacked,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadDTies
+    {
+        mesh = AcesRailLoadRafalePackedTies,
+        texture = Vehicles/AcesRailRafalePacked,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    item AcesRailLoadE1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadE1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadE2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadE2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadETies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadETies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadP1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadP1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadP2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadP2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadPTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadPTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadH1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadH1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadH2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadH2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadH3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadH3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadHTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadHTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadM1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadM1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadM2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadM2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadMTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadMTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadMRack
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadMRack,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadU6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadU6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadUTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadUTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadURack
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadURack,
+        Weight = 0,
+    }
+
+    item AcesRailLoadN1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadN1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadN2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadN2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadN3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadN3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadN4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadN4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadNTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadNTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadNRack
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadNRack,
+        Weight = 0,
+    }
+
+    item AcesRailLoadS1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadS1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadS2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadS2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadSTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadSTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadSRack
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadSRack,
+        Weight = 0,
+    }
+
+    item AcesRailLoadD1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadD1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadDTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadDTies,
+        Weight = 0,
     }
 }

@@ -4,7 +4,7 @@
 
 [h2]装载与卸载[/h2]
 [list]
-[*]支持 F-16 Falcon、Rafale B、Cessna 172、PA-18 Super Cub、Midwest Hornet、MiG-29、UH-1B Huey、MH-92 Nightfang 和 AH-1 SuperCobra。两种平车均显示 F-16 的专用运输模型。Rafale B 在两种平车上均以起落架支撑，并在短平车上居中摆放，以尽量减少两端伸出。其他飞机和直升机均装箱运输。
+[*]支持 F-16 Falcon、Rafale B、Cessna 172、PA-18 Super Cub、Midwest Hornet、MiG-29、UH-1B Huey、MH-92 Nightfang 和 AH-1 SuperCobra。两种平车都会显示所装载的飞机，直升机桨叶收纳在车板上。标准平车运输 Rafale 时，机翼、鸭翼和垂直尾翼拆下并固定在车板上。MiG-29 使用短平车时装箱运输。
 [*]使用 [b]/rrcar add 1 acesaircraftonly[/b] 添加不设弹药拖车位的短平车。
 [*]装载后，F-16 以自身起落架停放在运输托盘上，座舱盖覆有帆布罩。
 [*]标准平车不含车钩长 20.58 格。F-16 由自身起落架支撑，拆下的机翼放在机鼻下方的推车上，尾翼放在机尾下方的托架上。

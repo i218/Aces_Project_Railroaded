@@ -18,10 +18,10 @@ local function aircraftScript(car)
     if AcesRailroadedCargoAircraft then return AcesRailroadedCargoAircraft(car) end
 end
 
-local function unload(player, car, slot, token, x, y, level, heading)
+local function unload(player, car, slot, token, x, y, level, heading, length, width)
     local range=slot==0 and 25 or 18
     if not C.near(player,{x=x+.5,y=y+.5,level=level},range) then return "unsafeGround" end
-    if not storage.legacy(car,slot) then return storage.unload(car,slot,token,x,y,level,heading) end
+    if not storage.legacy(car,slot) then return storage.unload(car,slot,token,x,y,level,heading,length,width) end
     if AcesRailroadedUnloadSlot then return AcesRailroadedUnloadSlot(player,car,slot,token,x,y,level,heading) end
     return "busy"
 end
@@ -53,8 +53,11 @@ local function facingRecord(car, receipt)
         saved[key] = nil
         return false
     end
+    if #receipt ~= 36 then return false end
+    local reversed = storage.metadata(car, 0, receipt, "reversed")
+    if type(reversed) == "boolean" then return reversed end
     local row = saved[key]
-    if not row or #receipt ~= 36 then return false end
+    if not row then return false end
     if not row.token then row.token = receipt end
     return row.token == receipt and row.reversed == true
 end
@@ -109,11 +112,7 @@ function C.handle(command, player, args)
         for slot = 1, lastSlot do
             mask[slot+1] = visualState(args.car, slot, status(args.car, slot), enabled)
         end
-        local model = #receipt == 36 and C.aircraftProfile(aircraftScript(args.car))
-        local presentation = ""
-        if model == "F" and reversed then presentation = "R" end
-        if model == "C" then presentation = "C" end
-        if model == "A" then presentation = reversed and "B" or "A" end
+        local presentation = #receipt == 36 and C.aircraftPresentation(aircraftScript(args.car), reversed, unit.kind) or ""
         local appearance = table.concat(mask) .. presentation
         if args.withReceipt == true and #receipt == 36 and C.near(player, unit, 11) then
             return appearance .. ":" .. receipt
@@ -159,8 +158,8 @@ function C.handle(command, player, args)
             local dx, dy = C.facing(unit)
             local forward = vehicle:getForwardVector(Vector3f.new())
             local reversed = forward:x()*dx + forward:z()*dy < 0
-            local result = storage.load(args.car,slot,vehicle,unit.level)
-            if result == "busy" then
+            local result = storage.load(args.car,slot,vehicle,unit.level,{reversed = reversed})
+            if result == "busy" and not storage.supportsMetadata() then
                 ModData.getOrCreate("AcesRailCargoLoadFacing")[tostring(args.car)] = {reversed = reversed}
             end
             return result
@@ -191,12 +190,12 @@ function C.handle(command, player, args)
             end
             if overlapsRail(x+.5, y+.5, unit.level, dx, dy, halfLength, halfWidth) then return "unsafeGround" end
             if reversed then heading = heading + 180 end
-            return unload(player,args.car,slot,args.token,x,y,unit.level,heading)
+            return unload(player,args.car,slot,args.token,x,y,unit.level,heading,halfLength,halfWidth)
         end
         local side = slot == 1 and -1 or 1
         local x = math.floor(unit.x - dx * C.cartSetback - dy * side * 5)
         local y = math.floor(unit.y - dy * C.cartSetback + dx * side * 5)
-        return unload(player,args.car,slot,args.token,x,y,unit.level,heading)
+        return unload(player,args.car,slot,args.token,x,y,unit.level,heading,3.5,1.5)
     end
     return "unavailable"
 end

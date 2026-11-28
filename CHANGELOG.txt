@@ -1,3 +1,11 @@
+[h1]AceProject - Railroaded 0.0.15[/h1]
+[list]
+[*]Both ammunition cart slots use the same placement and recovery checks as aircraft cargo.
+[*]The aircraft's loading direction is saved with the cargo and used after reconnecting or retrying a failed unload.
+[*]Cessna 172, PA-18 Super Cub, Midwest Hornet, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra now have their own wagon visuals in both loading directions. Helicopter blades rest on deck cradles.
+[*]The standard wagon carries the Rafale B with its wings, canards and fin stowed and shows the MiG-29 on wheel supports. The short wagon carries the Rafale with its surfaces fitted and shows the MiG as crated cargo.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.14[/h1]
 [list]
 [*]New aircraft and ammunition cart loads work without Zombie Buddy. Cargo already loaded in earlier versions still needs it for its first unload.

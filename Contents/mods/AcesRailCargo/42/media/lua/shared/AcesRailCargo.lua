@@ -9,18 +9,31 @@ C.cart = "Base.TrailerVSCAmmo"
 C.cartSetback = 8.19125
 C.channel = "AcesRailCargo"
 
-local light, rotor = {"C",5,6.4}, {"C",10,8.5}
 local aircraftScripts = {
-    ["Base.VSCF16Block40"] = {"F",9,5.6},
-    ["Base.VSCRafaleB"] = {"A",9,6},
-    ["Base.Cessna172"] = light, ["Base.PA18SuperCub"] = light, ["Base.MidwestHornet"] = light,
-    ["Base.MiG29"] = {"C",10.2,7.4},
-    ["Base.UH1BHuey"] = rotor, ["Base.MH92Nightfang"] = rotor, ["Base.AH1SuperCobra"] = rotor,
+    ["Base.VSCF16Block40"] = {"F", 9, 5.6, "", "R"},
+    ["Base.VSCRafaleB"] = {"A", 8.5, 6, "A", "B"},
+    ["Base.Cessna172"] = {"E", 5, 6.4},
+    ["Base.PA18SuperCub"] = {"P", 5, 6.4},
+    ["Base.MidwestHornet"] = {"H", 5, 6.4},
+    ["Base.MiG29"] = {"M", 10.2, 7.4},
+    ["Base.UH1BHuey"] = {"U", 10, 8.5},
+    ["Base.MH92Nightfang"] = {"N", 10, 8.5},
+    ["Base.AH1SuperCobra"] = {"S", 10, 8.5},
 }
 
 function C.aircraftProfile(script)
     local profile=aircraftScripts[script]
     if profile then return profile[1],profile[2],profile[3] end
+end
+
+function C.aircraftPresentation(script, reversed, kind)
+    local profile = aircraftScripts[script]
+    if not profile then return "C" end
+    -- At full scale the MiG would extend into the next cars on the short wagon.
+    if profile[1] == "M" and kind == C.aircraftOnlyKind then return "C" end
+    if profile[1] == "A" and kind == C.kind then return reversed and "d" or "D" end
+    if profile[4] then return reversed and profile[5] or profile[4] end
+    return reversed and profile[1]:lower() or profile[1]
 end
 
 function C.canReachCargoVehicle(player, unit, slot, vehicle)

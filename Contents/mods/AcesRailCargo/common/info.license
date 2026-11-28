@@ -45,10 +45,19 @@ Rafale B transport geometry and livery
 Based on the FlightGear Rafale B by Fabrice Kauffmann, February 2010,
 Escadron de chasse 1/7 Provence. The FlightGear archive includes GPL version 2.
 Project Aces adapted the model, livery and parked gear for the game and the
-two flatcars. The transport conversion uses tools/build-rail-flatcar.py
-with the Rafale-Transport.blend assembly. See README.md for the build inputs.
+two flatcars. The transport conversion uses tools/build-rail-flatcar.py and
+tools/build-packed-rafale.py with the Rafale-Transport.blend assembly. See
+README.md for the build inputs.
 Upstream archive:
 https://mirrors.ibiblio.org/flightgear/ftp/Archive/Version-2.x/Aircraft-2.0.0/RafaleB_20100205.zip
+
+Optional aircraft appearances
+-----------------------------
+Railroaded references the models and textures supplied by the installed
+Cessna 172, MiG-29, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra packs.
+Those assets stay in their respective mods. Railroaded's rotor transport
+hardware and restraints are Project Aces work adapted from AceProject - Highway.
+https://github.com/i218/AceProject-Highway
 
 FlightGear F-16 original copyright notice and credits
 ----------------------------------------------------

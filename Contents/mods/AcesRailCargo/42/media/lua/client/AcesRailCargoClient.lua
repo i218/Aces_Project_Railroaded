@@ -1,14 +1,15 @@
 require "Vehicles/ISUI/ISVehicleMenu"
 require "AcesRailCargoAuthority"
+require "AcesRailCargoVisual"
 local C = AcesRailCargo
 local status, loaded, visible = {}, {}, {}
 local nextVisualUpdate = 0
 
 local function receive(player, car, action, result, slot)
     if action == "view" then
-        local appearance, receipt = result:match("^([012%-][012%-][012%-][RCAB]?):(.+)$")
+        local appearance, receipt = result:match("^([012%-][012%-][012%-][A-Za-z]?):(.+)$")
         result = appearance or result
-        if not result:match("^[012%-][012%-][012%-][RCAB]?$") then return end
+        if not result:match("^[012%-][012%-][012%-][A-Za-z]?$") then return end
         if receipt and #receipt == 36 then
             status[car] = status[car] or {}
             status[car][0] = receipt
@@ -206,19 +207,6 @@ Events.OnFillWorldObjectContextMenu.Add(function(playerIndex, context, objects, 
     end
 end)
 
-local function livery(bits)
-    local mask = bits and table.concat(bits) or "000"
-    if mask == "000" then return "AcesRailFlatcar" end
-    if bits and bits[1] ~= "0" then
-        if bits.presentation == "C" then return "AcesRailFlatcarCrated" .. mask end
-        if bits.presentation == "R" then return "AcesRailFlatcarReverse" .. mask end
-        if bits.presentation == "A" then return "AcesRailFlatcarRafale" .. mask end
-        if bits.presentation == "B" then return "AcesRailFlatcarRafaleReverse" .. mask end
-    end
-    if mask == "100" then return "AcesRailFlatcarLoaded" end
-    return "AcesRailFlatcarCargo" .. mask
-end
-
 local records = {}
 Events.OnTick.Add(function()
     local now = getTimestampMs()
@@ -234,12 +222,7 @@ Events.OnTick.Add(function()
                 if (animal:getX()-p:getX())^2 + (animal:getY()-p:getY())^2 < 78^2 then
                     seen[unit.id] = true
                     send(p, unit.id, "view", {withReceipt = true})
-                    local skin = livery(loaded[unit.id])
-                    local visual = animal:getAnimalVisual()
-                    if visual and visual:getSkinTexture() ~= skin then
-                        visual:setSkinTextureName(skin)
-                        animal:resetModelNextFrame()
-                    end
+                    C.showCargo(animal, loaded[unit.id])
                 end
             end
         end

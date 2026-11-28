@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-media = Path(sys.argv[-1])
+media = Path(sys.argv[-1]).resolve()
 parts = []
 aircraft_only = "--aircraft-only" in sys.argv
 model_name = "AcesRailFlatcarAircraft" if aircraft_only else "AcesRailFlatcar"
@@ -732,6 +732,12 @@ for plane, left, right, backwards in itertools.product((0,1,2),(0,1,2),(0,1,2),(
     save_atlas(image, body/(name+".png"))
     if mask == "000":
         save_atlas(image, media/"textures"/(name+".png"))
+    if plane == 0:
+        # The packed Rafale is drawn as attachments with its own wheel chocks.
+        # Keep the cart layers and hide the empty wagon's chock tray contents.
+        atlas[:strip_height, 29*tile_width:30*tile_width, 3] = 0
+        image.pixels.foreach_set(atlas.ravel())
+        save_atlas(image, body/("AcesRailFlatcarPacked" + mask + ".png"))
     if not backwards and plane:
         generic = visible[:]
         for column in reversible:

@@ -91,6 +91,8 @@ def audit_file(name, data):
     scan(name, data)
     if name.endswith(".png"):
         audit_png(name, data)
+    if name == "preview.png" and struct.unpack_from(">II", data, 16) != (256, 256):
+        raise ValueError("Workshop preview.png must be exactly 256x256")
     if name == JAR:
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             members = [entry.filename for entry in jar.infolist() if not entry.is_dir()]

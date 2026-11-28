@@ -18,6 +18,8 @@ Back up the save as a whole. Rail cargo manifests are stored in the save's AcesR
 
 ## Source and installation
 
+For a local Workshop draft, use the folder name `AceProject - Railroaded`. The in-game Workshop uploader displays that folder name and requires its `preview.png` to be exactly 256 × 256 pixels.
+
 Copy `Contents/mods/AcesRailCargo` to your Project Zomboid `mods` directory to install it locally. The Java source and model build script are in `src` and `tools`. The runtime folder contains the built Java module and game assets.
 
 Rebuild the Java module with a JDK supported by Build 42 and the installed game's `projectzomboid.jar` and `ZombieBuddy.jar`:

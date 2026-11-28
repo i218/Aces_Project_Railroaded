@@ -33,7 +33,13 @@ blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AcesRailCargo/4
 blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods/AcesRailCargo/42/media
 ```
 
-See [the license and credits](Contents/mods/AcesRailCargo/common/info.license) for terms and upstream sources.
+## Permissions
+
+You may download, install and play Railroaded. Ask the Project Aces authors
+before redistributing it, including it in a modpack, or publishing a patch or
+modified version using original Project Aces materials. Third-party assets
+retain their own licenses. See [permissions and credits](Contents/mods/AcesRailCargo/common/info.license)
+for the full terms and where to ask.
 
 ## GitHub releases
 

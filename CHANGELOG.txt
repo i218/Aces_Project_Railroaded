@@ -1,4 +1,4 @@
-[h1]Project Aces — Railroader Aircraft Cargo 0.0.10[/h1]
+[h1]AceProject - Railroaded 0.0.10[/h1]
 [h2]Compatibility[/h2]
 [list]
 [*]Railroaded now includes its own cargo support for Zombie Buddy. Approve Railroaded’s Java module when prompted. Existing cargo stays compatible.

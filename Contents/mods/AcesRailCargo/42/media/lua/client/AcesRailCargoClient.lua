@@ -52,13 +52,14 @@ Events.OnServerCommand.Add(function(module, command, args)
     end
 end)
 
-local function nearbyVehicle(player, script)
+local function nearbyVehicle(player, slot)
     local vehicles = getCell():getVehicles():iterator()
     local nearest, range = nil, 12^2
     local level = player:getCurrentSquare():getZ()
     while vehicles:hasNext() do
         local v = vehicles:next()
-        if v:getScriptName() == script and v:getCurrentSquare() and v:getCurrentSquare():getZ() == level then
+        local eligible = (slot == 0 and C.canLoadAircraft(v)) or (slot ~= 0 and v:getScriptName() == C.cart)
+        if eligible and v:getCurrentSquare() and v:getCurrentSquare():getZ() == level then
             local d = (v:getX() - player:getX())^2 + (v:getY() - player:getY())^2
             if d < range then nearest, range = v, d end
         end
@@ -134,7 +135,7 @@ local function addOptions(menu, player, car, slot, target)
     if not value or value == "busy" then
         menu:addOption(getText("IGUI_AcesRailCargo_busy")).notAvailable = true
     elseif value == "empty" then
-        local vehicle = nearbyVehicle(player, slot == 0 and C.aircraft or C.cart)
+        local vehicle = nearbyVehicle(player, slot)
         local key = slot == 0 and "load" or "loadCart"
         local option = menu:addOption(getText("IGUI_AcesRailCargo_" .. key), target, function()
             if vehicle then send(player, car, "load", {slot = slot, vehicle = vehicle:getId()}) end

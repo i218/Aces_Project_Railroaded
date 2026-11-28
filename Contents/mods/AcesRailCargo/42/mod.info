@@ -1,11 +1,11 @@
 name=AceProject - Railroaded
 id=AcesRailCargo
-description=Aircraft flatcar for Railroader. Two F-16 flatcars, including an aircraft-only variant.
-modversion=0.0.10
+description=Aircraft transport for Railroader and Project Aces Core.
+modversion=0.0.11
 versionMin=42.21
 versionMax=42.22
-require=\ZombieBuddy,\Railroader,\VehicleSystemsCore,\F16Falcon
-loadModAfter=ZombieBuddy,Railroader,VehicleSystemsCore,AcesJavaBridge,F16Falcon
+require=\ZombieBuddy,\Railroader,\VehicleSystemsCore
+loadModAfter=ZombieBuddy,Railroader,VehicleSystemsCore,AcesJavaBridge
 icon=icon.png
 poster=poster.png
 javaJarFile=media/java/AcesRailroaded.jar

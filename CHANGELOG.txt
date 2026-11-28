@@ -1,6 +1,9 @@
-[h1]AceProject - Railroaded 0.0.10[/h1]
+[h1]AceProject - Railroaded 0.0.11[/h1]
 [h2]Compatibility[/h2]
 [list]
+[*]Railroaded can be enabled with Project Aces Core without the F-16 pack. Core ammunition carts remain available. The F-16 is the first supported aircraft and can be loaded when its optional pack is enabled.
+[*]Added the acesaircraft and acesaircraftonly wagon aliases. Existing wagon IDs and aliases are compatible.
+[*]Stored aircraft stay on the flatcar if their aircraft pack is disabled.
 [*]Railroaded now includes its own cargo support for Zombie Buddy. Approve Railroaded’s Java module when prompted. Existing cargo stays compatible.
 [/list]
 
@@ -29,5 +32,4 @@
 [*]Added separate aft-left and aft-right slots for uncoupled Core ammunition carts. Each cart keeps its cargo in transit. The aircraft and carts follow the deck as the wagon changes direction.
 [*]Added an aircraft flatcar for Railroader. Park an F-16 alongside a stopped wagon, then load or unload it from the ground context menu.
 [*]A loaded wagon retains the aircraft's key card, installed parts, fuel and cargo. Unloading requires a clear surface on the wagon's level.
-[*]Requires Railroader, F-16 Falcon and the Project Aces support for Zombie Buddy.
 [/list]

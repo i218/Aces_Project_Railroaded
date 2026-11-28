@@ -132,7 +132,9 @@ function C.handle(command, player, args)
         if not integer(args.vehicle, 0, 32767) then return unsafe end
         local vehicle = getVehicleById(args.vehicle)
         local loadRange = slot == 0 and 15 or C.cartSetback + 7.5
-        if not vehicle or vehicle:getId() ~= args.vehicle or vehicle:getScriptName() ~= (slot == 0 and C.aircraft or C.cart)
+        if not vehicle or vehicle:getId() ~= args.vehicle
+            or (slot == 0 and not C.canLoadAircraft(vehicle))
+            or (slot ~= 0 and vehicle:getScriptName() ~= C.cart)
             or not C.near(player, {x=vehicle:getX(), y=vehicle:getY(), level=unit.level}, 12)
             or (vehicle:getX()-unit.x)^2 + (vehicle:getY()-unit.y)^2 > loadRange^2 then return unsafe end
         if slot == 0 then
@@ -159,6 +161,7 @@ function C.handle(command, player, args)
         if slot == 0 then
             local receipt, reversed = aircraftStatus(args.car)
             if receipt ~= args.token then return receipt == "empty" and "empty" or "busy" end
+            if not C.canRestoreAircraft() then return "missingAircraftMod" end
             local x, y
             if args.side == 0 then
                 local length = RR.Consist.KINDS[unit.kind].bodyLength

@@ -1,14 +1,14 @@
-[b]A Railroader flatcar built to carry one Project Aces F-16.[/b]
+[b]Aircraft transport for Railroader and Project Aces Core.[/b]
 
 Move your aircraft by rail in solo or multiplayer. The same F-16 comes back off the flatcar with its key card, fuel, cargo and fitted parts. Parts you removed stay off. The wagon keeps its load when you reconnect.
 
 [h2]Loading and unloading[/h2]
 [list]
-[*]For the shorter aircraft-only flatcar, use [b]/rrcar add 1 acesf16only[/b].
+[*]For the shorter aircraft-only flatcar, use [b]/rrcar add 1 acesaircraftonly[/b].
 [*]The loaded F-16 stands on its landing gear on a transport pallet, with the cockpit covered in canvas.
 [*]The standard flatcar is 20.58 tiles long before couplers. The F-16 rides on its landing gear, with the wings on a dolly under the nose and the tail surfaces in a cradle under the tail.
-[*]In multiplayer, add the flatcar with [b]/rrcar add 1 acesf16[/b] using Railroader's train commands.
-[*]Stop the train, park the F-16 nearby, shut down and step out. Right-click near the flatcar and open [b]F-16 flatcar[/b].
+[*]In multiplayer, add the flatcar with [b]/rrcar add 1 acesaircraft[/b] using Railroader's train commands.
+[*]Stop the train, park the F-16 nearby, shut down and step out. Right-click near the flatcar and open [b]Aircraft flatcar[/b].
 [*]Unload to either side onto clear, solid ground at the wagon's level. This also works on custom elevated or basement tracks with a suitable unloading area. If the placement fails, the aircraft stays on the flatcar.
 [*]Each aft corner can carry one uncoupled Project Aces Core ammunition cart. Open its corner submenu to load or unload it. The carts keep their contents in transit.
 [*]Lashing eyes line the deck. Enable visual cargo tie-downs in the add-on's sandbox page to show cables automatically after loading. The flatcar menu lets you secure or release them without using items.
@@ -17,4 +17,4 @@ Move your aircraft by rail in solo or multiplayer. The same F-16 comes back off 
 [/list]
 
 [h2]Requirements[/h2]
-Project Zomboid Build 42, Railroader, Project Aces Core 0.0.219 or later, Project Aces F-16 Falcon, and Zombie Buddy with Railroaded’s Java module approved. Enable the add-on and its dependencies on the server and clients in multiplayer.
+Project Zomboid Build 42, Railroader, Project Aces Core 0.0.219 or later, and Zombie Buddy with Railroaded’s Java module approved. Project Aces F-16 Falcon is optional and enables F-16 transport. Core ammunition carts can be transported independently. In multiplayer, enable the required mods on the server and clients.

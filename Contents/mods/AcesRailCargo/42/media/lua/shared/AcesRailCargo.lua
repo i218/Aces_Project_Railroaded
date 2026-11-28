@@ -1,14 +1,29 @@
 require "Railroader/RR_API"
 require "Railroader/RR_Consist"
+require "VSC/Registry"
 
 AcesRailCargo = AcesRailCargo or {}
 local C = AcesRailCargo
 C.kind = "car_aces_f16"
 C.aircraftOnlyKind = "car_aces_f16_only"
-C.aircraft = "Base.VSCF16Block40"
 C.cart = "Base.TrailerVSCAmmo"
 C.cartSetback = 8.19125
 C.channel = "AcesRailCargo"
+
+-- A transport model, deck fit and unloading envelope are verified per aircraft.
+local transportTypes = {
+    ["Base.VSCF16Block40"] = true,
+}
+
+function C.canLoadAircraft(vehicle)
+    local aircraft = VSC.Registry.get(vehicle)
+    return aircraft ~= nil and transportTypes[aircraft.script] == true
+end
+
+function C.canRestoreAircraft()
+    -- The current cargo manifest can only contain an F-16 in its aircraft slot.
+    return VSC.Registry.vehicles["Base.VSCF16Block40"] ~= nil
+end
 
 function C.tieDownsEnabled()
     local options = SandboxVars and SandboxVars.AcesRailCargo
@@ -32,6 +47,8 @@ RR.Consist.KINDS[C.kind] = fullFlatcar
 RR.Consist.KINDS[C.aircraftOnlyKind] = aircraftOnlyFlatcar
 RR.Consist.KIND_ALIASES.acesf16 = C.kind
 RR.Consist.KIND_ALIASES.acesf16only = C.aircraftOnlyKind
+RR.Consist.KIND_ALIASES.acesaircraft = C.kind
+RR.Consist.KIND_ALIASES.acesaircraftonly = C.aircraftOnlyKind
 
 function C.isFlatcar(kind)
     return kind == C.kind or kind == C.aircraftOnlyKind

@@ -1,6 +1,6 @@
-# Project Aces вЂ” Railroader Aircraft Cargo
+# Project Aces — Railroader Aircraft Cargo
 
-Enable Aces Rail Cargo alongside Railroader, Project Aces Core, Zombie Buddy and F-16 Falcon. Aces Rail Cargo must be on both the server and its clients. Approve RailroadedвЂ™s Java component through Zombie Buddy on the server. In solo, approve it on the client.
+Enable Aces Rail Cargo alongside Railroader, Project Aces Core, Zombie Buddy and F-16 Falcon. Aces Rail Cargo must be on both the server and its clients. Approve Railroaded’s Java component through Zombie Buddy on the server. In solo, approve it on the client.
 
 On Railroader 3.2.0, use /rrcar add 1 acesf16 from the locomotive on a multiplayer server with the permissions for that Railroader command. In solo, Railroader's debug console accepts RR.Cars.attach("acesf16") while driving a stopped locomotive. For the shorter aircraft-only wagon use /rrcar add 1 acesf16only in multiplayer or RR.Cars.attach("acesf16only") in solo.
 

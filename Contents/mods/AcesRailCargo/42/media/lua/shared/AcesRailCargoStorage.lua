@@ -96,6 +96,7 @@ local function parked(vehicle)
 end
 
 function S.load(car, slot, vehicle, level)
+    if not (VSC and VSC.VehicleTransport) then return "unavailable" end
     local id = key(car,slot)
     if records()[id] then return "busy" end
     if not present(vehicle) or math.floor(vehicle:getZ()) ~= level or not vehicle:isStopped()
@@ -150,6 +151,7 @@ local function rollback(id, row, candidate)
 end
 
 function S.unload(car, slot, receipt, x, y, level, heading)
+    if not (VSC and VSC.VehicleTransport) then return "unavailable" end
     local id = key(car,slot)
     local row = records()[id]
     if not row then return "empty" end

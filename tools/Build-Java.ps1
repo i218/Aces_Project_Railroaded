@@ -20,7 +20,7 @@ $classes = New-Item -ItemType Directory -Path (Join-Path $repo 'build/java/class
 $javaSource = Join-Path $repo 'src/java/aces/railroaded/AircraftRailCargo.java'
 & $compiler --release 21 -g:none -encoding UTF-8 -cp $classpath -d $classes.FullName $javaSource
 if ($LASTEXITCODE -ne 0) { throw 'Railroaded Java compilation failed.' }
-$media = Join-Path $repo 'Contents/mods/AcesRailCargo/42/media/java'
+$media = Join-Path $repo 'Contents/mods/AceProjectRailroaded/42/media/java'
 New-Item -ItemType Directory -Force -Path $media | Out-Null
 & $archiver --create --no-manifest --date=2020-01-01T00:00:00Z --file (Join-Path $media 'AcesRailroaded.jar') -C $classes.FullName aces/railroaded
 if ($LASTEXITCODE -ne 0) { throw 'Railroaded JAR packaging failed.' }

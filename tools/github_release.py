@@ -12,7 +12,7 @@ import zipfile
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = "Contents/mods/AcesRailCargo/"
+MOD = "Contents/mods/AceProjectRailroaded/"
 MEDIA = MOD + "42/media/"
 JAR = MEDIA + "java/AcesRailroaded.jar"
 RUNTIME = {

@@ -1,5 +1,9 @@
 # Troubleshooting
 
+## Updating an existing world
+
+In solo, enable AceProject - Railroaded again in your save's mod list. On a server, replace `AcesRailCargo` with `AceProjectRailroaded` in `Mods=`. Keep Workshop item `3847314390` in `WorkshopItems=`. The update reads the same saved cargo.
+
 ## The aircraft is missing or shown as a crate
 
 Make sure its aircraft pack is enabled on the server and clients. Some cargo appearances use meshes and textures from the original aircraft pack. The MiG-29 is intentionally shown in a crate on the short flatcar. If an aircraft pack was disabled while its aircraft was loaded, re-enable the pack before unloading.

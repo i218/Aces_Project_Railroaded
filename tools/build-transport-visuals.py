@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MEDIA = ROOT / "Contents/mods/AcesRailCargo/42/media"
+MEDIA = ROOT / "Contents/mods/AceProjectRailroaded/42/media"
 RAIL_SCALE = 1.05
 DECK = 1.157
 ROAD_DECK = .402

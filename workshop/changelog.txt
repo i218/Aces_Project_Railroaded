@@ -1,15 +1,6 @@
-[h1]AceProject - Railroaded 0.0.15[/h1]
+[h1]AceProject - Railroaded 0.0.16[/h1]
 
-[h2]Aircraft and flatcars[/h2]
+[h2]Mod ID[/h2]
 [list]
-[*]Added rail transport for Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra when their aircraft packs are enabled.
-[*]Both flatcars show the loaded aircraft in its parked orientation. Helicopter blades travel on deck cradles. The standard flatcar carries the Rafale with its wings, canards and fin stowed. The MiG-29 rides on wheel supports on the standard flatcar and appears in a crate on the short flatcar.
-[*]Updated the F-16 transport model. When several eligible aircraft are within reach, the loading menu lets you select one.
-[/list]
-
-[h2]Cargo handling[/h2]
-[list]
-[*]New aircraft and ammunition cart loads work without Zombie Buddy. Cargo loaded in 0.0.13 or earlier still needs it for its first unload.
-[*]The wagon keeps cargo and the aircraft's loading direction across reconnects. Unload to the left, right or rear onto a clear floor at the wagon's level.
-[*]A failed unload keeps the cargo until the incomplete placement has been removed. Each load can be unloaded only once. Both ammunition cart slots use the same placement and recovery checks.
+[*]The Mod ID is now AceProjectRailroaded. Re-enable Railroaded in existing solo saves or replace AcesRailCargo in the server's Mods= list. The Workshop ID and saved cargo carry over.
 [/list]

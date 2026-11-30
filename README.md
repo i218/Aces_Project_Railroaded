@@ -4,6 +4,8 @@
 
 Enable AceProject - Railroaded alongside Railroader and Project Aces Core 0.0.227 or newer. Enable Railroaded on the server and its clients. Transport works without Zombie Buddy. If Core's Java support is active on the authority, new cargo uses the full stock vehicle snapshot and unloading waits for the saved vehicle receipt.
 
+From 0.0.16, the mod ID is `AceProjectRailroaded`. For an existing solo save, select AceProject - Railroaded again in that save's mod list. On a server, replace `AcesRailCargo` with `AceProjectRailroaded` in `Mods=` and keep Workshop item `3847314390`. Stored aircraft and carts use the same world data.
+
 Cargo loaded under Railroaded 0.0.13 or earlier still uses its original file format. Enable Zombie Buddy and approve Railroaded's Java module on the server or in solo to unload those aircraft and carts. The next load uses the current format.
 
 An interrupted unload keeps its receipt locked when the server cannot prove whether the vehicle was created. On a normal failed restore the candidate is removed before the same receipt can be retried. Backups should include the world save and the cache's `Lua/AcesRailCargoPlacements` folder.
@@ -28,7 +30,7 @@ Back up the save as a whole. Current cargo manifests are stored in world ModData
 
 For a local Workshop draft, use the folder name `AceProject - Railroaded`. The in-game Workshop uploader displays that folder name and requires its `preview.png` to be exactly 256 × 256 pixels.
 
-Copy `Contents/mods/AcesRailCargo` to your Project Zomboid `mods` directory to install it locally. The Java source and model build script are in `src` and `tools`. The runtime folder contains the built Java module and game assets.
+Copy `Contents/mods/AceProjectRailroaded` to your Project Zomboid `mods` directory to install it locally. The Java source and model build script are in `src` and `tools`. The runtime folder contains the built Java module and game assets.
 
 Rebuild the Java module with a JDK supported by Build 42 and the installed game's `projectzomboid.jar` and `ZombieBuddy.jar`:
 
@@ -39,8 +41,8 @@ Rebuild the Java module with a JDK supported by Build 42 and the installed game'
 The Blender builder reads cart meshes from a sibling `ZomboidAcesCore` checkout and wheel-reference meshes from a sibling `ZomboidAcesCore-F16cm-B40` checkout. The `--cart-models` and `--aircraft-models` options override those input directories. Both wagons read the F-16 transport assembly and its textures from `../artwork/F16-Transport/F16-Transport.blend`, with `--transport-asset` as an override. Both wagons also read `../artwork/Rafale-Transport/Rafale-Transport.blend`, with `--rafale-transport-asset` as an override. With the inputs available, run the script once per wagon body:
 
 ```text
-blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AcesRailCargo/42/media
-blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods/AcesRailCargo/42/media
+blender -b --python tools/build-rail-flatcar.py -- Contents/mods/AceProjectRailroaded/42/media
+blender -b --python tools/build-rail-flatcar.py -- --aircraft-only Contents/mods/AceProjectRailroaded/42/media
 ```
 
 To rebuild cargo attachments, pass the Highway source checkout to `tools/build-transport-visuals.py`. To rebuild the packed Rafale, open the transport assembly in background Blender and run `tools/build-packed-rafale.py` with the Highway checkout and Railroaded's `42/media` folder as arguments after `--`. These build inputs come from [AceProject - Highway](https://github.com/i218/AceProject-Highway).
@@ -50,7 +52,7 @@ To rebuild cargo attachments, pass the Highway source checkout to `tools/build-t
 You may download, install and play Railroaded. Ask the Project Aces authors
 before redistributing it, including it in a modpack, or publishing a patch or
 modified version using original Project Aces materials. Third-party assets
-retain their own licenses. See [permissions and credits](Contents/mods/AcesRailCargo/common/info.license)
+retain their own licenses. See [permissions and credits](Contents/mods/AceProjectRailroaded/common/info.license)
 for the full terms and where to ask.
 
 ## GitHub releases

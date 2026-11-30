@@ -1,3 +1,8 @@
+[h1]AceProject - Railroaded 0.0.16[/h1]
+[list]
+[*]The Mod ID is now AceProjectRailroaded. Re-enable Railroaded in existing solo saves or replace AcesRailCargo in the server's Mods= list. The Workshop ID and saved cargo carry over.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.15[/h1]
 [list]
 [*]Both ammunition cart slots use the same placement and recovery checks as aircraft cargo.

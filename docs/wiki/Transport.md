@@ -12,7 +12,7 @@ In multiplayer, use Railroader's train command `/rrcar add 1 acesaircraft` or `/
 ## Load and secure
 
 1. Stop the consist. Park the aircraft beside the flatcar on the same level, stop the engine and exit. Leave all seats empty.
-2. Right-click the ground near the wagon. Open **Aircraft flatcar**, then **Load nearby aircraft**. Select the aircraft if several are in reach.
+2. Right-click the deck or nearby ground, or hold **V** beside the wagon. Open **Aircraft flatcar**, then **Load nearby aircraft**. Select the aircraft if several are in reach.
 3. To load a Core ammunition cart, park it uncoupled beside the standard flatcar and use the matching rear corner submenu.
 4. In Railroaded's sandbox settings, turn on **Visual cargo tie-downs** to apply restraints automatically. Use the cargo menu to release or secure them. These are visual actions and require no inventory item.
 
@@ -24,6 +24,9 @@ Stop the train and stand on the wagon's level. Use the **Aircraft flatcar** grou
 
 ## Supported aircraft
 
-F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra. Aircraft packs are optional individually.
+| Available on both flatcars | Standard flatcar only |
+| --- | --- |
+| F-16 Falcon, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang, AH-1 SuperCobra | Chinook, Black Hawk, Kafeena UH-1 |
+| Scrap Minicopter, Little Bird, Gyrocopter, Homemade Gyro, FTZ Hummingbird, Orca and Hellcat in all supported liveries | LV93 Business Jet, AirBuzz Sparrow |
 
-The standard flatcar carries the F-16 and Rafale with detached surfaces stowed on deck. They ride assembled on the short flatcar. The MiG-29 is shown on wheel supports on the standard flatcar and as crated cargo on the short flatcar. The three helicopters carry their blades on deck cradles.
+The standard flatcar carries the F-16 and Rafale with detached surfaces stowed on deck. They ride assembled on the short flatcar. The MiG-29 is shown on wheel supports on the standard flatcar and as crated cargo on the short flatcar. Helicopter and gyro blades use the stowed positions of their individual transport profiles. Lower retractable landing gear and stop the rotors before loading. Empty any sling or deck payload, clear floor cargo from the Chinook and close its ramp. Use Core 0.0.232 or newer for the latest restoration of liquids, cargo in seats and mounted items.

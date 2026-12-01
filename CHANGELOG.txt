@@ -1,3 +1,10 @@
+[h1]AceProject - Railroaded 0.0.17[/h1]
+[list]
+[*]Added 21 Highway aircraft variants, their loaded models and parking checks.
+[*]Added loading to the flatcar V menu and expanded server cargo status to every slot.
+[*]Added deck selection and clearance checks against nearby wagons when unloading a cart.
+[/list]
+
 [h1]AceProject - Railroaded 0.0.16[/h1]
 [list]
 [*]The Mod ID is now AceProjectRailroaded. Re-enable Railroaded in existing solo saves or replace AcesRailCargo in the server's Mods= list. The Workshop ID and saved cargo carry over.

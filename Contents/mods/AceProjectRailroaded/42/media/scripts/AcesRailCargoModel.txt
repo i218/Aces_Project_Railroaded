@@ -349,6 +349,1236 @@ module Base
             offset = 0 0.774143 -1.059524,
             rotate = 0 0 0,
         }
+        attachment AcesRailLoadWSCRAPMINICOPTER1Forward
+        {
+            offset = 0 1.157 -1.109524,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER1Reverse
+        {
+            offset = 0 1.157 1.109524,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER2Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER2Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER3Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER3Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER4Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER4Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER5Forward
+        {
+            offset = 1.40381 1.305571 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER5Reverse
+        {
+            offset = -1.40381 1.305571 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER6Forward
+        {
+            offset = -0.271429 1.60081 5.238095,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER6Reverse
+        {
+            offset = 0.271429 1.60081 -5.238095,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTERTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTERTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWCHINOOK1Forward
+        {
+            offset = 0 3.05479 -0.54039,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWCHINOOK1Reverse
+        {
+            offset = 0 3.05479 0.54039,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWCHINOOK2Forward
+        {
+            offset = -0.980952 1.930981 -5.2642,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWCHINOOK2Reverse
+        {
+            offset = 0.980952 1.930981 5.2642,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWCHINOOK3Forward
+        {
+            offset = 0 2.388124 -0.54039,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWCHINOOK3Reverse
+        {
+            offset = 0 2.388124 0.54039,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWCHINOOK4Forward
+        {
+            offset = 0.015638 1.879686 3.139143,
+            rotate = 28 180 0,
+        }
+        attachment AcesRailLoadWCHINOOK4Reverse
+        {
+            offset = -0.015638 1.879686 -3.139143,
+            rotate = -28 0 0,
+        }
+        attachment AcesRailLoadWCHINOOKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWCHINOOKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK1Forward
+        {
+            offset = 0 2.100181 -3.527867,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK1Reverse
+        {
+            offset = 0 2.100181 2.027867,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK2Forward
+        {
+            offset = -1.080952 1.843038 -3.565962,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK2Reverse
+        {
+            offset = 1.080952 1.843038 2.065962,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK3Forward
+        {
+            offset = 1.080952 1.843038 -3.565962,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK3Reverse
+        {
+            offset = -1.080952 1.843038 2.065962,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK4Forward
+        {
+            offset = -1 1.862086 -6.632629,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK4Reverse
+        {
+            offset = 1 1.862086 5.132629,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK5Forward
+        {
+            offset = 1 1.862086 -6.632629,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK5Reverse
+        {
+            offset = -1 1.862086 5.132629,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK6Forward
+        {
+            offset = -0.000029 2.148886 -5.285714,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWK6Reverse
+        {
+            offset = 0.000029 2.148886 3.785714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWBLACKHAWKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWBLACKHAWKTiesReverse
+        {
+            offset = 0 0.774143 -1.5,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH11Forward
+        {
+            offset = 0 2.03319 -2.721133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH11Reverse
+        {
+            offset = 0 2.03319 2.171133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH12Forward
+        {
+            offset = -0.010086 2.486895 -4.994648,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH12Reverse
+        {
+            offset = 0.010086 2.486895 4.444648,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH13Forward
+        {
+            offset = -1 1.966524 -2.102086,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH13Reverse
+        {
+            offset = 1 1.966524 1.552086,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH14Forward
+        {
+            offset = 1 1.966524 -2.102086,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH14Reverse
+        {
+            offset = -1 1.966524 1.552086,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH15Forward
+        {
+            offset = -0.971429 1.728429 -5.816371,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH15Reverse
+        {
+            offset = 0.971429 1.728429 5.266371,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH16Forward
+        {
+            offset = 0.971429 1.728429 -5.816371,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH16Reverse
+        {
+            offset = -0.971429 1.728429 5.266371,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH17Forward
+        {
+            offset = 0 1.537952 -2.721133,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH17Reverse
+        {
+            offset = 0 1.537952 2.171133,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH18Forward
+        {
+            offset = 1 1.966524 -2.102086,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH18Reverse
+        {
+            offset = -1 1.966524 1.552086,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH19Forward
+        {
+            offset = -1 1.966524 -2.102086,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH19Reverse
+        {
+            offset = 1 1.966524 1.552086,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH110Forward
+        {
+            offset = 0.971429 1.728429 -5.816371,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH110Reverse
+        {
+            offset = -0.971429 1.728429 5.266371,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH111Forward
+        {
+            offset = -0.971429 1.728429 -5.816371,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH111Reverse
+        {
+            offset = 0.971429 1.728429 5.266371,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWUH1TiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWUH1TiesReverse
+        {
+            offset = 0 0.774143 -0.55,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD1Forward
+        {
+            offset = 0 2.237152 -2.382724,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD1Reverse
+        {
+            offset = 0 2.237152 2.382724,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD2Forward
+        {
+            offset = 0.001171 1.589181 5.236238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD2Reverse
+        {
+            offset = -0.001171 1.589181 -5.236238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRDTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRDTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER1Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER1Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER2Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER2Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER3Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER3Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER4Forward
+        {
+            offset = 1.42381 1.238905 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER4Reverse
+        {
+            offset = -1.42381 1.238905 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER5Forward
+        {
+            offset = 0 1.648429 5.240476,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER5Reverse
+        {
+            offset = 0 1.648429 -5.240476,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER6Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER6Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERReserveCanForward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERReserveCanReverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO1Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO1Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO2Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO2Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO3Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO3Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO4Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO4Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO5Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO5Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO6Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO6Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO7Forward
+        {
+            offset = 1.42381 1.238905 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO7Reverse
+        {
+            offset = -1.42381 1.238905 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO8Forward
+        {
+            offset = 0 1.75319 5.192857,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO8Reverse
+        {
+            offset = 0 1.75319 -5.192857,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO9Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO9Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROReserveCanForward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROReserveCanReverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET1Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET1Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET2Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET2Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET3Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET3Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET4Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET4Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET5Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET5Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET6Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET6Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET7Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET7Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET8Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET8Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET9Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET9Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET10Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET10Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET11Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET11Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET12Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET12Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET13Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET13Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET14Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET14Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET15Forward
+        {
+            offset = 0 2.109381 -0.714286,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJET15Reverse
+        {
+            offset = 0 2.109381 -0.685714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJETTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLV93BUSINESSJETTiesReverse
+        {
+            offset = 0 0.774143 -1.4,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW1Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW1Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW2Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW2Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW3Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW3Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW4Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW4Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW5Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW5Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW6Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW6Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW7Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW7Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW8Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW8Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW9Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW9Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW10Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW10Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW11Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW11Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW12Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW12Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW13Forward
+        {
+            offset = 0 2.109381 -0.554533,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROW13Reverse
+        {
+            offset = 0 2.109381 0.554533,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROWTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWAIRBUZZSPARROWTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVETiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVETiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBANTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBANTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCAHEX4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCAHEXTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEXTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCADIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLACK4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLUE4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLUETiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUETiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREEN1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREEN1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREENTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREENTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITAL1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITAL1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDF1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDF1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDFTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDFTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACK1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACK1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
     }
 
     model AcesRailFlatcarAircraft
@@ -638,6 +1868,696 @@ module Base
         attachment AcesRailLoadSRackReverse
         {
             offset = 0 0.774143 1.285714,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER1Forward
+        {
+            offset = 0 1.157 -1.109524,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER1Reverse
+        {
+            offset = 0 1.157 1.109524,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER2Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER2Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER3Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER3Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER4Forward
+        {
+            offset = 0 1.376048 -1.680952,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER4Reverse
+        {
+            offset = 0 1.376048 1.680952,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER5Forward
+        {
+            offset = 1.40381 1.305571 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER5Reverse
+        {
+            offset = -1.40381 1.305571 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER6Forward
+        {
+            offset = -0.271429 1.60081 5.238095,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTER6Reverse
+        {
+            offset = 0.271429 1.60081 -5.238095,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTERTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWSCRAPMINICOPTERTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD1Forward
+        {
+            offset = 0 2.237152 -2.382724,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD1Reverse
+        {
+            offset = 0 2.237152 2.382724,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD2Forward
+        {
+            offset = 0.001171 1.589181 5.236238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRD2Reverse
+        {
+            offset = -0.001171 1.589181 -5.236238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRDTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWLITTLEBIRDTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER1Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER1Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER2Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER2Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER3Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER3Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER4Forward
+        {
+            offset = 1.42381 1.238905 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER4Reverse
+        {
+            offset = -1.42381 1.238905 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER5Forward
+        {
+            offset = 0 1.648429 5.240476,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER5Reverse
+        {
+            offset = 0 1.648429 -5.240476,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER6Forward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTER6Reverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERReserveCanForward
+        {
+            offset = 0 1.966524 -0.422029,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWGYROCOPTERReserveCanReverse
+        {
+            offset = 0 1.966524 0.422029,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO1Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO1Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO2Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO2Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO3Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO3Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO4Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO4Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO5Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO5Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO6Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO6Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO7Forward
+        {
+            offset = 1.42381 1.238905 -0.580952,
+            rotate = 0 90 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO7Reverse
+        {
+            offset = -1.42381 1.238905 0.580952,
+            rotate = 0 -90 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO8Forward
+        {
+            offset = 0 1.75319 5.192857,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO8Reverse
+        {
+            offset = 0 1.75319 -5.192857,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO9Forward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYRO9Reverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROReserveCanForward
+        {
+            offset = 0 1.966524 -1.100238,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWHOMEMADEGYROReserveCanReverse
+        {
+            offset = 0 1.966524 1.100238,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVE2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVETiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDOLIVETiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITAL2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDDIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACK2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDBLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN1Forward
+        {
+            offset = 0 1.823667 -1.760038,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN1Reverse
+        {
+            offset = 0 1.823667 1.760038,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN2Forward
+        {
+            offset = -0.00001 1.193638 4.285724,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBAN2Reverse
+        {
+            offset = 0.00001 1.193638 -4.285724,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBANTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHUMMINGBIRDURBANTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEX4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCAHEX4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCAHEXTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCAHEXTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCADIGITAL4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCADIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCADIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACK4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLACK4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE1Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE1Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE2Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE2Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE3Forward
+        {
+            offset = 0 1.82339 -2.234838,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE3Reverse
+        {
+            offset = 0 1.82339 2.234838,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUE4Forward
+        {
+            offset = 0.000019 1.1816 5.428562,
+            rotate = 0 180 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLUE4Reverse
+        {
+            offset = -0.000019 1.1816 -5.428562,
+            rotate = 0 0 -90,
+        }
+        attachment AcesRailLoadWNYXORCABLUETiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXORCABLUETiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREEN1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREEN1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREENTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATGREENTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITAL1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITAL1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITALTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATDIGITALTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDF1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDF1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDFTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATLDFTiesReverse
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACK1Forward
+        {
+            offset = 0 1.823667 -2.062267,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACK1Reverse
+        {
+            offset = 0 1.823667 2.062267,
+            rotate = 0 0 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACKTiesForward
+        {
+            offset = 0 0.774143 0,
+            rotate = 0 180 0,
+        }
+        attachment AcesRailLoadWNYXHELLCATBLACKTiesReverse
+        {
+            offset = 0 0.774143 0,
             rotate = 0 0 0,
         }
     }
@@ -982,6 +2902,1236 @@ module Base
         cullFace = NONE,
     }
 
+    model AcesRailLoadWSCRAPMINICOPTER1
+    {
+        mesh = vehicles/ScrapMinicopter_Chassis,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTER2
+    {
+        mesh = vehicles/ScrapMinicopter_Seats,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTER3
+    {
+        mesh = vehicles/ScrapMinicopter_Engine,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTER4
+    {
+        mesh = vehicles/ScrapMinicopter_Mast,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTER5
+    {
+        mesh = vehicles/ScrapMinicopter_Rotor,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTER6
+    {
+        mesh = vehicles/ScrapMinicopter_TailRotor,
+        texture = Vehicles/ScrapCopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWSCRAPMINICOPTERTies
+    {
+        mesh = AcesRailWorkshopTiedownsScrapMinicopter,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWCHINOOK1
+    {
+        mesh = vehicles/Chinook_Body,
+        texture = Vehicles/Chinook_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWCHINOOK2
+    {
+        mesh = vehicles/Chinook_SideDoor,
+        texture = Vehicles/Chinook_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWCHINOOK3
+    {
+        mesh = vehicles/Chinook_Shell,
+        texture = Vehicles/Chinook_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWCHINOOK4
+    {
+        mesh = vehicles/Chinook_Ramp,
+        texture = Vehicles/Chinook_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWCHINOOKTies
+    {
+        mesh = AcesRailWorkshopTiedownsChinook,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK1
+    {
+        mesh = vehicles/BlackHawk_Body,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK2
+    {
+        mesh = vehicles/BlackHawk_DoorRight,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK3
+    {
+        mesh = vehicles/BlackHawk_DoorLeft,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK4
+    {
+        mesh = vehicles/BlackHawk_PilotDoorRight,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK5
+    {
+        mesh = vehicles/BlackHawk_PilotDoorLeft,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWK6
+    {
+        mesh = vehicles/BlackHawk_TailRotor,
+        texture = Vehicles/BlackHawk_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWBLACKHAWKTies
+    {
+        mesh = AcesRailWorkshopTiedownsBlackHawk,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH11
+    {
+        mesh = vehicles/UH1_Body,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH12
+    {
+        mesh = vehicles/UH1_TailRotor,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH13
+    {
+        mesh = vehicles/UH1_DoorRight,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH14
+    {
+        mesh = vehicles/UH1_DoorLeft,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH15
+    {
+        mesh = vehicles/UH1_PilotDoorRight,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH16
+    {
+        mesh = vehicles/UH1_PilotDoorLeft,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH17
+    {
+        mesh = vehicles/UH1_GlassBody,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH18
+    {
+        mesh = vehicles/UH1_GlassDoorLeft,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH19
+    {
+        mesh = vehicles/UH1_GlassDoorRight,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH110
+    {
+        mesh = vehicles/UH1_GlassPilotDoorLeft,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH111
+    {
+        mesh = vehicles/UH1_GlassPilotDoorRight,
+        texture = Vehicles/UH1_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWUH1Ties
+    {
+        mesh = AcesRailWorkshopTiedownsUH1,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLITTLEBIRD1
+    {
+        mesh = vehicles/LittleBird_Body,
+        texture = Vehicles/LittleBird_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLITTLEBIRD2
+    {
+        mesh = vehicles/LittleBird_TailRotor,
+        texture = Vehicles/LittleBird_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLITTLEBIRDTies
+    {
+        mesh = AcesRailWorkshopTiedownsLittleBird,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER1
+    {
+        mesh = vehicles/Gyrocopter_BodyCore,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER2
+    {
+        mesh = vehicles/Gyrocopter_Toolbox,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER3
+    {
+        mesh = vehicles/Gyrocopter_FuelCanMount,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER4
+    {
+        mesh = vehicles/Gyrocopter_MainRotor,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER5
+    {
+        mesh = vehicles/Gyrocopter_TailRotor,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTER6
+    {
+        mesh = vehicles/Gyrocopter_PaintGrey,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTERTies
+    {
+        mesh = AcesRailWorkshopTiedownsGyrocopter,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWGYROCOPTERReserveCan
+    {
+        mesh = vehicles/Gyrocopter_ReserveCan,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO1
+    {
+        mesh = vehicles/HomemadeGyro_BuildFrame,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO2
+    {
+        mesh = vehicles/HomemadeGyro_BuildGear,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO3
+    {
+        mesh = vehicles/HomemadeGyro_BuildEngine,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO4
+    {
+        mesh = vehicles/HomemadeGyro_BuildDrum,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO5
+    {
+        mesh = vehicles/HomemadeGyro_BuildCockpit,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO6
+    {
+        mesh = vehicles/HomemadeGyro_BuildTail,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO7
+    {
+        mesh = vehicles/HomemadeGyro_MainRotor,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO8
+    {
+        mesh = vehicles/HomemadeGyro_TailRotor,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYRO9
+    {
+        mesh = vehicles/HomemadeGyro_FuelCanMount,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYROTies
+    {
+        mesh = AcesRailWorkshopTiedownsHomemadeGyro,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWHOMEMADEGYROReserveCan
+    {
+        mesh = vehicles/Gyrocopter_ReserveCan,
+        texture = Vehicles/Gyrocopter_Atlas,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET1
+    {
+        mesh = vehicles/LV93_Body|bj_fus_fl,
+        texture = Vehicles/LV93_FusFL,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET2
+    {
+        mesh = vehicles/LV93_Body|bj_fus_fr,
+        texture = Vehicles/LV93_FusFR,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET3
+    {
+        mesh = vehicles/LV93_Body|bj_fus_rl,
+        texture = Vehicles/LV93_FusRL,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET4
+    {
+        mesh = vehicles/LV93_Body|bj_fus_rr,
+        texture = Vehicles/LV93_FusRR,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET5
+    {
+        mesh = vehicles/LV93_Body|bj_wing,
+        texture = Vehicles/LV93_Wing,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET6
+    {
+        mesh = vehicles/LV93_Body|bj_fin,
+        texture = Vehicles/LV93_Fin,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET7
+    {
+        mesh = vehicles/LV93_Body|bj_eng_l,
+        texture = Vehicles/LV93_EngL,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET8
+    {
+        mesh = vehicles/LV93_Body|bj_eng_r,
+        texture = Vehicles/LV93_EngR,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET9
+    {
+        mesh = vehicles/LV93_Body|bj_roll,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET10
+    {
+        mesh = vehicles/LV93_Body|bj_pitch,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET11
+    {
+        mesh = vehicles/LV93_Body|bj_yaw,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET12
+    {
+        mesh = vehicles/LV93_Body|bj_gear,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET13
+    {
+        mesh = vehicles/LV93_Body|bj_door,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET14
+    {
+        mesh = vehicles/LV93_Body|bj_cowl,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJET15
+    {
+        mesh = vehicles/LV93_Body|bj_fan,
+        texture = Vehicles/LV93_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWLV93BUSINESSJETTies
+    {
+        mesh = AcesRailWorkshopTiedownsLV93BusinessJet,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW1
+    {
+        mesh = vehicles/SPR_Body|spr_fus_fl,
+        texture = Vehicles/SPR_FusFL,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW2
+    {
+        mesh = vehicles/SPR_Body|spr_fus_fr,
+        texture = Vehicles/SPR_FusFR,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW3
+    {
+        mesh = vehicles/SPR_Body|spr_fus_rl,
+        texture = Vehicles/SPR_FusRL,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW4
+    {
+        mesh = vehicles/SPR_Body|spr_fus_rr,
+        texture = Vehicles/SPR_FusRR,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW5
+    {
+        mesh = vehicles/SPR_Body|spr_wing,
+        texture = Vehicles/SPR_Wing,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW6
+    {
+        mesh = vehicles/SPR_Body|spr_tail,
+        texture = Vehicles/SPR_Tail,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW7
+    {
+        mesh = vehicles/SPR_Body|spr_eng,
+        texture = Vehicles/SPR_Eng,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW8
+    {
+        mesh = vehicles/SPR_Body|spr_shell,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW9
+    {
+        mesh = vehicles/SPR_Body|spr_aill,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW10
+    {
+        mesh = vehicles/SPR_Body|spr_ailr,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW11
+    {
+        mesh = vehicles/SPR_Body|spr_rvl,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW12
+    {
+        mesh = vehicles/SPR_Body|spr_rvr,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROW13
+    {
+        mesh = vehicles/SPR_Body|spr_gear,
+        texture = Vehicles/SPR_Shell,
+        static = true,
+        invertX = false,
+        scale = 0.095238,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWAIRBUZZSPARROWTies
+    {
+        mesh = AcesRailWorkshopTiedownsAirBuzzSparrow,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDOLIVE1
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Body,
+        texture = Vehicles/Vehicles_NyxHummingbird_Olive,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDOLIVE2
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Tail,
+        texture = Vehicles/Vehicles_NyxHummingbird_Olive,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDOLIVETies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHummingbird,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDDIGITAL1
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Body,
+        texture = Vehicles/Vehicles_NyxHummingbird_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDDIGITAL2
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Tail,
+        texture = Vehicles/Vehicles_NyxHummingbird_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDDIGITALTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHummingbird,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDBLACK1
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Body,
+        texture = Vehicles/Vehicles_NyxHummingbird_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDBLACK2
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Tail,
+        texture = Vehicles/Vehicles_NyxHummingbird_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDBLACKTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHummingbird,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDURBAN1
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Body,
+        texture = Vehicles/Vehicles_NyxHummingbird_Urban,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDURBAN2
+    {
+        mesh = vehicles/Vehicles_NyxHummingbird_Tail,
+        texture = Vehicles/Vehicles_NyxHummingbird_Urban,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHUMMINGBIRDURBANTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHummingbird,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCAHEX1
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Body,
+        texture = Vehicles/Vehicles_NyxOrca_Hex,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCAHEX2
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft,
+        texture = Vehicles/Vehicles_NyxOrca_Hex,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCAHEX3
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearRight,
+        texture = Vehicles/Vehicles_NyxOrca_Hex,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCAHEX4
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Tail,
+        texture = Vehicles/Vehicles_NyxOrca_Hex,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCAHEXTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxOrca,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCADIGITAL1
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Body,
+        texture = Vehicles/Vehicles_NyxOrca_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCADIGITAL2
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft,
+        texture = Vehicles/Vehicles_NyxOrca_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCADIGITAL3
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearRight,
+        texture = Vehicles/Vehicles_NyxOrca_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCADIGITAL4
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Tail,
+        texture = Vehicles/Vehicles_NyxOrca_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCADIGITALTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxOrca,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLACK1
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Body,
+        texture = Vehicles/Vehicles_NyxOrca_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLACK2
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft,
+        texture = Vehicles/Vehicles_NyxOrca_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLACK3
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearRight,
+        texture = Vehicles/Vehicles_NyxOrca_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLACK4
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Tail,
+        texture = Vehicles/Vehicles_NyxOrca_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLACKTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxOrca,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLUE1
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Body,
+        texture = Vehicles/Vehicles_NyxOrca_Blue,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLUE2
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft,
+        texture = Vehicles/Vehicles_NyxOrca_Blue,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLUE3
+    {
+        mesh = vehicles/Vehicles_NyxOrca_DoorRearRight,
+        texture = Vehicles/Vehicles_NyxOrca_Blue,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLUE4
+    {
+        mesh = vehicles/Vehicles_NyxOrca_Tail,
+        texture = Vehicles/Vehicles_NyxOrca_Blue,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXORCABLUETies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxOrca,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATGREEN1
+    {
+        mesh = vehicles/Vehicles_NyxHellcat_Body,
+        texture = Vehicles/Vehicles_NyxHellcat_Green,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATGREENTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHellcat,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATDIGITAL1
+    {
+        mesh = vehicles/Vehicles_NyxHellcat_Body,
+        texture = Vehicles/Vehicles_NyxHellcat_Digital,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATDIGITALTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHellcat,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATLDF1
+    {
+        mesh = vehicles/Vehicles_NyxHellcat_Body,
+        texture = Vehicles/Vehicles_NyxHellcat_Ldf,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATLDFTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHellcat,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATBLACK1
+    {
+        mesh = vehicles/Vehicles_NyxHellcat_Body,
+        texture = Vehicles/Vehicles_NyxHellcat_Black,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
+    model AcesRailLoadWNYXHELLCATBLACKTies
+    {
+        mesh = AcesRailWorkshopTiedownsNyxHellcat,
+        texture = AcesRailCargoHardware,
+        static = true,
+        invertX = false,
+        scale = 0.952381,
+        cullFace = NONE,
+    }
+
     item AcesRailLoadE1
     {
         ItemType = base:normal,
@@ -1251,6 +4401,990 @@ module Base
         ItemType = base:normal,
         DisplayCategory = Hidden,
         StaticModel = AcesRailLoadDTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTER6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTER6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWSCRAPMINICOPTERTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWSCRAPMINICOPTERTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWCHINOOK1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWCHINOOK1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWCHINOOK2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWCHINOOK2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWCHINOOK3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWCHINOOK3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWCHINOOK4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWCHINOOK4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWCHINOOKTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWCHINOOKTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWK6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWK6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWBLACKHAWKTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWBLACKHAWKTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH11
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH11,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH12
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH12,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH13
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH13,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH14
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH14,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH15
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH15,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH16
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH16,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH17
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH17,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH18
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH18,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH19
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH19,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH110
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH110,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH111
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH111,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWUH1Ties
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWUH1Ties,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLITTLEBIRD1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLITTLEBIRD1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLITTLEBIRD2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLITTLEBIRD2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLITTLEBIRDTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLITTLEBIRDTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTER6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTER6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTERTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTERTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWGYROCOPTERReserveCan
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWGYROCOPTERReserveCan,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO7
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO7,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO8
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO8,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYRO9
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYRO9,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYROTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYROTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWHOMEMADEGYROReserveCan
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWHOMEMADEGYROReserveCan,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET7
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET7,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET8
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET8,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET9
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET9,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET10
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET10,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET11
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET11,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET12
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET12,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET13
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET13,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET14
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET14,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJET15
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJET15,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWLV93BUSINESSJETTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWLV93BUSINESSJETTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW5
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW5,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW6
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW6,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW7
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW7,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW8
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW8,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW9
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW9,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW10
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW10,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW11
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW11,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW12
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW12,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROW13
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROW13,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWAIRBUZZSPARROWTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWAIRBUZZSPARROWTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDOLIVE1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDOLIVE1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDOLIVE2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDOLIVE2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDOLIVETies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDOLIVETies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDDIGITAL1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDDIGITAL1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDDIGITAL2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDDIGITAL2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDDIGITALTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDDIGITALTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDBLACK1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDBLACK1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDBLACK2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDBLACK2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDBLACKTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDBLACKTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDURBAN1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDURBAN1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDURBAN2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDURBAN2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHUMMINGBIRDURBANTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHUMMINGBIRDURBANTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCAHEX1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCAHEX1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCAHEX2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCAHEX2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCAHEX3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCAHEX3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCAHEX4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCAHEX4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCAHEXTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCAHEXTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCADIGITAL1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCADIGITAL1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCADIGITAL2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCADIGITAL2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCADIGITAL3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCADIGITAL3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCADIGITAL4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCADIGITAL4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCADIGITALTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCADIGITALTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLACK1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLACK1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLACK2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLACK2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLACK3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLACK3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLACK4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLACK4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLACKTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLACKTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLUE1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLUE1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLUE2
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLUE2,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLUE3
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLUE3,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLUE4
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLUE4,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXORCABLUETies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXORCABLUETies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATGREEN1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATGREEN1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATGREENTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATGREENTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATDIGITAL1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATDIGITAL1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATDIGITALTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATDIGITALTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATLDF1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATLDF1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATLDFTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATLDFTies,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATBLACK1
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATBLACK1,
+        Weight = 0,
+    }
+
+    item AcesRailLoadWNYXHELLCATBLACKTies
+    {
+        ItemType = base:normal,
+        DisplayCategory = Hidden,
+        StaticModel = AcesRailLoadWNYXHELLCATBLACKTies,
         Weight = 0,
     }
 }

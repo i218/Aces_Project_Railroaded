@@ -19,7 +19,7 @@ local function aircraftScript(car)
 end
 
 local function unload(player, car, slot, token, x, y, level, heading, length, width)
-    local range=slot==0 and 25 or 18
+    local range = slot==0 and math.max(25, length+17) or 18
     if not C.near(player,{x=x+.5,y=y+.5,level=level},range) then return "unsafeGround" end
     if not storage.legacy(car,slot) then return storage.unload(car,slot,token,x,y,level,heading,length,width) end
     if AcesRailroadedUnloadSlot then return AcesRailroadedUnloadSlot(player,car,slot,token,x,y,level,heading) end
@@ -108,16 +108,21 @@ function C.handle(command, player, args)
         local mask, enabled = {"0", "0", "0"}, C.tieDownsEnabled()
         local lastSlot = unit.kind == C.kind and 2 or 0
         local receipt, reversed = aircraftStatus(args.car)
+        local nearby = args.withReceipt == true and C.near(player, unit, 11)
+        local statuses = nearby and {receipt}
         mask[1] = visualState(args.car, 0, receipt, enabled)
         for slot = 1, lastSlot do
-            mask[slot+1] = visualState(args.car, slot, status(args.car, slot), enabled)
+            local result = status(args.car, slot)
+            mask[slot+1] = visualState(args.car, slot, result, enabled)
+            if nearby then statuses[slot+1] = result end
         end
-        local presentation = #receipt == 36 and C.aircraftPresentation(aircraftScript(args.car), reversed, unit.kind) or ""
+        local script = #receipt == 36 and aircraftScript(args.car) or nil
+        local profile = C.workshopAircraft[script]
+        local presentation = script and C.aircraftPresentation(script, reversed, unit.kind) or ""
         local appearance = table.concat(mask) .. presentation
-        if args.withReceipt == true and #receipt == 36 and C.near(player, unit, 11) then
-            return appearance .. ":" .. receipt
-        end
-        return appearance
+        local reserve = profile and profile.reserveCan and storage.metadata(args.car, 0, receipt, "reserveCan")
+        if nearby and #receipt == 36 then appearance = appearance .. ":" .. receipt end
+        return appearance, reserve == true, statuses or nil
     end
     if not C.near(player, unit, 11) then return "tooFar" end
     local slot = args.slot
@@ -149,7 +154,7 @@ function C.handle(command, player, args)
         if not integer(args.vehicle, 0, 32767) then return unsafe end
         local vehicle = getVehicleById(args.vehicle)
         if not vehicle or vehicle:getId() ~= args.vehicle
-            or (slot == 0 and not C.canLoadAircraft(vehicle))
+            or (slot == 0 and not C.canLoadAircraft(vehicle, unit.kind, true))
             or (slot ~= 0 and vehicle:getScriptName() ~= C.cart)
             or not C.canReachCargoVehicle(player, unit, slot, vehicle) then return unsafe end
         if slot == 0 then
@@ -158,7 +163,14 @@ function C.handle(command, player, args)
             local dx, dy = C.facing(unit)
             local forward = vehicle:getForwardVector(Vector3f.new())
             local reversed = forward:x()*dx + forward:z()*dy < 0
-            local result = storage.load(args.car,slot,vehicle,unit.level,{reversed = reversed})
+            local metadata = {reversed = reversed}
+            local profile = C.workshopAircraft[vehicle:getScriptName()]
+            if profile and profile.reserveCan then
+                local part = vehicle:getPartById("GYFuelCan")
+                local item = part and part:getInventoryItem()
+                metadata.reserveCan = item ~= nil and item:getFullType() == "Base.PetrolCan"
+            end
+            local result = storage.load(args.car,slot,vehicle,unit.level,metadata)
             if result == "busy" and not storage.supportsMetadata() then
                 ModData.getOrCreate("AcesRailCargoLoadFacing")[tostring(args.car)] = {reversed = reversed}
             end
@@ -195,6 +207,7 @@ function C.handle(command, player, args)
         local side = slot == 1 and -1 or 1
         local x = math.floor(unit.x - dx * C.cartSetback - dy * side * 5)
         local y = math.floor(unit.y - dy * C.cartSetback + dx * side * 5)
+        if overlapsRail(x+.5, y+.5, unit.level, dx, dy, 3.5, 1.5) then return "unsafeGround" end
         return unload(player,args.car,slot,args.token,x,y,unit.level,heading,3.5,1.5)
     end
     return "unavailable"

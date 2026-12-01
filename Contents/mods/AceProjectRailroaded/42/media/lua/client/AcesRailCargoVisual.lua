@@ -8,9 +8,14 @@ local airframes = {
     S = {"AH1SuperCobra", 2, true},
 }
 
-local function makeParts(presentation, secured)
+local workshopByCode = {}
+for script, profile in pairs(C.workshopAircraft) do
+    workshopByCode[profile.code] = {script:sub(6), profile.components}
+end
+
+local function makeParts(presentation, secured, reserveCan)
     local code = presentation:upper()
-    local airframe = airframes[code]
+    local airframe = airframes[code] or workshopByCode[code]
     if not airframe then return end
     local scripts = getScriptManager()
     if not scripts:getVehicle("Base." .. airframe[1]) then return end
@@ -20,7 +25,9 @@ local function makeParts(presentation, secured)
         local model = prefix .. code .. component
         local script = scripts:getModelScript("Base." .. model)
         if not script then return false end
-        if external and not getTexture("media/textures/" .. script:getTextureName() .. ".png") then return false end
+        local texture = script:getTextureName()
+        if external and texture and texture ~= "" and
+            not getTexture("media/textures/" .. texture .. ".png") then return false end
         local item = instanceItem("Base." .. model)
         if not item then return false end
         parts[model .. direction] = item
@@ -31,6 +38,7 @@ local function makeParts(presentation, secured)
     end
     if (airframe[3] or code == "M") and not add("Rack") then return end
     if secured and not add("Ties") then return end
+    if reserveCan then add("ReserveCan", true) end
     return parts
 end
 
@@ -58,14 +66,15 @@ function C.showCargo(animal, bits)
         plane, left, right = bits[1], bits[2], bits[3]
         if plane ~= "0" then presentation = bits.presentation or "" end
     end
-    local key = plane .. left .. right .. presentation
+    local reserveCan = bits and bits.reserveCan == true
+    local key = plane .. left .. right .. presentation .. (reserveCan and "+" or "")
     local state = shown[animal]
     if not state or state.key ~= key then
         local parts
-        if state and state.plane == plane and state.presentation == presentation then
+        if state and state.plane == plane and state.presentation == presentation and state.reserveCan == reserveCan then
             parts = state.parts
         elseif presentation ~= "" then
-            parts = makeParts(presentation, plane == "2")
+            parts = makeParts(presentation, plane == "2", reserveCan)
         end
         if not state or state.parts ~= parts then
             for location in pairs(state and state.parts or {}) do animal:setAttachedItem(location, nil) end
@@ -80,7 +89,7 @@ function C.showCargo(animal, bits)
         else
             skin = livery(parts and "0" or plane, left, right, presentation)
         end
-        state = {key = key, plane = plane, presentation = presentation, parts = parts, skin = skin}
+        state = {key = key, plane = plane, presentation = presentation, parts = parts, skin = skin, reserveCan = reserveCan}
         shown[animal] = state
     end
     if visual:getSkinTexture() ~= state.skin then

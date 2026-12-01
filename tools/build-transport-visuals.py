@@ -43,15 +43,17 @@ def generate(highway):
     models, items = [], []
     attachments = {"AcesRailFlatcar": [], "AcesRailFlatcarAircraft": []}
     long_clearance = {"U": .75, "N": .60, "S": 1.85, "D": 1.25}
+    reverse_clearance = {"WBLACKHAWK": 1.50, "WUH1": .55, "WLV93BUSINESSJET": 1.40}
 
-    def component(code, part, mesh, texture, scale, x, y, z, pitch):
+    def component(code, part, mesh, texture, scale, x, y, z, pitch, road_yaw=0, roll=0,
+                  invert=False, long_only=False):
         name = PREFIX + code + str(part)
         models.append(f"""    model {name}
     {{
         mesh = {mesh},
-        texture = {texture},
+        {f"texture = {texture}," if texture else ""}
         static = true,
-        invertX = false,
+        invertX = {str(invert).lower()},
         scale = {number(scale / RAIL_SCALE)},
         cullFace = NONE,
     }}""")
@@ -64,14 +66,16 @@ def generate(highway):
     }}""")
         for direction, sign, yaw in (("Forward", -1, 180), ("Reverse", 1, 0)):
             for body, slots in attachments.items():
-                if body == "AcesRailFlatcarAircraft" and code in ("M", "D"):
+                if body == "AcesRailFlatcarAircraft" and (long_only or code in ("M", "D")):
                     continue
                 shift = long_clearance.get(code, 0) if body == "AcesRailFlatcar" else 0
+                if body == "AcesRailFlatcar" and direction == "Reverse":
+                    shift += reverse_clearance.get(code, 0)
                 offset = (sign*x/RAIL_SCALE, DECK+(y-ROAD_DECK)/RAIL_SCALE, sign*z/RAIL_SCALE-shift)
                 slots.append(f"""        attachment {name}{direction}
         {{
             offset = {" ".join(map(number, offset))},
-            rotate = {number(sign*pitch)} {yaw} 0,
+            rotate = {number(sign*pitch)} {number(yaw+road_yaw)} {number(roll)},
         }}""")
 
     for code, airframe, stem, centring, rotor_builder in AIRFRAMES:
@@ -130,6 +134,7 @@ def generate(highway):
     for part, suffix in ((1, ""), ("Ties", "Ties")):
         component("D", part, PREFIX + "RafalePacked" + suffix, "Vehicles/AcesRailRafalePacked",
                   1, 0, 0, .20, 0)
+    add_workshop_aircraft(road.parents[1], source, component)
     model_path = MEDIA / "scripts/AcesRailCargoModel.txt"
     original = model_path.read_text(encoding="utf-8")
     bodies = []
@@ -139,6 +144,59 @@ def generate(highway):
     model_path.write_text("module Base\n{\n" + "\n\n".join(bodies + models + items) + "\n}\n", encoding="utf-8")
     palette = road.parents[1] / "textures/Vehicles/AcesW900AircraftDeck.png"
     shutil.copyfile(palette, MEDIA / "textures/AcesRailCargoHardware.png")
+
+
+def add_workshop_aircraft(road_media, source, component):
+    profiles = (road_media / "lua/shared/AcesW900WorkshopAircraft.lua").read_text(encoding="utf-8")
+    keys = list(re.finditer(r'^    \["Base\.(\w+)"\] = \{([^\n]+)models = \{([^}]+)\}', profiles, re.M))
+    assert keys, "No Highway Workshop profiles found"
+    aliases = dict(re.findall(r"^    model (\w+) \{ ([^{}]+) \}", source, re.M))
+    mounts = dict(re.findall(r"^            model (workshop\w+) \{ ([^{}]+) \}", source, re.M))
+    output = ["-- Generated from Highway's optional aircraft transport profiles.", "return {"]
+    for row in keys:
+        script, restrictions, names = row.groups()
+        code = "W" + script.upper()
+        long_only = "extended = true" in restrictions
+        parts = re.findall(r'"(workshop\w+)"', names)
+        assert parts
+        reserve = re.search(r'reserveCanModel = "(\w+)",\s*', restrictions)
+        if reserve:
+            parts.append(reserve[1])
+            restrictions = restrictions.replace(reserve[0], "")
+        fitted = []
+        for i, part in enumerate(parts, 1):
+            slot = "ReserveCan" if reserve and part == reserve[1] else "Ties" if part.endswith("Ties") else str(i)
+            mount = mounts[part]
+            alias = aliases[field(mount, "file")]
+            mesh = field(alias, "mesh")
+            texture = field(alias, "texture", "")
+            if slot == "Ties":
+                converted = mesh.replace("AcesW900Tiedowns", "AcesRailWorkshopTiedowns")
+                shutil.copyfile(road_media / "models_X" / (mesh+".x"), MEDIA / "models_X" / (converted+".x"))
+                mesh, texture = converted, "AcesRailCargoHardware"
+            x, y, z = map(float, field(mount, "offset", "0 0 0").split())
+            pitch, yaw, roll = map(float, field(mount, "rotate", "0 0 0").split())
+            component(code, slot, mesh, texture, float(field(mount, "scale")), x, y, z, pitch, yaw, roll,
+                      field(alias, "invertX", "false") == "true", long_only)
+            if slot.isdigit():
+                fitted.append(slot)
+        assert fitted == [str(i+1) for i in range(len(fitted))]
+        fields = restrictions.strip()
+        if reserve:
+            fields += " reserveCan = true,"
+        output.append(f'    ["Base.{script}"] = {{{fields} code = "{code}", components = {len(fitted)}}},')
+    output.append("}")
+    path = MEDIA / "lua/shared/AcesRailWorkshopAircraft.lua"
+    path.write_text("\n".join(output)+"\n", encoding="utf-8")
+
+
+def field(block, name, default=None):
+    match = re.search(r"\b" + name + r" = ([^,]+),", block)
+    if match:
+        return match[1]
+    if default is not None:
+        return default
+    raise ValueError(f"{name} missing in {block}")
 
 
 if __name__ == "__main__":

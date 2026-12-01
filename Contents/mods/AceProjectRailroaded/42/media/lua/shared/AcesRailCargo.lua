@@ -3,6 +3,8 @@ require "Railroader/RR_Consist"
 
 AcesRailCargo = AcesRailCargo or {}
 local C = AcesRailCargo
+C.workshopAircraft = require "AcesRailWorkshopAircraft"
+local workshopParked = require "AcesRailWorkshopAircraftParked"
 C.kind = "car_aces_f16"
 C.aircraftOnlyKind = "car_aces_f16_only"
 C.cart = "Base.TrailerVSCAmmo"
@@ -24,11 +26,17 @@ local aircraftScripts = {
 function C.aircraftProfile(script)
     local profile=aircraftScripts[script]
     if profile then return profile[1],profile[2],profile[3] end
+    profile = C.workshopAircraft[script]
+    if profile then return profile.code, profile.length, profile.width end
 end
 
 function C.aircraftPresentation(script, reversed, kind)
     local profile = aircraftScripts[script]
-    if not profile then return "C" end
+    if not profile then
+        local workshop = C.workshopAircraft[script]
+        if not workshop or (workshop.extended and kind ~= C.kind) then return "C" end
+        return reversed and workshop.code:lower() or workshop.code
+    end
     -- At full scale the MiG would extend into the next cars on the short wagon.
     if profile[1] == "M" and kind == C.aircraftOnlyKind then return "C" end
     if profile[1] == "A" and kind == C.kind then return reversed and "d" or "D" end
@@ -45,8 +53,13 @@ function C.canReachCargoVehicle(player, unit, slot, vehicle)
        and (x-unit.x)^2 + (y-unit.y)^2 <= wagonRange^2
 end
 
-function C.canLoadAircraft(vehicle)
-    return aircraftScripts[vehicle:getScriptName()] ~= nil
+function C.canLoadAircraft(vehicle, kind, checkParked)
+    if not vehicle then return false end
+    local script = vehicle:getScriptName()
+    if aircraftScripts[script] then return true end
+    local profile = C.workshopAircraft[script]
+    if not profile or (profile.extended and kind ~= C.kind) then return false end
+    return not checkParked or workshopParked(vehicle, profile)
 end
 
 function C.tieDownsEnabled()
@@ -129,7 +142,7 @@ local function targetDistance(unit, square)
     end
 end
 
-function C.nearest(player, trainId, square)
+function C.nearest(player, trainId, square, accepts)
     if not RR.API.available() then return end
     local nearest, kind, range = nil, nil, math.huge
     local function search(list)
@@ -139,7 +152,7 @@ function C.nearest(player, trainId, square)
                     local dx, dy = player:getX() - unit.x, player:getY() - unit.y
                     local dist = square and targetDistance(unit, square) or (not square and dx*dx+dy*dy)
                     unit.level = math.floor(unit.z + 0.5)
-                    if dist and dist <= range and C.near(player, unit, 11) then
+                    if dist and dist <= range and C.near(player, unit, 11) and (not accepts or accepts(unit)) then
                         nearest, kind, range = unit.id, unit.kind, dist
                     end
                 end

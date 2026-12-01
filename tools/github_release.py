@@ -23,6 +23,7 @@ RUNTIME = {
         "client/AcesRailCargoClient.lua", "client/AcesRailCargoVisual.lua", "server/AcesRailCargoServer.lua",
         "shared/AcesRailCargo.lua", "shared/AcesRailCargoAnimal.lua", "shared/AcesRailCargoAuthority.lua",
         "shared/AcesRailCargoStorage.lua",
+        "shared/AcesRailWorkshopAircraft.lua", "shared/AcesRailWorkshopAircraftParked.lua",
     )),
     *(MEDIA + f"lua/shared/Translate/{locale}/{name}" for locale in ("CN", "EN", "RU")
       for name in ("IG_UI.json", "Sandbox.json")),
@@ -30,6 +31,10 @@ RUNTIME = {
     *(MEDIA + f"models_X/AcesRailLoad{code}Ties.x" for code in "EHMNPSU"),
     *(MEDIA + f"models_X/AcesRailLoad{code}Rack.x" for code in "MNSU"),
     *(MEDIA + f"models_X/AcesRailLoadRafalePacked{suffix}.x" for suffix in ("", "Ties")),
+    *(MEDIA + f"models_X/AcesRailWorkshopTiedowns{name}.x" for name in (
+        "AirBuzzSparrow", "BlackHawk", "Chinook", "Gyrocopter", "HomemadeGyro", "LittleBird",
+        "LV93BusinessJet", "NyxHellcat", "NyxHummingbird", "NyxOrca", "ScrapMinicopter", "UH1",
+    )),
     MEDIA + "sandbox-options.txt", MEDIA + "scripts/AcesRailCargoModel.txt",
     MEDIA + "textures/AcesRailFlatcar.png", MEDIA + "textures/AcesRailCargoHardware.png",
     MEDIA + "textures/Vehicles/AcesRailRafalePacked.png",

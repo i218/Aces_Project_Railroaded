@@ -5,11 +5,17 @@ local C = AcesRailCargo
 local status, loaded, visible = {}, {}, {}
 local nextVisualUpdate = 0
 
-local function receive(player, car, action, result, slot)
+local function receive(player, car, action, result, slot, reserveCan, cargoStatus)
     if action == "view" then
-        local appearance, receipt = result:match("^([012%-][012%-][012%-][A-Za-z]?):(.+)$")
+        local appearance, receipt = result:match("^([012%-][012%-][012%-][A-Za-z0-9]*):(.+)$")
         result = appearance or result
-        if not result:match("^[012%-][012%-][012%-][A-Za-z]?$") then return end
+        if not result:match("^[012%-][012%-][012%-][A-Za-z0-9]*$") then return end
+        if type(cargoStatus) == "table" then
+            status[car] = status[car] or {}
+            for i = 1, 3 do
+                if type(cargoStatus[i]) == "string" then status[car][i-1] = cargoStatus[i] end
+            end
+        end
         if receipt and #receipt == 36 then
             status[car] = status[car] or {}
             status[car][0] = receipt
@@ -18,16 +24,20 @@ local function receive(player, car, action, result, slot)
         for i = 1, 3 do
             local bit = result:sub(i, i)
             if bit ~= "-" then state[i] = bit end
-            if bit == "0" and status[car] then status[car][i-1] = "empty" end
+            if status[car] and bit == "0" then status[car][i-1] = "empty" end
+            if status[car] and bit == "-" then status[car][i-1] = "busy" end
         end
-        if result:sub(1, 1) ~= "-" then state.presentation = result:sub(4, 4) end
+        if result:sub(1, 1) ~= "-" then
+            state.presentation = result:sub(4)
+            state.reserveCan = reserveCan == true
+        end
         loaded[car] = state
         return
     end
     if result == "tiesReleased" or result == "tiesSecured" then
         if loaded[car] then loaded[car][slot+1] = result == "tiesSecured" and "2" or "1" end
     end
-    if result == "empty" or result == "busy" or #result == 36 then
+    if action == "status" or result == "empty" or result == "busy" or #result == 36 then
         status[car] = status[car] or {}
         status[car][slot] = result
     end
@@ -42,23 +52,25 @@ local function send(player, car, action, args)
     if isClient() then
         sendClientCommand(player, C.channel, action, args)
     else
-        receive(player, car, action, C.handle(action, player, args), args.slot or 0)
+        local result, reserveCan, cargoStatus = C.handle(action, player, args)
+        receive(player, car, action, result, args.slot or 0, reserveCan, cargoStatus)
     end
 end
 
 Events.OnServerCommand.Add(function(module, command, args)
     if module == C.channel and command == "result" and type(args.result) == "string" then
         local player = getPlayer()
-        if player then receive(player, args.car, args.action, args.result, args.slot or 0) end
+        if player then receive(player, args.car, args.action, args.result, args.slot or 0, args.reserveCan, args.cargoStatus) end
     end
 end)
 
 local function nearbyVehicles(player, unit, slot)
+    if not getCell() then return {} end
     local vehicles = getCell():getVehicles():iterator()
     local candidates = {}
     while vehicles:hasNext() do
         local v = vehicles:next()
-        local eligible = (slot == 0 and C.canLoadAircraft(v)) or (slot ~= 0 and v:getScriptName() == C.cart)
+        local eligible = (slot == 0 and C.canLoadAircraft(v, unit.kind)) or (slot ~= 0 and v:getScriptName() == C.cart)
         if eligible and C.canReachCargoVehicle(player, unit, slot, v) then
             local distance = (v:getX() - player:getX())^2 + (v:getY() - player:getY())^2
             candidates[#candidates+1] = {vehicle = v, id = v:getId(), distance = distance}
@@ -73,14 +85,15 @@ end
 
 local directions = {{key = "left", side = -1}, {key = "right", side = 1}, {key = "rear", side = 0}}
 local unloadIcon = "media/ui/vehicles/vehicle_exit.png"
+local loadIcon = "media/ui/ZoomIn.png"
 
 local function unloadAt(player, car, token, side)
     send(player, car, "unload", {slot = 0, side = side, token = token})
 end
 
 local function showUnloadRadial(player, car, token)
-    local unit = C.unit(car)
-    if not unit or not C.near(player, unit, 11) then return end
+    local unit, speed = C.unit(car)
+    if not unit or not speed or speed > .08 or unit.derailed or not C.near(player, unit, 11) then return end
     local menu = RR.CabMenu.beginMenu(player)
     if not menu then return end
     for _, direction in ipairs(directions) do
@@ -90,28 +103,41 @@ local function showUnloadRadial(player, car, token)
     RR.CabMenu.presentMenu(menu, player)
 end
 
-local function offerUnload(player, train)
+local function showLoadRadial(player, car)
+    local unit, speed = C.unit(car)
+    if not unit or not speed or speed > .08 or unit.derailed or not C.near(player, unit, 11) then return end
+    local menu = RR.CabMenu.beginMenu(player)
+    if not menu then return end
+    for _, candidate in ipairs(nearbyVehicles(player, unit, 0)) do
+        local id = candidate.id
+        menu:addSlice(ISVehicleMenu.getVehicleDisplayName(candidate.vehicle), getTexture(loadIcon), function()
+            send(player, car, "load", {slot = 0, vehicle = id})
+        end)
+    end
+    RR.CabMenu.presentMenu(menu, player)
+end
+
+local function offerAircraftAction(player, train)
     local car = C.nearest(player, train)
     if not car then return end
     local unit, speed = C.unit(car)
     if not unit or not speed or speed > .08 or unit.derailed then return end
-    local token = status[car] and status[car][0]
-    if not token or #token ~= 36 then
-        send(player, car, "status", {slot = 0})
-        token = status[car] and status[car][0]
+    send(player, car, "status", {slot = 0})
+    local value = status[car] and status[car][0]
+    if value and #value == 36 then
+        return "unloadAircraft", unloadIcon, function(who) showUnloadRadial(who, car, value) end
     end
-    if token and #token == 36 then return car, token end
+    if value == "empty" and #nearbyVehicles(player, unit, 0) > 0 then
+        return "load", loadIcon, function(who) showLoadRadial(who, car) end
+    end
 end
 
--- Extend Railroader's V wheel when a loaded wagon is within handling reach.
+-- Extend Railroader's V wheel when a wagon is within handling reach.
 if RR.API.onCabMenu then
     RR.API.onCabMenu(function(train, player, add)
         if not (train and train.id and RR.CabMenu and RR.CabMenu.beginMenu) then return end
-        local car, token = offerUnload(player, train.id)
-        if car then
-            add(getText("IGUI_AcesRailCargo_unloadAircraft"), unloadIcon,
-                function(_, who) showUnloadRadial(who, car, token) end)
-        end
+        local label, icon, action = offerAircraftAction(player, train.id)
+        if label then add(getText("IGUI_AcesRailCargo_" .. label), icon, function(_, who) action(who) end) end
     end)
 end
 
@@ -124,20 +150,20 @@ function ISVehicleMenu.showRadialMenuOutside(player)
         or player:getVehicle() or ISVehicleMenu.getVehicleToInteractWith(player) then
         return originalOutside(player)
     end
-    local car, token = offerUnload(player)
-    if not car then return originalOutside(player) end
+    local label, icon, action = offerAircraftAction(player)
+    if not label then return originalOutside(player) end
     local menu = RR.CabMenu.beginMenu(player)
     if not menu then return end
-    menu:addSlice(getText("IGUI_AcesRailCargo_unloadAircraft"), getTexture(unloadIcon),
-                  showUnloadRadial, player, car, token)
+    menu:addSlice(getText("IGUI_AcesRailCargo_" .. label), getTexture(icon), action, player)
     RR.CabMenu.presentMenu(menu, player)
 end
 
 local function addOptions(menu, player, car, slot, target)
     send(player, car, "status", {slot = slot})
     local value = status[car] and status[car][slot]
-    if not value or value == "busy" then
-        menu:addOption(getText("IGUI_AcesRailCargo_busy")).notAvailable = true
+    if not value or (value ~= "empty" and #value ~= 36) then
+        local label = value == "unavailable" and "unavailable" or "busy"
+        menu:addOption(getText("IGUI_AcesRailCargo_" .. label)).notAvailable = true
     elseif value == "empty" then
         local unit = C.unit(car)
         local candidates = unit and nearbyVehicles(player, unit, slot) or {}
@@ -185,13 +211,40 @@ local function addOptions(menu, player, car, slot, target)
     end
 end
 
+local function pointedFlatcar(player, context)
+    if not (context.requestX and context.requestY and isoToScreenX and isoToScreenY) then return end
+    local index = player:getPlayerNum()
+    local sx, sy = context.requestX, context.requestY
+    return C.nearest(player, nil, nil, function(unit)
+        local dx, dy = C.facing(unit)
+        local deck = RR.Consist.KINDS[unit.kind]
+        local l, w = deck.bodyLength/2, deck.bodyWidth/2
+        local z = unit.z + 1.157*1.05/3
+        local corners = {{-l,-w}, {l,-w}, {l,w}, {-l,w}}
+        local first, previous, positive, negative
+        for i = 1, 5 do
+            local point = corners[(i-1)%4+1]
+            local wx, wy = unit.x+dx*point[1]-dy*point[2], unit.y+dy*point[1]+dx*point[2]
+            local nextPoint = i == 5 and first or {isoToScreenX(index,wx,wy,z), isoToScreenY(index,wx,wy,z)}
+            if previous then
+                local cross = (nextPoint[1]-previous[1])*(sy-previous[2])-(nextPoint[2]-previous[2])*(sx-previous[1])
+                positive, negative = positive or cross>.01, negative or cross<-.01
+                if positive and negative then return false end
+            end
+            first, previous = first or nextPoint, nextPoint
+        end
+        return positive or negative
+    end)
+end
+
 Events.OnFillWorldObjectContextMenu.Add(function(playerIndex, context, objects, test)
     if test then return end
     local player = getSpecificPlayer(playerIndex)
     if not player or not player:getCurrentSquare() or player:getVehicle() then return end
     local target = objects and objects[1]
     local square = target and target.getSquare and target:getSquare()
-    local car, kind = C.nearest(player, nil, square)
+    local car, kind = pointedFlatcar(player, context)
+    if not car then car, kind = C.nearest(player, nil, square) end
     if not car then return end
     local row = context:addOption(getText("IGUI_AcesRailCargo_menu"))
     local menu = ISContextMenu:getNew(context)
